@@ -1,489 +1,1555 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NEXORA DIGITAL SOLUTION</title>
-  <style>
-    :root {
-      --bg: #f6f4ef;
-      --card: #ffffff;
-      --ink: #171717;
-      --muted: #666666;
-      --line: #e3ddd3;
-      --accent: #0b7285;
-      --accent-ink: #ffffff;
-      --warn: #d9480f;
-      --ok: #2b8a3e;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      line-height: 1.45;
-    }
-    .wrap {
-      max-width: 780px;
-      margin: 0 auto;
-      padding: 16px;
-    }
-    .topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 14px 16px;
-      margin-bottom: 14px;
-    }
-    .brand { font-weight: 800; font-size: 16px; letter-spacing: 0.3px; }
-    .sub { font-size: 12px; color: var(--muted); }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 16px;
-      margin-bottom: 14px;
-    }
-    h2, h3 { margin: 0 0 10px; }
-    label { display: block; font-size: 12px; font-weight: 600; margin: 10px 0 4px; color: #333; }
-    input, select, textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid #cfc8bc;
-      border-radius: 10px;
-      font-size: 14px;
-      background: #fff;
-    }
-    button {
-      border: 0;
-      border-radius: 10px;
-      padding: 10px 14px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      min-height: 40px;
-    }
-    .primary { background: var(--accent); color: var(--accent-ink); }
-    .ghost { background: #f1ede6; color: var(--ink); }
-    .danger { background: var(--warn); color: #fff; }
-    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    @media (max-width: 600px) {
-      .grid2, .grid3 { grid-template-columns: 1fr; }
-    }
-    .box {
-      margin-top: 10px;
-      padding: 12px;
-      border-radius: 10px;
-      background: #faf8f4;
-      border: 1px solid var(--line);
-      font-size: 13px;
-    }
-    .badge-ok { color: var(--ok); font-weight: 700; }
-    .badge-warn { color: var(--warn); font-weight: 700; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXORA DIGITAL SOLUTION</title>
+<style>
+:root{
+  --bg:#fffaf4;
+  --surface:#ffffff;
+  --surface2:#fff6eb;
+  --text:#1f1b16;
+  --muted:#6d6258;
+  --line:#eddcc7;
+  --orange:#ff6b1a;
+  --orange2:#ff8a00;
+  --cyan:#20b9d0;
+  --green:#16875d;
+  --red:#d93829;
+  --shadow:0 8px 24px rgba(125,78,28,.08);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  background:radial-gradient(circle at top right,#fff0dc 0%,var(--bg) 52%,#f7fbff 100%);
+  color:var(--text);
+  padding-bottom:86px;
+  min-height:100vh;
+}
+button,input,select,textarea{font-family:inherit}
+button{cursor:pointer}
+
+/* Compact Top App Header */
+.app-topbar{
+  position:sticky;top:0;z-index:30;
+  background:rgba(255,255,255,.96);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+  padding:10px 14px;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+}
+.brand-mini{display:flex;align-items:center;gap:9px;font-weight:900;font-size:13.5px;letter-spacing:.3px}
+.logo-mini{
+  width:34px;height:34px;border-radius:10px;
+  background:linear-gradient(135deg,var(--orange),var(--cyan));
+  display:grid;place-items:center;color:#fff;font-weight:950;font-size:16px;
+  box-shadow:0 4px 12px rgba(255,107,26,.25);
+}
+.brand-mini small{display:block;font-size:9px;color:var(--muted);font-weight:700;letter-spacing:.8px}
+.top-chips{display:flex;align-items:center;gap:6px}
+.chip{
+  background:#fff4e6;border:1px solid #ffd6ab;color:#b84e0d;
+  padding:5px 9px;border-radius:99px;font-size:11px;font-weight:800;white-space:nowrap;
+}
+.chip.cyan{background:#e9fbfe;border-color:#b8eef7;color:#117a8b}
+
+/* Page Switcher Strip (6 Pages) */
+.page-strip-wrap{
+  max-width:540px;margin:10px auto 0;padding:0 12px;
+}
+.page-strip{
+  display:flex;gap:6px;overflow-x:auto;padding:5px;
+  background:#fff;border:1px solid var(--line);border-radius:14px;
+  box-shadow:var(--shadow);scrollbar-width:none;
+}
+.page-strip::-webkit-scrollbar{display:none}
+.p-chip{
+  border:1px solid transparent;background:transparent;color:#6d6258;
+  padding:6px 10px;border-radius:10px;font-size:11px;font-weight:800;
+  white-space:nowrap;flex-shrink:0;
+}
+.p-chip.active{
+  background:linear-gradient(100deg,var(--orange),var(--orange2));
+  color:#fff;box-shadow:0 4px 10px rgba(255,107,26,.24);
+}
+
+/* Main App Container */
+.app-shell{max-width:540px;margin:0 auto;padding:10px 12px 24px}
+.page{display:none}
+.page.active{display:block;animation:fadeIn .2s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+
+/* Live Clock Banner */
+.clock-banner{
+  background:linear-gradient(125deg,#1e293b,#0f172a);
+  color:#fff;border-radius:18px;padding:14px 16px;
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  margin-bottom:12px;box-shadow:0 10px 24px rgba(15,23,42,.18);
+}
+.digital-time{font-size:21px;font-weight:900;letter-spacing:1px;font-variant-numeric:tabular-nums;color:#ffd34e}
+.digital-date{font-size:11px;color:#cbd5e1;margin-top:2px}
+
+.card-box{
+  background:var(--surface);border:1px solid var(--line);border-radius:18px;
+  padding:15px;box-shadow:var(--shadow);margin-bottom:12px;
+}
+.eyebrow{font-size:10px;letter-spacing:1.4px;text-transform:uppercase;color:var(--orange);font-weight:800}
+.h2{font-size:19px;font-weight:900;margin:4px 0 10px;letter-spacing:-.2px;color:var(--text)}
+.muted{color:var(--muted)}
+.smallprint{font-size:11px;color:var(--muted);line-height:1.45}
+
+.primary,.secondary,.cyan-btn,.ghost{
+  border-radius:11px;padding:11px 14px;font-weight:800;border:0;transition:.16s;
+}
+.primary{background:linear-gradient(100deg,var(--orange),var(--orange2));color:#fff;width:100%;box-shadow:0 6px 15px rgba(255,123,27,.26)}
+.secondary{background:#fff5e9;border:1px solid #ffd4b1;color:#c6540d;width:100%}
+.cyan-btn{background:linear-gradient(100deg,#18a6bc,var(--cyan));color:#fff;box-shadow:0 5px 14px rgba(32,185,208,.24)}
+.ghost{background:#fff;border:1px solid var(--line);color:#5a5047}
+input,select,textarea{
+  width:100%;padding:10px 12px;border-radius:11px;border:1px solid var(--line);
+  margin:5px 0 11px;background:#fff;color:var(--text);font-size:13px;
+}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--orange)}
+label{font-size:11px;font-weight:800;color:#5a5047;display:block}
+
+/* Auth Segmented Tabs */
+.seg-tabs{
+  display:flex;background:#fff7ed;padding:4px;border-radius:12px;
+  border:1px solid var(--line);margin-bottom:12px;gap:4px;
+}
+.seg-tabs button{
+  flex:1;border:0;background:transparent;padding:8px 6px;border-radius:9px;
+  font-weight:800;font-size:12px;color:#6d6258;white-space:nowrap;
+}
+.seg-tabs button.active{
+  background:#fff;color:var(--orange);box-shadow:0 2px 8px rgba(0,0,0,.08);opacity:1 !important;
+}
+.google-btn{
+  width:100%;display:flex;align-items:center;justify-content:center;gap:8px;
+  padding:10px;border-radius:11px;border:1px solid var(--line);background:#fff;
+  font-weight:800;font-size:13px;color:#242424;margin-bottom:12px;
+}
+
+/* Profile Summary Stats */
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
+.stat-box{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:11px}
+.stat-box small{display:block;font-size:11px;color:var(--muted);font-weight:700}
+.stat-box strong{font-size:18px;font-weight:900;color:var(--text);margin-top:2px;display:block}
+.stat-box.cyan-box{background:#effbfe;border-color:#c8eff6}
+.stat-box.cyan-box strong{color:#117a8b}
+
+/* YouTube Video & MCQ Quiz Styling */
+.yt-frame-wrap{
+  position:relative;width:100%;padding-top:56.25%;
+  border-radius:14px;overflow:hidden;background:#111;border:1px solid var(--line);
+  margin:10px 0;
+}
+.yt-frame-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.quiz-box{
+  background:var(--surface2);border:1px solid #f2dcc2;border-radius:14px;
+  padding:12px;margin-top:10px;
+}
+.q-item{background:#fff;border:1px solid var(--line);border-radius:11px;padding:10px;margin-bottom:9px}
+.q-title{font-weight:850;font-size:12.5px;margin-bottom:7px;color:#222}
+.opt-label{
+  display:flex;align-items:center;gap:8px;padding:7px 9px;
+  border:1px solid #f0e4d6;border-radius:8px;margin-bottom:5px;
+  font-size:12px;font-weight:600;cursor:pointer;background:#fffcf9;
+}
+.opt-label input{width:auto;margin:0}
+.captcha-row{display:flex;align-items:center;gap:8px;margin:5px 0 11px}
+.captcha-box{
+  background:linear-gradient(135deg,#fff5e6,#eefbfe);border:1.5px dashed var(--orange);
+  border-radius:11px;padding:9px 14px;font-family:monospace;font-size:15px;
+  font-weight:950;letter-spacing:3px;color:#222;user-select:none;white-space:nowrap;
+}
+
+/* Support Channel Buttons */
+.support-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.sup-btn{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  padding:10px 6px;border-radius:12px;text-decoration:none;font-size:11px;font-weight:850;
+  border:1px solid var(--line);background:#fff;color:#222;text-align:center;
+}
+.sup-btn.wa{background:#effaf3;border-color:#bce8cc;color:#126e4b}
+.sup-btn.tg{background:#effbfe;border-color:#bcecf4;color:#0e7490}
+.sup-btn.em{background:#fff7ed;border-color:#ffd8b8;color:#c6540d}
+
+/* Single Frame Food Collection */
+.food-frame{
+  background:rgba(255,253,250,.95);border:1.5px solid #f2dcc2;border-radius:20px;
+  padding:12px;box-shadow:var(--shadow);
+}
+.food-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.food-item{
+  background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px;
+  display:flex;flex-direction:column;justify-content:space-between;
+}
+.food-img-wrap{height:112px;border-radius:10px;overflow:hidden;position:relative;background:#fff6eb}
+.food-img-wrap img{width:100%;height:100%;object-fit:cover;display:block}
+.wm-center{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  transform:rotate(-22deg);color:rgba(255,255,255,.65);font-weight:950;font-size:9px;
+  letter-spacing:1.2px;text-align:center;text-shadow:0 1px 3px rgba(0,0,0,.6);pointer-events:none;
+}
+.wm-badge{
+  position:absolute;top:6px;left:6px;background:rgba(255,255,255,.92);
+  color:#d85b10;font-size:8px;font-weight:950;padding:2px 6px;border-radius:6px;
+}
+.food-item h4{margin:7px 0 2px;font-size:13px;font-weight:850}
+.food-item .f-desc{font-size:10.5px;color:var(--muted);line-height:1.3;margin:0 0 6px}
+.food-price-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:7px}
+.price-pill{
+  font-size:13px;font-weight:900;color:#222;background:#fff6ea;
+  border:1px solid #ffe0bd;padding:2px 7px;border-radius:7px;
+}
+
+/* Active Investment & 12h Claim Cards */
+.inv-card{
+  background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;
+  margin-bottom:10px;box-shadow:0 4px 14px rgba(139,91,33,.06);
+}
+.inv-row{display:flex;gap:10px;align-items:center}
+.inv-thumb{width:58px;height:58px;border-radius:11px;overflow:hidden;flex-shrink:0;border:1px solid var(--line)}
+.inv-thumb img{width:100%;height:100%;object-fit:cover}
+.timer-box{
+  background:var(--surface2);border:1px solid var(--line);border-radius:11px;
+  padding:8px 10px;margin:9px 0;font-size:11.5px;display:grid;gap:4px;
+}
+.timer-val{font-variant-numeric:tabular-nums;font-weight:900;color:#d95b0c}
+.timer-val.cyan{color:#118da1}
+.pill{display:inline-flex;align-items:center;padding:3px 8px;border-radius:99px;font-size:10px;font-weight:800;background:#fff1df;color:#a34b0c}
+.pill.green{background:#e9f9f2;color:#126e4b}
+.pill.cyan{background:#effbfe;color:#117a8b}
+
+/* Spin Wheel Styling */
+.wheel-stage{position:relative;width:240px;height:240px;margin:14px auto;display:grid;place-items:center}
+.wheel-pointer{
+  position:absolute;top:-10px;left:50%;transform:translateX(-50%);
+  width:0;height:0;border-left:12px solid transparent;border-right:12px solid transparent;
+  border-top:22px solid #d93829;z-index:5;
+}
+.wheel-disc{
+  width:230px;height:230px;border-radius:50%;border:7px solid #ffd34e;
+  box-shadow:0 10px 25px rgba(255,107,26,.25), inset 0 0 12px rgba(0,0,0,.15);
+  transition:transform 4s cubic-bezier(.17,.67,.12,.99);position:relative;overflow:hidden;
+  background:conic-gradient(
+    #ff6b1a 0deg 45deg,#20b9d0 45deg 90deg,#ffd34e 90deg 135deg,#16875d 135deg 180deg,
+    #ff8a00 180deg 225deg,#18a6bc 225deg 270deg,#f59e0b 270deg 315deg,#e11d48 315deg 360deg
+  );
+}
+.wheel-label{
+  position:absolute;top:50%;left:50%;transform-origin:0 0;color:#fff;
+  font-weight:950;font-size:11px;text-shadow:0 1px 3px rgba(0,0,0,.5);white-space:nowrap;
+}
+.wheel-hub{
+  position:absolute;width:54px;height:54px;border-radius:50%;background:#fff;border:4px solid var(--orange);
+  display:grid;place-items:center;font-weight:950;font-size:11px;color:var(--orange);z-index:4;
+}
+
+/* Gift Rewards Grid */
+.gift-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.gift-card{
+  background:#fff;border:1px solid var(--line);border-radius:14px;padding:9px;
+  display:flex;flex-direction:column;justify-content:space-between;
+}
+.gift-img{height:96px;border-radius:10px;overflow:hidden;position:relative;background:#fff8ee;border:1px solid #f5e6d3}
+.gift-img img{width:100%;height:100%;object-fit:cover;display:block}
+.gift-pts-badge{
+  position:absolute;bottom:5px;right:5px;background:rgba(24,24,24,.85);
+  color:#ffd34e;font-size:10px;font-weight:900;padding:2px 7px;border-radius:7px;
+}
+.gift-card h5{margin:7px 0 3px;font-size:12px;font-weight:900}
+
+/* Wallet Method Grid */
+.method-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:6px 0 12px}
+.m-opt{
+  border:1.5px solid var(--line);border-radius:10px;padding:8px 6px;
+  text-align:center;font-weight:800;font-size:12px;background:#fff;cursor:pointer;
+}
+.m-opt.active{border-color:var(--orange);background:#fff6eb;color:#c6540d}
+
+/* Sponsor Strip (8 Verified Brands) */
+.sponsor-section{
+  padding:14px;border-radius:18px;
+  background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);margin-bottom:12px;
+}
+.sponsor-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.sponsor-badge{
+  border:1px solid #f1e3d3;border-radius:12px;padding:8px 5px;text-align:center;
+  background:#fffcf8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+}
+.sp-icon{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;font-weight:950;font-size:12px;color:#fff}
+.sponsor-badge span{font-size:9.5px;font-weight:850;color:#4a4037;line-height:1.15}
+
+/* Bottom App Navigation */
+.bottom-nav{
+  position:fixed;bottom:0;left:0;right:0;z-index:35;
+  background:rgba(255,255,255,.98);backdrop-filter:blur(10px);border-top:1px solid var(--line);
+  display:flex;justify-content:space-around;padding:6px 2px;max-width:540px;margin:0 auto;
+}
+.bottom-nav button{
+  flex:1;background:transparent;border:0;padding:4px 1px;
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+  color:#7a7067;font-size:9px;font-weight:800;
+}
+.bottom-nav button.active{color:var(--orange)}
+.bottom-nav svg{width:18px;height:18px;display:block}
+
+/* Modals */
+.modal{
+  position:fixed;inset:0;background:rgba(36,24,12,.55);
+  display:none;place-items:center;padding:16px;z-index:50;overflow-y:auto;
+}
+.modal.open{display:grid}
+.dialog{
+  max-width:430px;width:100%;background:#fff;border:1px solid var(--line);
+  border-radius:20px;padding:20px;box-shadow:0 20px 60px rgba(0,0,0,.25);
+}
+.list{display:grid;gap:8px}
+.rowitem{
+  display:flex;justify-content:space-between;align-items:center;gap:8px;
+  padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:12px;
+}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:11.5px;min-width:480px}
+th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line)}
+th{background:#fff8ef}
+
+/* Distinct Admin Panel Theme (Midnight Indigo & Gold) */
+.admin-dialog{
+  max-width:530px;
+  background:linear-gradient(180deg,#0f172a 0%,#1e1b4b 100%);
+  color:#f8fafc;
+  border:1px solid #4f46e5;
+  box-shadow:0 24px 60px rgba(15,23,42,.55);
+}
+.admin-dialog .muted,
+.admin-dialog .smallprint,
+.admin-dialog label{color:#cbd5e1}
+.admin-dialog input,
+.admin-dialog select,
+.admin-dialog textarea{
+  background:#1e293b;
+  color:#f8fafc;
+  border:1px solid #334155;
+}
+.admin-dialog input:focus,
+.admin-dialog select:focus,
+.admin-dialog textarea:focus{border-color:#fbbf24}
+.admin-dialog .seg-tabs{background:#1e293b;border:1px solid #334155}
+.admin-dialog .seg-tabs button{color:#cbd5e1}
+.admin-dialog .seg-tabs button.active{background:#f59e0b;color:#0f172a}
+.admin-btn-gold{background:linear-gradient(100deg,#f59e0b,#eab308);color:#0f172a;font-weight:900}
+.admin-btn-indigo{background:linear-gradient(100deg,#4f46e5,#6366f1);color:#ffffff;font-weight:850}
+.admin-box{background:rgba(30,41,59,.8);border:1px solid #334155;border-radius:12px;padding:11px;margin-top:10px}
+.admin-dialog th{background:#1e293b;color:#fbbf24}
+.admin-dialog td,.admin-dialog th,.admin-dialog .table-wrap{border-color:#334155}
+</style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="topbar">
-      <div>
-        <div class="brand">NEXORA DIGITAL SOLUTION</div>
-        <div class="sub">Single Admin Gate &amp; User Control Portal</div>
-      </div>
-      <button type="button" class="ghost" onclick="toggleView('user')">User Portal</button>
-      <button type="button" class="primary" onclick="toggleView('admin')">Admin Gate</button>
+
+<header class="app-topbar">
+  <div class="brand-mini">
+    <div class="logo-mini">N</div>
+    <div>
+      NEXORA <span style="color:var(--orange)">DIGITAL</span>
+      <small>SOLUTION</small>
     </div>
+  </div>
+  <div class="top-chips">
+    <span class="chip" id="topBalChip">$0.00</span>
+    <span class="chip cyan" id="topPtsChip">0 Pts</span>
+  </div>
+</header>
 
-    <!-- USER PORTAL VIEW -->
-    <div id="userView" class="card">
-      <h2>User Status, Notices &amp; Surprise Gift Box</h2>
-      <label for="checkUserId">Enter User ID</label>
-      <div style="display:flex;gap:8px">
-        <input type="text" id="checkUserId" placeholder="e.g. USER101" />
-        <button type="button" class="primary" onclick="loadUserStatus()">Check</button>
+<!-- 6-PAGE QUICK SWITCHER BAR -->
+<div class="page-strip-wrap">
+  <div class="page-strip" id="sixPageStrip">
+    <button type="button" class="p-chip active" data-page="page-auth" onclick="goPage('page-auth')">1. Account</button>
+    <button type="button" class="p-chip" data-page="page-work" onclick="goPage('page-work')">2. Daily Work</button>
+    <button type="button" class="p-chip" data-page="page-food" onclick="goPage('page-food')">3. Food Frame</button>
+    <button type="button" class="p-chip" data-page="page-rewards" onclick="goPage('page-rewards')">4. Spin &amp; Gifts</button>
+    <button type="button" class="p-chip" data-page="page-wallet" onclick="goPage('page-wallet')">5. Wallet</button>
+    <button type="button" class="p-chip" data-page="page-more" onclick="goPage('page-more')">6. Partners &amp; Admin</button>
+  </div>
+</div>
+
+<main class="app-shell">
+
+  <!-- PAGE 1: ACCOUNT (SIGN UP -> VERIFY -> SIGN IN + VERIFIED PROFILE) -->
+  <section id="page-auth" class="page active">
+    <div class="card-box" id="authCardBox">
+      <div class="eyebrow">PAGE 1 · CUSTOMER ACCESS PORTAL</div>
+      <div class="h2" id="authHeaderTitle">Customer Sign Up &amp; Verification</div>
+
+      <div class="seg-tabs" id="authStepTabs">
+        <button type="button" class="active" id="btnStepSignup" onclick="setAuthStep('signup')">1. Sign Up</button>
+        <button type="button" id="btnStepVerify" onclick="handleVerifyTabClick()" style="opacity:.65">2. Verify</button>
+        <button type="button" id="btnStepSignin" onclick="setAuthStep('signin')">3. Sign In</button>
       </div>
-      <div id="userStatusResult" class="box">Enter a User ID to view status, notices, and claimable gift boxes.</div>
-    </div>
 
-    <!-- ADMIN VIEW -->
-    <div id="adminView" class="card" style="display:none">
-      <div id="adminGate">
-        <h2>Admin Login (MOUS94002)</h2>
-        <div class="sub">Restricted to single admin account &amp; ecurrencyexchanger2023@gmail.com</div>
+      <div id="step-signup">
+        <button type="button" class="google-btn" onclick="openGoogleSignup()">
+          <svg width="16" height="16" viewBox="0 0 24 24"><path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.6l3.1-3.1C17.3 1.7 14.8 1 12 1 7.4 1 3.5 3.6 1.6 7.4l3.7 2.8C6.2 7.2 8.9 5 12 5z"/><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.6l3.7 2.9c2.2-2 3.7-5 3.7-8.7z"/><path fill="#FBBC05" d="M5.3 14.8c-.2-.7-.4-1.5-.4-2.3s.2-1.6.4-2.3L1.6 7.4C.6 9.4 0 11.6 0 14s.6 4.6 1.6 6.6l3.7-2.8z"/><path fill="#34A853" d="M12 23c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3.1 0-5.8-2.1-6.7-5l-3.7 2.8C3.5 20.4 7.4 23 12 23z"/></svg>
+          Quick Sign Up with Google
+        </button>
+        <form onsubmit="handleSignUp(event)">
+          <label>Customer Full Name (NID Name Match)</label>
+          <input type="text" id="suName" placeholder="Enter full name as on NID" required>
+          <label>Date of Birth (NID DOB Match)</label>
+          <input type="date" id="suDob" required>
+          <label>Email or Phone Number</label>
+          <input type="text" id="suContact" placeholder="email@example.com or 01XXXXXXXXX" required>
+          <label>Create Login Password (Min 6 chars)</label>
+          <input type="password" id="suPass" minlength="6" placeholder="••••••••" required>
+          <label>Confirm Login Password</label>
+          <input type="password" id="suConfirmPass" minlength="6" placeholder="Re-enter password" required>
+          <label>Set Transaction Password (For Withdrawal)</label>
+          <input type="password" id="suTxPass" minlength="4" placeholder="Set secret Transaction PIN/Password" required>
+          <button type="submit" class="primary">Register &amp; Proceed to Verification</button>
+        </form>
+      </div>
 
-        <form onsubmit="submitPermanentAdminLogin(event)">
-          <label for="admLoginUser">Admin Username</label>
-          <input type="text" id="admLoginUser" value="MOUS94002" required />
+      <div id="step-verify" style="display:none">
+        <div style="background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px;font-size:12px">
+          <strong>Automatic NID &amp; Identity Verification</strong>
+          <div class="muted" id="verifyTargetText">Complete Step 1 Sign Up first to verify your NID &amp; details automatically.</div>
+        </div>
+        <form onsubmit="handleVerify(event)">
+          <label>NID Number</label>
+          <input type="text" id="nidNumberInput" placeholder="e.g. 1998261234567890" required>
+          <label>Customer Present Address</label>
+          <textarea id="nidPresentAddress" rows="2" placeholder="House, Road, Area, Thana, District" required></textarea>
+          <label>Emergency Phone Number</label>
+          <input type="tel" id="nidEmergencyPhone" placeholder="01XXXXXXXXX" required>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+            <div>
+              <label>NID Front Photo</label>
+              <input type="file" id="nidFrontFile" accept="image/*" required style="padding:7px;font-size:11px">
+            </div>
+            <div>
+              <label>NID Back Photo</label>
+              <input type="file" id="nidBackFile" accept="image/*" required style="padding:7px;font-size:11px">
+            </div>
+          </div>
+          <label>Security Captcha Verification</label>
+          <div class="captcha-row">
+            <div class="captcha-box" id="captchaCodeBox">A7X9K</div>
+            <button type="button" class="ghost" style="padding:9px 11px;font-size:11px;white-space:nowrap" onclick="refreshCaptcha()">↻ New Code</button>
+            <input type="text" id="captchaAnswerInput" placeholder="Enter Captcha" required style="margin:0;flex:1">
+          </div>
+          <button type="submit" class="cyan-btn" id="btnAutoVerifySubmit" style="width:100%">Run Automatic Verification</button>
+        </form>
+      </div>
 
-          <label for="admLoginPass">Password</label>
-          <input type="password" id="admLoginPass" placeholder="Moushumi21@" required />
-
-          <label for="admLoginTotp">Google Authenticator (6-Digit Code)</label>
-          <input type="text" id="admLoginTotp" maxlength="6" placeholder="000000" required />
-
-          <button type="submit" class="primary" style="width:100%;margin-top:12px">Login to Admin Panel</button>
+      <div id="step-signin" style="display:none">
+        <form onsubmit="handleSignIn(event)">
+          <label>Verified Email or Phone Number</label>
+          <input type="text" id="siContact" placeholder="Enter your registered email or phone" required>
+          <label>Password</label>
+          <input type="password" id="siPass" placeholder="••••••••" required>
+          <div style="display:flex;justify-content:flex-end;margin:-4px 0 10px">
+            <button type="button" onclick="toggleForgotPassBox(true)" style="background:none;border:0;color:var(--orange);font-size:11.5px;font-weight:800;padding:0">Forgot Password?</button>
+          </div>
+          <button type="submit" class="primary">Sign In to Web App</button>
         </form>
 
-        <div class="grid2" style="margin-top:10px">
-          <button type="button" class="ghost" onclick="openGateSubPanel('add2fa')">+ Add 2-Step Verification</button>
-          <button type="button" class="ghost" onclick="openGateSubPanel('recover')">Reset Password / 2-Step</button>
-        </div>
-
-        <!-- ADD / UPDATE 2-STEP -->
-        <div id="gateSubAdd2fa" class="box" style="display:none">
-          <h3>Add 2-Step Verification (Google Authenticator)</h3>
-          <div class="sub">Enter your current password, setup key, and 6-digit Google Authenticator code.</div>
-          <label for="add2faCurPass">Current Password</label>
-          <input type="password" id="add2faCurPass" placeholder="Moushumi21@" />
-
-          <label for="add2faKey">Setup Key (Base32)</label>
-          <div style="display:flex;gap:6px">
-            <input type="text" id="add2faKey" value="O6ZMIBPFU7VRNKXG7C33YJVMLOAVB4HC" />
-            <button type="button" class="ghost" onclick="genBase32ForGate()">New Key</button>
+        <div id="forgotPassBox" style="display:none;margin-top:12px;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:12px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+            <strong style="font-size:12.5px">Reset Forgotten Password</strong>
+            <button type="button" onclick="toggleForgotPassBox(false)" style="background:none;border:0;font-size:11px;color:var(--muted);font-weight:800">✕</button>
           </div>
-
-          <label for="add2faCode">6-Digit Authenticator Code</label>
-          <input type="text" id="add2faCode" maxlength="6" placeholder="000000" />
-
-          <button type="button" class="primary" style="width:100%;margin-top:10px" onclick="saveGate2Fa()">Save 2-Step Verification</button>
-        </div>
-
-        <!-- SINGLE GMAIL OTP + LINK RECOVERY -->
-        <div id="gateSubRecover" class="box" style="display:none">
-          <h3>Single Gmail Recovery (ecurrencyexchanger2023@gmail.com)</h3>
-          <div class="sub">OTP and verification link are sent strictly to ecurrencyexchanger2023@gmail.com.</div>
-
-          <label for="recGmailInput">Admin Gmail</label>
-          <input type="email" id="recGmailInput" value="ecurrencyexchanger2023@gmail.com" />
-
-          <label for="recPurposeSelect">Recovery Purpose</label>
-          <select id="recPurposeSelect">
-            <option value="PASSWORD_RESET">Reset Password</option>
-            <option value="2STEP_RECOVER">Recover / Reset 2-Step Authenticator</option>
-          </select>
-
-          <button type="button" class="primary" style="width:100%;margin-top:10px" onclick="sendSingleGmailChallenge()">Send OTP &amp; Verification Link</button>
-          <div id="recLinkStatus" class="sub" style="margin-top:8px;color:var(--accent);font-weight:600"></div>
-
-          <label for="recOtpInput">6-Digit OTP (optional if link already clicked)</label>
-          <input type="text" id="recOtpInput" maxlength="6" placeholder="123456" />
-
-          <label for="recNewPassInput">New Password (min 8 characters)</label>
-          <input type="password" id="recNewPassInput" placeholder="Enter new password" />
-
-          <label for="recNewTotpSecret">New 2-Step Setup Key (optional)</label>
-          <input type="text" id="recNewTotpSecret" placeholder="Base32 key if updating 2-Step" />
-
-          <label for="recNewTotpCode">6-Digit Code from New 2-Step Key (if changed)</label>
-          <input type="text" id="recNewTotpCode" maxlength="6" placeholder="000000" />
-
-          <button type="button" class="primary" style="width:100%;margin-top:10px" onclick="completeSingleGmailReset()">Verify &amp; Save Changes</button>
+          <form onsubmit="handleResetPassword(event)">
+            <label>Registered Email or Phone</label>
+            <input type="text" id="fpContact" placeholder="email@example.com or 01XXXXXXXXX" required>
+            <label>Verified NID Number</label>
+            <input type="text" id="fpNid" placeholder="Enter your verified NID number" required>
+            <label>New Login Password</label>
+            <input type="password" id="fpNewPass" minlength="6" placeholder="New password" required>
+            <label>Confirm New Password</label>
+            <input type="password" id="fpConfirmPass" minlength="6" placeholder="Confirm new password" required>
+            <button type="submit" class="cyan-btn" style="width:100%">Update Password</button>
+          </form>
         </div>
       </div>
+    </div>
 
-      <!-- LOGGED-IN ADMIN BODY -->
-      <div id="adminBody" style="display:none">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-          <div>
-            <h2>Admin Control Panel</h2>
-            <div class="sub">Active Admin: MOUS94002</div>
+    <div class="card-box" id="loggedProfileCard" style="display:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+          <span class="pill green">VERIFIED CUSTOMER</span>
+          <span class="smallprint" style="font-weight:850;color:#222" id="profileUserIdBadge">User ID: -</span>
+        </div>
+        <button class="ghost" style="padding:6px 12px;font-size:12px;font-weight:800" onclick="logoutUser()">Sign Out</button>
+      </div>
+      <div id="loggedProfileDetails" style="margin-top:10px"></div>
+      <div style="margin-top:12px">
+        <button class="primary" onclick="goPage('page-food')">Open Food Investment Frame →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 2: DAILY WORK -->
+  <section id="page-work" class="page">
+    <div class="clock-banner">
+      <div>
+        <div style="font-size:10px;letter-spacing:1.5px;color:#38bdf8;font-weight:800">PAGE 2 · NEXORA LIVE WORK CENTER</div>
+        <div class="digital-time" id="liveDigitalClock">00:00:00 AM</div>
+        <div class="digital-date" id="liveDigitalDate">Loading date...</div>
+      </div>
+      <div style="text-align:right">
+        <span class="pill" id="dailyTaskStatusPill">Daily Task: Pending</span>
+        <div style="font-size:11px;color:#e2e8f0;margin-top:5px" id="activeTimersMiniCount">0 Active Timers</div>
+      </div>
+    </div>
+
+    <div class="card-box">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span class="pill cyan">YOUTUBE WATCH &amp; LEARN</span>
+        <span class="smallprint" id="taskDateLabel">Today's Task</span>
+      </div>
+      <div class="h2" style="margin-top:6px" id="ytTaskTitle">Daily Educational Video &amp; Quiz</div>
+      <div id="ytVideoContainer"></div>
+      <div id="ytQuizContainer"></div>
+    </div>
+
+    <div class="card-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <div>
+          <div class="eyebrow">LIVE INVESTMENT COUNTDOWN</div>
+          <div class="h2" style="margin:0;font-size:16px">Active Package Timers</div>
+        </div>
+        <button class="ghost" style="padding:5px 10px;font-size:11px" onclick="goPage('page-food')">+ New Package</button>
+      </div>
+      <div id="workPageTimersList" class="list"></div>
+    </div>
+
+    <div class="card-box">
+      <div class="eyebrow">VERIFIED LEARNING RECORDS</div>
+      <div class="h2" style="font-size:16px">Daily Task Completion History</div>
+      <div id="dailyTaskHistoryList" class="list"></div>
+    </div>
+
+    <div class="card-box">
+      <div class="eyebrow">24/7 CUSTOMER HELPDESK</div>
+      <div class="h2" style="font-size:16px">Official Live Support &amp; Channel</div>
+      <div class="support-grid">
+        <a class="sup-btn wa" href="https://wa.me/15156577295" target="_blank" rel="noopener">💬 WhatsApp</a>
+        <a class="sup-btn tg" href="https://t.me/nexoradigitalsolutionyahoo" target="_blank" rel="noopener">✈️ Telegram</a>
+        <a class="sup-btn em" href="mailto:nexoradigitalsolution@yahoo.com">✉️ Email</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 3: FOOD FRAME -->
+  <section id="page-food" class="page">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <div>
+        <div class="eyebrow">PAGE 3 · 12 PREMIUM FOOD CATEGORIES</div>
+        <div class="h2" style="margin:0">Food Investment Frame</div>
+      </div>
+      <span class="pill cyan">Min $15</span>
+    </div>
+
+    <div class="food-frame">
+      <div class="food-grid" id="foodGrid"></div>
+    </div>
+
+    <div style="margin-top:18px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <div>
+          <div class="eyebrow">7-DAY LOCK &amp; 12-HOUR PROFIT CLAIM</div>
+          <div class="h2" style="margin:0">My Food Investments</div>
+        </div>
+        <span class="pill" id="activeInvCountBadge">0 Active</span>
+      </div>
+      <div id="myInvestmentsList"></div>
+    </div>
+  </section>
+
+  <!-- PAGE 4: SPIN & GIFTS -->
+  <section id="page-rewards" class="page">
+    <div class="card-box">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span class="pill cyan">PAGE 4 · $3 REFERRAL BONUS</span>
+        <strong style="font-size:12px;color:var(--green)" id="refEarnedLabel">$0.00 Earned</strong>
+      </div>
+      <div class="h2" style="margin-top:8px">Personal Referral Link &amp; Code</div>
+      <div style="display:flex;gap:7px;margin:8px 0">
+        <input type="text" id="refCodeBox" readonly style="margin:0;font-weight:900;background:#fff8ef;color:#c6540d">
+        <button class="cyan-btn" style="white-space:nowrap;padding:0 14px" onclick="copyReferral()">Copy</button>
+      </div>
+      <form onsubmit="addReferralRecord(event)" style="display:flex;gap:7px;margin-top:8px">
+        <input type="text" id="refFriendInput" placeholder="Referred friend name / phone" required style="margin:0">
+        <button type="submit" class="secondary" style="width:auto;white-space:nowrap;padding:0 12px">+ Add ($3)</button>
+      </form>
+      <div id="refHistoryMini" class="list" style="margin-top:10px;max-height:130px;overflow-y:auto"></div>
+    </div>
+
+    <div class="card-box" style="text-align:center">
+      <span class="pill">DAILY POINT SPIN WHEEL</span>
+      <div class="h2" style="margin-top:6px">Spin &amp; Earn Gift Points</div>
+      <div class="wheel-stage">
+        <div class="wheel-pointer"></div>
+        <div class="wheel-disc" id="spinWheelDisc"></div>
+        <div class="wheel-hub">SPIN</div>
+      </div>
+      <div style="margin-bottom:10px;font-size:13px">
+        Available Gift Points: <strong style="color:var(--orange);font-size:16px" id="wheelPtsDisplay">0 Pts</strong>
+      </div>
+      <button class="primary" id="spinBtn" onclick="spinWheel()">Spin Now for Daily Points</button>
+      <div class="smallprint" id="spinStatusText" style="margin-top:6px">Daily spin ready</div>
+    </div>
+
+    <div class="card-box">
+      <div class="eyebrow">REDEEM POINTS FOR HOME DELIVERY</div>
+      <div class="h2">Exclusive Gift Collection</div>
+      <div class="gift-grid" id="giftGrid"></div>
+    </div>
+
+    <div class="card-box">
+      <div class="h2" style="font-size:16px">Gift Home Delivery Orders</div>
+      <div id="giftOrdersList" class="list"></div>
+    </div>
+  </section>
+
+  <!-- PAGE 5: WALLET -->
+  <section id="page-wallet" class="page">
+    <div class="card-box">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <span class="eyebrow">PAGE 5 · ACCOUNT WALLET</span>
+          <div style="font-size:26px;font-weight:900" id="walletBalBig">$0.00</div>
+        </div>
+        <span class="pill green">Nagorik Pay Ready</span>
+      </div>
+
+      <div class="seg-tabs" style="margin-top:12px">
+        <button type="button" class="active" id="wTabRecharge" onclick="switchWalletTab('recharge')">Recharge (Nagorik Pay)</button>
+        <button type="button" id="wTabWithdraw" onclick="switchWalletTab('withdraw')">Withdraw Funds</button>
+      </div>
+
+      <div id="wallet-recharge">
+        <form onsubmit="processNagorikRecharge(event)">
+          <label>Recharge Amount (USD)</label>
+          <input type="number" id="rechargeAmt" min="15" step="1" placeholder="Minimum $15" required>
+          <label>Sender Mobile / Reference ID</label>
+          <input type="text" id="rechargeRef" placeholder="01XXXXXXXXX or TrxID" required>
+          <button type="submit" class="cyan-btn" style="width:100%">Proceed with Nagorik Pay</button>
+        </form>
+      </div>
+
+      <div id="wallet-withdraw" style="display:none">
+        <form onsubmit="processWithdraw(event)">
+          <label>Select Withdrawal Method</label>
+          <div class="method-grid">
+            <div class="m-opt active" data-wm="Nagad" onclick="selectWithdrawMethod('Nagad')">Nagad</div>
+            <div class="m-opt" data-wm="bKash" onclick="selectWithdrawMethod('bKash')">bKash</div>
+            <div class="m-opt" data-wm="Rocket" onclick="selectWithdrawMethod('Rocket')">Rocket</div>
+            <div class="m-opt" data-wm="Upay" onclick="selectWithdrawMethod('Upay')">Upay</div>
+            <div class="m-opt" data-wm="Bank" onclick="selectWithdrawMethod('Bank')" style="grid-column:span 2">Bank Transfer</div>
           </div>
-          <button type="button" class="ghost" onclick="logoutAdmin()">Logout</button>
-        </div>
-
-        <div class="box">
-          <h3>User ID Control (Ban / Lock / Withdraw Lock)</h3>
-          <label for="targetUserId">Target User ID</label>
-          <input type="text" id="targetUserId" placeholder="e.g. USER101" />
-
-          <label for="balanceDeltaInput">Balance Adjustment (+/- Amount, optional)</label>
-          <input type="number" step="0.01" id="balanceDeltaInput" placeholder="e.g. 50 or -10" />
-
-          <div class="grid3" style="margin-top:10px">
-            <button type="button" class="danger" onclick="sendUserAction('BAN')">Ban User</button>
-            <button type="button" class="ghost" onclick="sendUserAction('UNBAN')">Unban</button>
-            <button type="button" class="danger" onclick="sendUserAction('LOCK')">Lock Account</button>
-            <button type="button" class="ghost" onclick="sendUserAction('UNLOCK')">Unlock</button>
-            <button type="button" class="danger" onclick="sendUserAction('WITHDRAW_LOCK')">Withdraw Lock</button>
-            <button type="button" class="ghost" onclick="sendUserAction('WITHDRAW_UNLOCK')">Withdraw Unlock</button>
+          <div id="mfsFieldsWrap">
+            <label id="mfsLabel">Nagad Account Number</label>
+            <input type="tel" id="mfsNumberInput" placeholder="01XXXXXXXXX">
           </div>
-          <button type="button" class="primary" style="width:100%;margin-top:8px" onclick="sendUserAction('BALANCE')">Apply Balance Change</button>
+          <div id="bankFieldsWrap" style="display:none">
+            <label>Account Holder Name</label>
+            <input type="text" id="bankHolderName" placeholder="Full Name on Bank Account">
+            <label>Bank Name</label>
+            <input type="text" id="bankName" placeholder="Bank Name">
+            <label>Branch Code</label>
+            <input type="text" id="bankBranchCode" placeholder="Branch Code">
+            <label>Bank Account Number</label>
+            <input type="text" id="bankAccNumber" placeholder="Account Number">
+          </div>
+          <label>Withdraw Amount (USD)</label>
+          <input type="number" id="wdAmountInput" min="5" step="0.01" placeholder="Minimum $5.00" required>
+          <label>Transaction Password</label>
+          <input type="password" id="wdTxPassword" placeholder="Enter your Transaction Password" required>
+          <button type="submit" class="primary">Submit Withdrawal Request</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="card-box">
+      <div class="h2" style="font-size:16px">Recharge &amp; Withdrawal History</div>
+      <div id="walletHistoryList" class="list"></div>
+    </div>
+  </section>
+
+  <!-- PAGE 6: OFFICIAL SPONSORS, PLATFORM OVERVIEW & ADMIN PANEL -->
+  <section id="page-more" class="page">
+    <div class="sponsor-section">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span class="eyebrow">PAGE 6 · OFFICIAL SPONSORS &amp; FOOD PARTNERS</span>
+        <span class="smallprint">Verified Brands</span>
+      </div>
+      <div class="sponsor-grid">
+        <div class="sponsor-badge"><div class="sp-icon" style="background:#e11d48">CX</div><span>Chillox</span></div>
+        <div class="sponsor-badge"><div class="sp-icon" style="background:#f97316">TO</div><span>Takeout</span></div>
+        <div class="sponsor-badge"><div class="sp-icon" style="background:#d97706">BK</div><span>Burger King</span></div>
+        <div class="sponsor-badge"><div class="sp-icon" style="background:#b91c1c">HR</div><span>Haldiram's</span></div>
+        <div class="sponsor-badge"><div class="sp-icon" style="background:#15803d">BB</div><span>Barbeque Nation</span></div>
+        <div class="sponsor-badge"><div class="sp-icon" style="background:#0284c7">AM</div><span>Amul India</span></div>
+        <div class="sponsor-badge"><div class="sp-icon" style="background:#7c3aed">SW</div><span>Swiggy Partner</span></div>
+        <div class="sponsor-badge"><div class="sp-icon" style="background:#dc2626">ZM</div><span>Zomato India</span></div>
+      </div>
+    </div>
+
+    <div class="card-box">
+      <div class="eyebrow">PLATFORM GUIDELINES</div>
+      <div class="h2" style="font-size:16px">How NEXORA Works</div>
+      <div class="smallprint">
+        • <strong>Food Frame:</strong> Minimum investment $15, 7-day lock period, profit claim available every 12 hours.<br>
+        • <strong>Daily Work:</strong> Watch the daily video and pass all MCQ questions to collect Gift Points.<br>
+        • <strong>Spin &amp; Gifts:</strong> Unlock daily spin after first recharge and redeem points for home delivery gifts.
+      </div>
+    </div>
+
+    <div class="card-box" style="text-align:center">
+      <div class="eyebrow">ADMINISTRATION</div>
+      <div class="h2" style="font-size:16px">Admin Management Panel</div>
+      <button type="button" class="admin-btn-indigo" style="width:100%;font-size:12.5px;padding:11px 16px;border-radius:11px;border:0" onclick="openAdminModal()">Open Admin Panel (MOUS94002)</button>
+      <div class="smallprint" style="margin-top:8px">NEXORA DIGITAL SOLUTION · All Rights Reserved</div>
+    </div>
+  </section>
+
+</main>
+
+<!-- 6-PAGE BOTTOM NAVIGATION -->
+<nav class="bottom-nav">
+  <button class="active" data-page="page-auth" onclick="goPage('page-auth')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    Account
+  </button>
+  <button data-page="page-work" onclick="goPage('page-work')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+    Work
+  </button>
+  <button data-page="page-food" onclick="goPage('page-food')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+    Food
+  </button>
+  <button data-page="page-rewards" onclick="goPage('page-rewards')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+    Gifts
+  </button>
+  <button data-page="page-wallet" onclick="goPage('page-wallet')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+    Wallet
+  </button>
+  <button data-page="page-more" onclick="goPage('page-more')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+    More
+  </button>
+</nav>
+
+<div class="modal" id="investModal">
+  <div class="dialog">
+    <h3 style="margin-top:0" id="invModalTitle">Invest in Food Package</h3>
+    <p class="muted" style="font-size:12.5px" id="invModalDesc"></p>
+    <div style="display:flex;gap:8px">
+      <button class="ghost" style="flex:1" onclick="closeModal('investModal')">Cancel</button>
+      <button class="primary" style="flex:1" onclick="confirmFoodInvest()">Confirm Invest</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="giftClaimModal">
+  <div class="dialog">
+    <h3 style="margin-top:0" id="giftModalTitle">Claim Gift Reward</h3>
+    <form onsubmit="submitGiftDelivery(event)">
+      <label>Receiver Full Name</label>
+      <input type="text" id="giftReceiverName" required>
+      <label>Phone Number</label>
+      <input type="tel" id="giftReceiverPhone" required>
+      <label>Full Home Delivery Address</label>
+      <textarea id="giftReceiverAddress" rows="2" required></textarea>
+      <div style="display:flex;gap:8px">
+        <button type="button" class="ghost" style="flex:1" onclick="closeModal('giftClaimModal')">Cancel</button>
+        <button type="submit" class="primary" style="flex:1">Confirm Delivery</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="modal" id="googleModal">
+  <div class="dialog">
+    <h3 style="margin-top:0">Google Account Registration</h3>
+    <form onsubmit="handleGoogleSubmit(event)">
+      <label>Full Name</label>
+      <input type="text" id="gName" required>
+      <label>Gmail Address</label>
+      <input type="email" id="gEmail" required>
+      <label>Date of Birth</label>
+      <input type="date" id="gDob" required>
+      <div style="display:flex;gap:8px">
+        <button type="button" class="ghost" style="flex:1" onclick="closeModal('googleModal')">Cancel</button>
+        <button type="submit" class="primary" style="flex:1">Verify &amp; Continue</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ADMIN MODAL (MOUS94002 + INDIGO/GOLD THEME) -->
+<div class="modal" id="adminModal">
+  <div class="dialog admin-dialog">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <div>
+        <div style="font-size:10px;letter-spacing:1.4px;color:#fbbf24;font-weight:850">SINGLE ADMIN GATE</div>
+        <h3 style="margin:0;color:#fff">Admin Control Panel (MOUS94002)</h3>
+      </div>
+      <button type="button" class="ghost" style="padding:4px 10px;font-size:11px;background:#1e293b;color:#f8fafc;border-color:#334155" onclick="closeModal('adminModal')">Close</button>
+    </div>
+
+    <div id="adminGate">
+      <div class="smallprint" style="margin-bottom:8px">Restricted to <strong>MOUS94002</strong> &amp; <strong>ecurrencyexchanger2023@gmail.com</strong></div>
+      <form onsubmit="submitPermanentAdminLogin(event)">
+        <label>Admin Username</label>
+        <input type="text" id="admLoginUser" value="MOUS94002" required>
+        <label>Password</label>
+        <input type="password" id="admLoginPass" placeholder="Moushumi21@" required>
+        <label>Google Authenticator (6-Digit Code)</label>
+        <input type="text" id="admLoginTotp" maxlength="6" placeholder="000000" required>
+        <button type="submit" class="admin-btn-gold" style="width:100%;margin-top:6px;padding:11px;border-radius:11px;border:0">Login to Admin Panel</button>
+      </form>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px">
+        <button type="button" class="admin-btn-indigo" style="padding:9px;border-radius:10px;border:0;font-size:11.5px" onclick="openGateSubPanel('add2fa')">+ Add 2-Step Verification</button>
+        <button type="button" class="admin-btn-indigo" style="padding:9px;border-radius:10px;border:0;font-size:11.5px" onclick="openGateSubPanel('recover')">Reset Password / 2-Step</button>
+      </div>
+
+      <div id="gateSubAdd2fa" class="admin-box" style="display:none">
+        <h4 style="margin:0 0 6px;color:#fbbf24">Add 2-Step Verification (Google Authenticator)</h4>
+        <label>Current Password</label>
+        <input type="password" id="add2faCurPass" placeholder="Moushumi21@">
+        <label>Setup Key (Base32)</label>
+        <div style="display:flex;gap:6px">
+          <input type="text" id="add2faKey" value="O6ZMIBPFU7VRNKXG7C33YJVMLOAVB4HC" style="margin:0">
+          <button type="button" class="admin-btn-indigo" style="padding:8px 10px;font-size:11px;white-space:nowrap;border-radius:10px;border:0" onclick="genBase32ForGate()">New Key</button>
+        </div>
+        <label style="margin-top:8px">6-Digit Authenticator Code</label>
+        <input type="text" id="add2faCode" maxlength="6" placeholder="000000">
+        <button type="button" class="admin-btn-gold" style="width:100%;padding:10px;border-radius:10px;border:0" onclick="saveGate2Fa()">Save 2-Step Verification</button>
+      </div>
+
+      <div id="gateSubRecover" class="admin-box" style="display:none">
+        <h4 style="margin:0 0 6px;color:#fbbf24">Single Gmail Recovery (ecurrencyexchanger2023@gmail.com)</h4>
+        <label>Admin Gmail</label>
+        <input type="email" id="recGmailInput" value="ecurrencyexchanger2023@gmail.com">
+        <label>Recovery Purpose</label>
+        <select id="recPurposeSelect">
+          <option value="PASSWORD_RESET">Reset Password</option>
+          <option value="2STEP_RECOVER">Recover / Reset 2-Step Authenticator</option>
+        </select>
+        <button type="button" class="admin-btn-indigo" style="width:100%;padding:10px;border-radius:10px;border:0" onclick="sendSingleGmailChallenge()">Send OTP &amp; Verification Link</button>
+        <div id="recLinkStatus" class="smallprint" style="margin-top:8px;color:#fbbf24;font-weight:700"></div>
+        <label>6-Digit OTP</label>
+        <input type="text" id="recOtpInput" maxlength="6" placeholder="123456">
+        <label>New Password (min 8 chars)</label>
+        <input type="password" id="recNewPassInput" placeholder="Enter new password">
+        <label>New 2-Step Setup Key (optional)</label>
+        <input type="text" id="recNewTotpSecret" placeholder="Base32 key">
+        <label>6-Digit Code from New Key</label>
+        <input type="text" id="recNewTotpCode" maxlength="6" placeholder="000000">
+        <button type="button" class="admin-btn-gold" style="width:100%;padding:10px;border-radius:10px;border:0" onclick="completeSingleGmailReset()">Verify &amp; Save Changes</button>
+      </div>
+    </div>
+
+    <div id="adminBody" style="display:none;max-height:70vh;overflow-y:auto">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <span class="pill" style="background:#fef3c7;color:#92400e">Active: MOUS94002</span>
+        <button type="button" class="ghost" style="padding:4px 10px;font-size:11px;background:#1e293b;color:#f8fafc;border-color:#334155" onclick="logoutAdmin()">Logout</button>
+      </div>
+
+      <div class="seg-tabs">
+        <button type="button" class="active" onclick="switchAdmView('adm-ctrl',this)">User &amp; Notice</button>
+        <button type="button" onclick="switchAdmView('adm-yt',this)">Video &amp; Quiz</button>
+        <button type="button" onclick="switchAdmView('adm-tx',this)">Wallet &amp; Gifts</button>
+        <button type="button" onclick="switchAdmView('adm-users',this)">Customers</button>
+        <button type="button" onclick="switchAdmView('adm-foods',this)">Food Prices</button>
+      </div>
+
+      <div id="adm-ctrl">
+        <div class="admin-box">
+          <h4 style="margin:0 0 6px;color:#fbbf24">User ID Control &amp; Balance</h4>
+          <label>Target User ID</label>
+          <input type="text" id="targetUserId" placeholder="e.g. NXU-... or USER101">
+          <label>Balance Change (+/- Amount)</label>
+          <input type="number" step="0.01" id="balanceDeltaInput" placeholder="e.g. 25 or -5">
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px">
+            <button type="button" class="ghost" style="padding:7px;font-size:11px;background:#7f1d1d;color:#fff;border-color:#991b1b" onclick="sendUserAction('BAN')">Ban</button>
+            <button type="button" class="ghost" style="padding:7px;font-size:11px;background:#1e293b;color:#fff;border-color:#475569" onclick="sendUserAction('UNBAN')">Unban</button>
+            <button type="button" class="ghost" style="padding:7px;font-size:11px;background:#7f1d1d;color:#fff;border-color:#991b1b" onclick="sendUserAction('LOCK')">Lock</button>
+            <button type="button" class="ghost" style="padding:7px;font-size:11px;background:#1e293b;color:#fff;border-color:#475569" onclick="sendUserAction('UNLOCK')">Unlock</button>
+            <button type="button" class="ghost" style="padding:7px;font-size:11px;background:#7f1d1d;color:#fff;border-color:#991b1b" onclick="sendUserAction('WITHDRAW_LOCK')">WD Lock</button>
+            <button type="button" class="ghost" style="padding:7px;font-size:11px;background:#1e293b;color:#fff;border-color:#475569" onclick="sendUserAction('WITHDRAW_UNLOCK')">WD Unlock</button>
+          </div>
+          <button type="button" class="admin-btn-gold" style="width:100%;margin-top:8px;padding:10px;border-radius:10px;border:0" onclick="sendUserAction('BALANCE')">Apply Balance Change</button>
         </div>
 
-        <div class="box">
-          <h3>Send Urgent Notice</h3>
-          <label for="noticeTarget">Target User ID (use ALL for everyone)</label>
-          <input type="text" id="noticeTarget" value="ALL" />
-          <label for="noticeTitle">Notice Title</label>
-          <input type="text" id="noticeTitle" placeholder="Urgent System Notice" />
-          <label for="noticeMessage">Notice Message</label>
-          <textarea id="noticeMessage" rows="2" placeholder="Write notice details..."></textarea>
-          <button type="button" class="primary" style="width:100%;margin-top:10px" onclick="sendUrgentNotice()">Publish Notice</button>
+        <div class="admin-box">
+          <h4 style="margin:0 0 6px;color:#fbbf24">Send Urgent Notice</h4>
+          <label>Target User ID (ALL for everyone)</label>
+          <input type="text" id="noticeTarget" value="ALL">
+          <label>Notice Title</label>
+          <input type="text" id="noticeTitle" placeholder="Urgent System Notice">
+          <label>Notice Message</label>
+          <textarea id="noticeMessage" rows="2" placeholder="Write notice..."></textarea>
+          <button type="button" class="admin-btn-indigo" style="width:100%;padding:10px;border-radius:10px;border:0" onclick="sendUrgentNotice()">Publish Notice</button>
         </div>
 
-        <div class="box">
-          <h3>Send Claimable Surprise Gift Box</h3>
-          <label for="giftTarget">Target User ID (use ALL for everyone)</label>
-          <input type="text" id="giftTarget" value="ALL" />
-          <label for="giftLabel">Gift Box Label</label>
-          <input type="text" id="giftLabel" placeholder="NEXORA Surprise Reward" />
-          <label for="giftReward">Reward Amount</label>
-          <input type="number" step="0.01" id="giftReward" placeholder="25" />
-          <button type="button" class="primary" style="width:100%;margin-top:10px" onclick="sendGiftBox()">Send Gift Box</button>
+        <div class="admin-box">
+          <h4 style="margin:0 0 6px;color:#fbbf24">Send Claimable Surprise Gift Box</h4>
+          <label>Target User ID (ALL for everyone)</label>
+          <input type="text" id="giftTarget" value="ALL">
+          <label>Gift Label</label>
+          <input type="text" id="giftLabel" placeholder="NEXORA Surprise Reward">
+          <label>Reward Amount</label>
+          <input type="number" step="0.01" id="giftReward" placeholder="25">
+          <button type="button" class="admin-btn-gold" style="width:100%;padding:10px;border-radius:10px;border:0" onclick="sendGiftBox()">Send Gift Box</button>
         </div>
 
-        <div id="adminLiveSummary" class="box">Loading live state...</div>
+        <div id="adminLiveSummary" class="admin-box smallprint">Loading live state...</div>
+      </div>
+
+      <div id="adm-yt" style="display:none">
+        <form onsubmit="adminSaveDailyTask(event)" class="admin-box">
+          <label>Video Title</label>
+          <input type="text" id="admYtTitle" required>
+          <label>YouTube Video URL</label>
+          <input type="url" id="admYtUrl" required>
+          <label>MCQ Question 1</label>
+          <input type="text" id="admQ1" required>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px">
+            <input type="text" id="admQ1A" placeholder="Option A" required>
+            <input type="text" id="admQ1B" placeholder="Option B" required>
+            <input type="text" id="admQ1C" placeholder="Option C" required>
+          </div>
+          <select id="admQ1Ans"><option value="0">Option A</option><option value="1">Option B</option><option value="2">Option C</option></select>
+          <label>MCQ Question 2</label>
+          <input type="text" id="admQ2" required>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px">
+            <input type="text" id="admQ2A" placeholder="Option A" required>
+            <input type="text" id="admQ2B" placeholder="Option B" required>
+            <input type="text" id="admQ2C" placeholder="Option C" required>
+          </div>
+          <select id="admQ2Ans"><option value="0">Option A</option><option value="1">Option B</option><option value="2">Option C</option></select>
+          <button type="submit" class="admin-btn-gold" style="width:100%;padding:10px;border-radius:10px;border:0">Publish Today's Video &amp; Quiz</button>
+        </form>
+        <div class="table-wrap" style="margin-top:10px"><table id="admYtTbl"></table></div>
+      </div>
+
+      <div id="adm-tx" style="display:none">
+        <h4>Wallet Requests</h4>
+        <div class="table-wrap"><table id="admWalletTbl"></table></div>
+        <h4 style="margin-top:12px">Gift Delivery Orders</h4>
+        <div class="table-wrap"><table id="admGiftTbl"></table></div>
+      </div>
+
+      <div id="adm-users" style="display:none">
+        <h4>Registered Customers</h4>
+        <div class="table-wrap"><table id="admUsersTbl"></table></div>
+      </div>
+
+      <div id="adm-foods" style="display:none">
+        <h4>Update Food Prices (Min $15)</h4>
+        <div class="table-wrap"><table id="admFoodsTbl"></table></div>
       </div>
     </div>
   </div>
+</div>
 
-  <script>
-    const $ = (id) => document.getElementById(id);
-    let adminAuthToken = sessionStorage.getItem('nx_admin_token') || '';
-    let activeResetLinkToken = '';
+<script>
+const defaultFoods = [
+  {name:'Gourmet Burger',price:15,desc:'Juicy layered burger with melted cheese.',img:'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80'},
+  {name:'Premium Meat Box',price:22,desc:'Loaded meat, sides & signature sauces.',img:'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80'},
+  {name:'Sub Sandwich',price:18,desc:'Fresh bread, crisp veggies & tender filling.',img:'https://images.unsplash.com/photo-1553909489-cd47e0ef937f?auto=format&fit=crop&w=600&q=80'},
+  {name:'Chicken Wings',price:20,desc:'Crispy wings coated in smoky rich glaze.',img:'https://images.unsplash.com/photo-1527477396000-e27163b481c2?auto=format&fit=crop&w=600&q=80'},
+  {name:'Shawarma',price:17,desc:'Seasoned filling wrapped with fresh salad.',img:'https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=600&q=80'},
+  {name:'Fried Chicken',price:21,desc:'Crunchy golden fried chicken pieces.',img:'https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=600&q=80'},
+  {name:'Pizza',price:25,desc:'Cheesy pizza with generous toppings.',img:'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=600&q=80'},
+  {name:'Loaded Fries',price:15,desc:'Golden fries with cheddar & house sauce.',img:'https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=600&q=80'},
+  {name:'Chicken Rice Bowl',price:19,desc:'Hearty rice bowl with grilled chicken.',img:'https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=600&q=80'},
+  {name:'Chicken Nuggets',price:16,desc:'Bite-size crispy chicken favourites.',img:'https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=600&q=80'},
+  {name:'Desserts',price:15,desc:'Rich sweet chocolate dessert treat.',img:'https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=600&q=80'},
+  {name:'Milkshakes',price:15,desc:'Creamy chilled shakes in classic flavours.',img:'https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=600&q=80'}
+];
 
-    function toggleView(view) {
-      $('userView').style.display = view === 'user' ? 'block' : 'none';
-      $('adminView').style.display = view === 'admin' ? 'block' : 'none';
-      if (view === 'admin' && adminAuthToken) {
-        $('adminGate').style.display = 'none';
-        $('adminBody').style.display = 'block';
-        refreshAdminState();
-      }
-    }
+const defaultDailyTasks = [{
+  id:'YT-DEFAULT-01',
+  date:new Date().toLocaleDateString(),
+  title:'NEXORA Digital Business & Customer Service Essentials',
+  embedUrl:'https://www.youtube.com/embed/aqz-KE-bpKQ?rel=0',
+  questions:[
+    {q:'১. Daily Task সম্পন্ন করতে কী প্রয়োজন?',options:['শুধু ভিডিও প্লে করা','ভিডিও দেখে সব MCQ প্রশ্নের সঠিক উত্তর দেওয়া','পেজ রিফ্রেশ করা'],ans:1},
+    {q:'২. Food Investment প্যাকেজের আনলক সময় কত দিন?',options:['৩ দিন','৭ দিন','১৫ দিন'],ans:1}
+  ]
+}];
 
-    function openGateSubPanel(which) {
-      $('gateSubAdd2fa').style.display = which === 'add2fa' ? 'block' : 'none';
-      $('gateSubRecover').style.display = which === 'recover' ? 'block' : 'none';
-    }
+const giftItems = [
+  {id:'G1',name:'ANDROID MOBILE',pts:3200,img:'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=500&q=80'},
+  {id:'G2',name:'CYCLE',pts:2400,img:'https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=500&q=80'},
+  {id:'G3',name:'RICE COOKER',pts:950,img:'https://images.unsplash.com/photo-1585515320310-259814833e62?auto=format&fit=crop&w=500&q=80'},
+  {id:'G4',name:'BLENDER',pts:820,img:'https://images.unsplash.com/photo-1570222094114-d054a817e56b?auto=format&fit=crop&w=500&q=80'}
+];
 
-    function genBase32ForGate() {
-      const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
-      const bytes = new Uint8Array(32);
-      crypto.getRandomValues(bytes);
-      $('add2faKey').value = Array.from(bytes, (b) => alphabet[b % alphabet.length]).join('');
-    }
+const wheelSlices = [
+  {label:'10 Pts',pts:10},{label:'18 Pts',pts:18},{label:'12 Pts',pts:12},{label:'22 Pts',pts:22},
+  {label:'15 Pts',pts:15},{label:'25 Pts',pts:25},{label:'14 Pts',pts:14},{label:'80 Pts',pts:80}
+];
 
-    async function submitPermanentAdminLogin(e) {
-      e.preventDefault();
-      const username = $('admLoginUser').value.trim();
-      const password = $('admLoginPass').value;
-      const totpCode = $('admLoginTotp').value.replace(/\s+/g, '');
+let foods = JSON.parse(localStorage.getItem('nx_foods_v6') || 'null') || defaultFoods;
+let dailyTasks = JSON.parse(localStorage.getItem('nx_yt_tasks_v6') || 'null') || defaultDailyTasks;
+let taskCompletions = JSON.parse(localStorage.getItem('nx_yt_done_v6') || '[]');
+let users = JSON.parse(localStorage.getItem('nx_users_v6') || '[]');
+let pendingSignup = JSON.parse(localStorage.getItem('nx_pending_v6') || 'null');
+let currentUser = JSON.parse(localStorage.getItem('nx_cur_user_v6') || 'null');
+let investments = JSON.parse(localStorage.getItem('nx_invests_v6') || '[]');
+let referrals = JSON.parse(localStorage.getItem('nx_refs_v6') || '[]');
+let walletTxs = JSON.parse(localStorage.getItem('nx_wallet_v6') || '[]');
+let giftOrders = JSON.parse(localStorage.getItem('nx_gifts_v6') || '[]');
 
-      const res = await fetch('/api/admin/login', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ username, password, totpCode })
-      });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok || !data.ok) return alert(data.message || 'Login failed.');
+let selectedFoodIdx = null, selectedGiftObj = null, selectedWithdrawMethod = 'Nagad';
+let wheelRotation = 0, isSpinning = false, quizFeedbackMsg = '', currentCaptchaCode = '';
+let adminAuthToken = sessionStorage.getItem('nx_admin_token') || '', activeResetLinkToken = '';
 
-      adminAuthToken = data.token;
-      sessionStorage.setItem('nx_admin_token', adminAuthToken);
-      $('admLoginTotp').value = '';
-      $('adminGate').style.display = 'none';
-      $('adminBody').style.display = 'block';
-      refreshAdminState();
-    }
+const $ = id => document.getElementById(id);
 
-    function logoutAdmin() {
-      adminAuthToken = '';
-      sessionStorage.removeItem('nx_admin_token');
-      $('adminBody').style.display = 'none';
-      $('adminGate').style.display = 'block';
-    }
+function saveState(){
+  localStorage.setItem('nx_foods_v6', JSON.stringify(foods));
+  localStorage.setItem('nx_yt_tasks_v6', JSON.stringify(dailyTasks));
+  localStorage.setItem('nx_yt_done_v6', JSON.stringify(taskCompletions));
+  localStorage.setItem('nx_users_v6', JSON.stringify(users));
+  localStorage.setItem('nx_pending_v6', JSON.stringify(pendingSignup));
+  localStorage.setItem('nx_cur_user_v6', JSON.stringify(currentUser));
+  localStorage.setItem('nx_invests_v6', JSON.stringify(investments));
+  localStorage.setItem('nx_refs_v6', JSON.stringify(referrals));
+  localStorage.setItem('nx_wallet_v6', JSON.stringify(walletTxs));
+  localStorage.setItem('nx_gifts_v6', JSON.stringify(giftOrders));
+}
 
-    async function saveGate2Fa() {
-      const password = $('add2faCurPass').value;
-      const newTotpSecret = $('add2faKey').value.trim().toUpperCase();
-      const totpCode = $('add2faCode').value.replace(/\s+/g, '');
+function goPage(pageId){
+  if(pageId !== 'page-auth' && pageId !== 'page-more' && !currentUser){
+    alert('Please complete Sign Up, Verify, and Sign In first.');
+    pageId = 'page-auth';
+  }
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  $(pageId).classList.add('active');
+  document.querySelectorAll('.bottom-nav button').forEach(b => b.classList.toggle('active', b.dataset.page === pageId));
+  document.querySelectorAll('.p-chip').forEach(c => c.classList.toggle('active', c.dataset.page === pageId));
+  window.scrollTo({top:0, behavior:'smooth'});
+  renderAll();
+}
 
-      const res = await fetch('/api/admin/save-2fa', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ username: 'MOUS94002', password, newTotpSecret, totpCode })
-      });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok || !data.ok) return alert(data.message || 'Failed to save 2-Step.');
-      $('add2faCode').value = '';
-      alert(data.message);
-    }
+function closeModal(id){ $(id).classList.remove('open'); }
 
-    async function sendSingleGmailChallenge() {
-      const email = $('recGmailInput').value.trim().toLowerCase();
-      const purpose = $('recPurposeSelect').value;
+function updateDigitalClock(){
+  const now = new Date();
+  if($('liveDigitalClock')){
+    $('liveDigitalClock').textContent = now.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+    $('liveDigitalDate').textContent = now.toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'short',day:'numeric'});
+  }
+}
 
-      const res = await fetch('/api/admin/request-recovery', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, purpose })
-      });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok || !data.ok) return alert(data.message || 'Could not send OTP/link.');
+function toYouTubeEmbed(url){
+  try{
+    const u = new URL(url);
+    let vid = u.searchParams.get('v') || (u.hostname.includes('youtu.be') ? u.pathname.slice(1) : '');
+    return vid ? `https://www.youtube.com/embed/${vid}?rel=0` : url;
+  } catch(e){ return url; }
+}
 
-      activeResetLinkToken = data.linkToken || '';
-      $('recLinkStatus').textContent = data.message + (data.previewOtp ? ` [Dev OTP: ${data.previewOtp}]` : '');
-      if (data.previewLink) console.log('Verification Link:', data.previewLink);
-    }
+function handleVerifyTabClick(){
+  if(!pendingSignup){ alert('আগে 1. Sign Up সম্পন্ন করুন।'); setAuthStep('signup'); return; }
+  setAuthStep('verify');
+}
 
-    window.addEventListener('message', (event) => {
-      if (event.data && event.data.type === 'NEXORA_EMAIL_VERIFIED') {
-        activeResetLinkToken = event.data.token;
-        if ($('recLinkStatus')) {
-          $('recLinkStatus').textContent = 'Email link verified! Enter your new password/2-Step and click Verify & Save Changes.';
-        }
-      }
-    });
+function updateVerifyTabState(){
+  const vBtn = $('btnStepVerify');
+  if(vBtn) vBtn.style.opacity = pendingSignup ? '1' : '.55';
+}
 
-    async function completeSingleGmailReset() {
-      const res = await fetch('/api/admin/complete-reset', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          linkToken: activeResetLinkToken,
-          otp: $('recOtpInput').value.trim(),
-          newPassword: $('recNewPassInput').value,
-          newTotpSecret: $('recNewTotpSecret').value.trim().toUpperCase(),
-          verifyTotpCodeInput: $('recNewTotpCode').value.replace(/\s+/g, '')
-        })
-      });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok || !data.ok) return alert(data.message || 'Reset failed.');
+function setAuthStep(step){
+  if(step === 'verify' && !pendingSignup) step = 'signup';
+  ['signup','verify','signin'].forEach(s => {
+    $('step-' + s).style.display = (s === step) ? 'block' : 'none';
+    $('btnStep' + s.charAt(0).toUpperCase() + s.slice(1)).classList.toggle('active', s === step);
+  });
+  updateVerifyTabState();
+  if(step === 'verify' && pendingSignup){
+    refreshCaptcha();
+    $('verifyTargetText').textContent = `Sign Up সম্পন্ন হয়েছে! এখন ${pendingSignup.contact}-এর জন্য NID ও Captcha ভেরিফিকেশন দিন।`;
+  }
+}
 
-      $('recOtpInput').value = '';
-      $('recNewPassInput').value = '';
-      $('recNewTotpSecret').value = '';
-      $('recNewTotpCode').value = '';
-      alert(data.message);
-    }
+function toggleForgotPassBox(show){ if($('forgotPassBox')) $('forgotPassBox').style.display = show ? 'block' : 'none'; }
 
-    async function sendUserAction(action) {
-      const userId = $('targetUserId').value.trim();
-      if (!userId) return alert('Enter a Target User ID.');
-      const deltaRaw = $('balanceDeltaInput').value;
-      const balanceDelta = action === 'BALANCE' ? Number(deltaRaw) : undefined;
+function handleSignUp(e){
+  e.preventDefault();
+  const name = $('suName').value.trim(), dob = $('suDob').value, contact = $('suContact').value.trim();
+  const pass = $('suPass').value, confirmPass = $('suConfirmPass').value, txPass = $('suTxPass').value;
+  if(pass !== confirmPass) return alert('Password এবং Confirm Password মিলছে না।');
+  if(users.some(u => u.contact.toLowerCase() === contact.toLowerCase())){
+    alert('এই ইমেইল বা ফোন দিয়ে ইতিমধ্যে অ্যাকাউন্ট রয়েছে। Sign In করুন।');
+    setAuthStep('signin'); $('siContact').value = contact; return;
+  }
+  pendingSignup = {
+    id:'NXU-' + Date.now().toString(36).toUpperCase(),
+    name, dob, contact, pass, txPass,
+    verified:false, firstRechargeDone:false, balance:0, points:0, spinCount:0,
+    refCode:'NEX-' + Math.floor(1000 + Math.random()*9000), lastSpinDate:''
+  };
+  saveState();
+  setAuthStep('verify');
+}
 
-      const res = await fetch('/api/admin/user-control', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${adminAuthToken}`
-        },
-        body: JSON.stringify({ userId, action, balanceDelta })
-      });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok || !data.ok) return alert(data.message || 'Action failed.');
-      $('balanceDeltaInput').value = '';
-      refreshAdminState();
-    }
+function refreshCaptcha(){
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  currentCaptchaCode = Array.from({length:5}, () => chars.charAt(Math.floor(Math.random()*chars.length))).join('');
+  if($('captchaCodeBox')) $('captchaCodeBox').textContent = currentCaptchaCode;
+  if($('captchaAnswerInput')) $('captchaAnswerInput').value = '';
+}
 
-    async function sendUrgentNotice() {
-      const res = await fetch('/api/admin/notice', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${adminAuthToken}`
-        },
-        body: JSON.stringify({
-          targetUserId: $('noticeTarget').value.trim() || 'ALL',
-          title: $('noticeTitle').value.trim(),
-          message: $('noticeMessage').value.trim()
-        })
-      });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok || !data.ok) return alert(data.message || 'Failed to send notice.');
-      $('noticeTitle').value = '';
-      $('noticeMessage').value = '';
-      refreshAdminState();
-    }
+async function handleVerify(e){
+  e.preventDefault();
+  if(!pendingSignup) return setAuthStep('signup');
+  const nidNo = $('nidNumberInput').value.trim().replace(/\s+/g,'');
+  const presentAddr = $('nidPresentAddress').value.trim();
+  const emergencyPhone = $('nidEmergencyPhone').value.trim();
+  const capInput = $('captchaAnswerInput').value.trim().toUpperCase();
+  if(!/^(\d{10}|\d{13}|\d{17})$/.test(nidNo)) return alert('NID নম্বর ১০, ১৩ বা ১৭ ডিজিটের হতে হবে।');
+  if(capInput !== currentCaptchaCode) return alert('Captcha কোড মিলেনি।');
 
-    async function sendGiftBox() {
-      const res = await fetch('/api/admin/gift-box', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${adminAuthToken}`
-        },
-        body: JSON.stringify({
-          targetUserId: $('giftTarget').value.trim() || 'ALL',
-          label: $('giftLabel').value.trim(),
-          rewardAmount: Number($('giftReward').value)
-        })
-      });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok || !data.ok) return alert(data.message || 'Failed to send gift box.');
-      $('giftLabel').value = '';
-      $('giftReward').value = '';
-      refreshAdminState();
-    }
+  pendingSignup.verified = true;
+  pendingSignup.nidNumber = nidNo;
+  pendingSignup.presentAddress = presentAddr;
+  pendingSignup.emergencyPhone = emergencyPhone;
+  users.unshift(pendingSignup);
+  const doneUser = {...pendingSignup};
+  pendingSignup = null;
+  saveState();
+  alert(`✅ Verified! User ID: ${doneUser.id}`);
+  setAuthStep('signin');
+  $('siContact').value = doneUser.contact;
+}
 
-    async function refreshAdminState() {
-      const res = await fetch('/api/admin/state', {
-        headers: { 'Authorization': `Bearer ${adminAuthToken}` }
-      });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok || !data.ok) return;
-      const st = data.state;
-      const userCount = Object.keys(st.users || {}).length;
-      $('adminLiveSummary').innerHTML = `
-        <strong>Live Summary:</strong> Tracked Users: <b>${userCount}</b> | Notices: <b>${(st.notices || []).length}</b> | Gift Boxes: <b>${(st.gifts || []).length}</b>
-      `;
-    }
+function handleSignIn(e){
+  e.preventDefault();
+  const contact = $('siContact').value.trim().toLowerCase(), pass = $('siPass').value;
+  const found = users.find(u => u.contact.toLowerCase() === contact);
+  if(!found || found.pass !== pass) return alert('ভুল ইমেইল/ফোন বা পাসওয়ার্ড।');
+  currentUser = found;
+  saveState();
+  renderAll();
+  goPage('page-auth');
+}
 
-    async function loadUserStatus() {
-      const userId = $('checkUserId').value.trim();
-      if (!userId) return alert('Enter a User ID.');
-      const res = await fetch(`/api/user/${encodeURIComponent(userId)}/status`);
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok || !data.ok) return alert(data.message || 'Could not load status.');
+function handleResetPassword(e){
+  e.preventDefault();
+  const contact = $('fpContact').value.trim().toLowerCase(), nid = $('fpNid').value.trim().replace(/\s+/g,'');
+  const newPass = $('fpNewPass').value, confPass = $('fpConfirmPass').value;
+  if(newPass !== confPass || newPass.length < 6) return alert('নতুন পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের ও সমান হতে হবে।');
+  const u = users.find(x => x.contact.toLowerCase() === contact && x.nidNumber === nid);
+  if(!u) return alert('ইমেইল/ফোন বা NID মিলেনি।');
+  u.pass = newPass;
+  if(currentUser && currentUser.id === u.id) currentUser.pass = newPass;
+  saveState();
+  toggleForgotPassBox(false);
+  alert('✅ পাসওয়ার্ড আপডেট হয়েছে।');
+}
 
-      const u = data.user;
-      const giftsHtml = (data.gifts || []).map((g) => {
-        const claimed = (g.claimedBy || []).includes(userId);
-        return `
-          <div style="margin-top:6px;padding:8px;border:1px dashed #ccc;border-radius:8px">
-            <b>${g.label}</b> — Reward: <b>${g.rewardAmount}</b>
-            ${claimed
-              ? `<span class="badge-ok"> (Claimed)</span>`
-              : `<button type="button" class="primary" style="margin-left:8px;padding:5px 10px;min-height:30px" onclick="claimGift('${userId}','${g.id}')">Claim Gift</button>`}
-          </div>
-        `;
-      }).join('') || '<div class="sub">No gift boxes available.</div>';
+function openGoogleSignup(){ $('googleModal').classList.add('open'); }
+function handleGoogleSubmit(e){
+  e.preventDefault();
+  const user = {
+    id:'NXU-' + Date.now().toString(36).toUpperCase(),
+    name:$('gName').value.trim(), dob:$('gDob').value, contact:$('gEmail').value.trim(),
+    pass:'GOOGLE_AUTH', verified:true, firstRechargeDone:true, balance:50, points:620,
+    refCode:'NEX-' + Math.floor(1000 + Math.random()*9000), lastSpinDate:''
+  };
+  users.unshift(user);
+  currentUser = user;
+  closeModal('googleModal');
+  saveState();
+  renderAll();
+}
 
-      const noticesHtml = (data.notices || []).map((n) => `
-        <div style="margin-top:6px;padding:8px;border-left:3px solid var(--warn);background:#fff">
-          <b>${n.title}</b>: ${n.message}
-        </div>
-      `).join('') || '<div class="sub">No urgent notices.</div>';
+function logoutUser(){ currentUser = null; saveState(); renderAll(); setAuthStep('signin'); }
+function syncCurrentUser(){ if(!currentUser) return; const i = users.findIndex(u => u.id === currentUser.id); if(i !== -1) users[i] = currentUser; saveState(); }
 
-      $('userStatusResult').innerHTML = `
-        <div><b>User ID:</b> ${u.userId} | <b>Balance:</b> ${u.balance}</div>
-        <div style="margin-top:4px">
-          Ban: <span class="${u.banned ? 'badge-warn' : 'badge-ok'}">${u.banned ? 'BANNED' : 'Active'}</span> |
-          Lock: <span class="${u.locked ? 'badge-warn' : 'badge-ok'}">${u.locked ? 'LOCKED' : 'Unlocked'}</span> |
-          Withdraw Lock: <span class="${u.withdrawLocked ? 'badge-warn' : 'badge-ok'}">${u.withdrawLocked ? 'LOCKED' : 'Allowed'}</span>
-        </div>
-        <div style="margin-top:10px"><b>Notices:</b>${noticesHtml}</div>
-        <div style="margin-top:10px"><b>Surprise Gift Boxes:</b>${giftsHtml}</div>
-      `;
-    }
+function renderDailyWorkPage(){
+  const t = dailyTasks[0];
+  const done = currentUser ? taskCompletions.some(c => c.userId === currentUser.id && c.taskId === t.id) : false;
+  $('dailyTaskStatusPill').textContent = done ? 'Daily Task: Completed' : 'Daily Task: Pending';
+  $('dailyTaskStatusPill').className = done ? 'pill green' : 'pill';
+  $('ytTaskTitle').textContent = t.title;
+  $('ytVideoContainer').innerHTML = `<div class="yt-frame-wrap"><iframe src="${t.embedUrl}" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`;
+  $('ytQuizContainer').innerHTML = done
+    ? `<div style="background:#e9f9f2;border:1px solid #b8e8d3;border-radius:12px;padding:12px;color:#126e4b;font-size:12.5px"><strong>✅ Daily Task Completed!</strong></div>`
+    : `<form class="quiz-box" onsubmit="submitDailyQuiz(event)">${t.questions.map((q, qi) => `<div class="q-item"><div class="q-title">${q.q}</div>${q.options.map((o, oi) => `<label class="opt-label"><input type="radio" name="mcq_${qi}" value="${oi}" required><span>${o}</span></label>`).join('')}</div>`).join('')}${quizFeedbackMsg ? `<div style="color:#b22b1e;font-size:12px;font-weight:700;margin-bottom:8px">${quizFeedbackMsg}</div>` : ''}<button type="submit" class="primary">Submit Quiz Answers</button></form>`;
+}
 
-    async function claimGift(userId, giftId) {
-      const res = await fetch(`/api/user/${encodeURIComponent(userId)}/claim-gift`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ giftId })
-      });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok || !data.ok) return alert(data.message || 'Claim failed.');
-      alert(`Claimed +${data.claimedAmount}!`);
-      loadUserStatus();
-    }
-  </script>
+function submitDailyQuiz(e){
+  e.preventDefault();
+  if(!currentUser) return alert('আগে Sign In করুন।');
+  const t = dailyTasks[0];
+  let ok = 0;
+  t.questions.forEach((q, qi) => { const p = document.querySelector(`input[name="mcq_${qi}"]:checked`); if(p && Number(p.value) === Number(q.ans)) ok++; });
+  if(ok === t.questions.length){
+    quizFeedbackMsg = '';
+    taskCompletions.unshift({id:'DONE-'+Date.now(), userId:currentUser.id, taskId:t.id, title:t.title, score:`${ok}/${t.questions.length}`, completedAt:new Date().toLocaleString()});
+    currentUser.points += 25;
+    syncCurrentUser(); renderAll();
+    alert('✅ আজকের Daily Task সম্পন্ন হয়েছে (+25 Pts)!');
+  } else {
+    quizFeedbackMsg = `❌ ${t.questions.length}টির মধ্যে ${ok}টি সঠিক হয়েছে। সব প্রশ্নের সঠিক উত্তর দিন।`;
+    renderDailyWorkPage();
+  }
+}
+
+function renderFoodFrame(){
+  $('foodGrid').innerHTML = foods.map((f, i) => `
+    <div class="food-item">
+      <div>
+        <div class="food-img-wrap"><img src="${f.img}" alt="${f.name}"><span class="wm-badge">NEXORA</span><span class="wm-center">NEXORA DIGITAL SOLUTION</span></div>
+        <h4>${f.name}</h4>
+        <p class="f-desc">${f.desc}</p>
+      </div>
+      <div>
+        <div class="food-price-bar"><span class="price-pill">$${Number(f.price).toFixed(2)}</span><span class="smallprint">7d Unlock</span></div>
+        <button class="secondary" style="padding:7px 10px;font-size:12px" onclick="openInvestModal(${i})">Invest Now</button>
+      </div>
+    </div>`).join('');
+}
+
+function openInvestModal(i){
+  if(!currentUser) return alert('আগে Account-এ Sign In করুন।');
+  selectedFoodIdx = i;
+  const f = foods[i];
+  $('invModalTitle').textContent = `Invest in ${f.name}`;
+  $('invModalDesc').textContent = `Price: $${Number(f.price).toFixed(2)} · Balance: $${Number(currentUser.balance).toFixed(2)} · 7-day lock & 12h profit claim.`;
+  $('investModal').classList.add('open');
+}
+
+function confirmFoodInvest(){
+  if(selectedFoodIdx === null || !currentUser) return;
+  const f = foods[selectedFoodIdx], price = Number(f.price);
+  if(currentUser.balance < price){ closeModal('investModal'); alert('Insufficient balance.'); goPage('page-wallet'); return; }
+  currentUser.balance = Number((currentUser.balance - price).toFixed(2));
+  const now = Date.now(), ratePct = Math.floor(Math.random()*11) + 13;
+  investments.unshift({id:'INV-'+now.toString(36).toUpperCase(), userId:currentUser.id, foodName:f.name, img:f.img, amount:price, ratePct, startTime:now, lastClaimTime:now, totalClaimed:0});
+  syncCurrentUser(); closeModal('investModal'); renderAll();
+}
+
+function claimFoodProfit(invId){
+  const inv = investments.find(x => x.id === invId);
+  if(!inv || Date.now() - inv.lastClaimTime < 12*3600000) return alert('12-hour timer not finished yet.');
+  const profit = Number(((inv.amount * (inv.ratePct/100)) / 2).toFixed(2));
+  inv.lastClaimTime = Date.now(); inv.totalClaimed = Number((inv.totalClaimed + profit).toFixed(2));
+  currentUser.balance = Number((currentUser.balance + profit).toFixed(2));
+  syncCurrentUser(); renderAll();
+  alert(`Profit Claimed: +$${profit.toFixed(2)}`);
+}
+
+function formatTimer(ms){
+  let s = Math.max(0, Math.floor(ms/1000));
+  const d = Math.floor(s/86400); s %= 86400;
+  const h = Math.floor(s/3600); s %= 3600;
+  const m = Math.floor(s/60); const sec = s % 60;
+  return `${d}d ${String(h).padStart(2,'0')}h ${String(m).padStart(2,'0')}m ${String(sec).padStart(2,'0')}s`;
+}
+
+function initWheelLabels(){
+  $('spinWheelDisc').innerHTML = wheelSlices.map((sl, i) => `<div class="wheel-label" style="transform:rotate(${i*45+22.5}deg) translate(32px,-6px)">${sl.label}</div>`).join('');
+}
+
+function spinWheel(){
+  if(isSpinning) return;
+  if(!currentUser) return alert('আগে Account-এ Sign In করুন।');
+  if(!currentUser.firstRechargeDone){ alert('🔒 প্রথম Recharge সম্পন্ন হলে Spin Wheel আনলক হবে।'); goPage('page-wallet'); return; }
+  const today = new Date().toDateString();
+  if(currentUser.lastSpinDate === today) return alert('আজকের স্পিন সম্পন্ন হয়েছে।');
+  isSpinning = true; $('spinBtn').disabled = true;
+  currentUser.spinCount = (currentUser.spinCount || 0) + 1;
+  const winIdx = (currentUser.spinCount % 30 === 0) ? 7 : Math.floor(Math.random()*7);
+  const earnedPts = (currentUser.spinCount % 30 === 0) ? 80 : (10 + Math.floor(Math.random()*16));
+  wheelRotation += 360*5 + (360 - (winIdx*45 + 22.5));
+  $('spinWheelDisc').style.transform = `rotate(${wheelRotation}deg)`;
+  setTimeout(() => {
+    isSpinning = false; $('spinBtn').disabled = false;
+    currentUser.points += earnedPts; currentUser.lastSpinDate = today;
+    syncCurrentUser(); renderAll();
+    alert(`🎉 আপনি +${earnedPts} Gift Points পেয়েছেন!`);
+  }, 4100);
+}
+
+function copyReferral(){ navigator.clipboard?.writeText($('refCodeBox').value); alert('Copied: ' + $('refCodeBox').value); }
+function addReferralRecord(e){
+  e.preventDefault();
+  if(!currentUser) return alert('আগে Sign In করুন।');
+  const friend = $('refFriendInput').value.trim(); if(!friend) return;
+  referrals.unshift({id:'REF-'+Date.now(), userId:currentUser.id, friend, bonus:3, date:new Date().toLocaleDateString()});
+  currentUser.balance = Number((currentUser.balance + 3).toFixed(2));
+  $('refFriendInput').value = ''; syncCurrentUser(); renderAll();
+}
+
+function renderGifts(){
+  const pts = currentUser ? currentUser.points : 0;
+  $('giftGrid').innerHTML = giftItems.map(g => {
+    const ok = pts >= g.pts;
+    return `<div class="gift-card"><div><div class="gift-img"><img src="${g.img}" alt="${g.name}"><span class="gift-pts-badge">${g.pts} Pts</span></div><h5>${g.name}</h5><div class="smallprint">${ok ? 'Unlocked' : `Need ${g.pts - pts} more pts`}</div></div><button class="${ok ? 'primary' : 'ghost'}" style="margin-top:7px;padding:7px;font-size:11px" onclick="openGiftClaim('${g.id}')" ${ok ? '' : 'disabled'}>${ok ? 'Claim Delivery' : 'Locked'}</button></div>`;
+  }).join('');
+}
+
+function openGiftClaim(id){
+  if(!currentUser) return alert('আগে Sign In করুন।');
+  selectedGiftObj = giftItems.find(g => g.id === id);
+  $('giftModalTitle').textContent = `Claim ${selectedGiftObj.name}`;
+  $('giftReceiverName').value = currentUser.name;
+  $('giftClaimModal').classList.add('open');
+}
+function submitGiftDelivery(e){
+  e.preventDefault();
+  if(!selectedGiftObj || currentUser.points < selectedGiftObj.pts) return;
+  currentUser.points -= selectedGiftObj.pts;
+  giftOrders.unshift({id:'GFT-'+Date.now(), userId:currentUser.id, giftName:selectedGiftObj.name, ptsUsed:selectedGiftObj.pts, receiver:$('giftReceiverName').value.trim(), phone:$('giftReceiverPhone').value.trim(), address:$('giftReceiverAddress').value.trim(), status:'Processing', date:new Date().toLocaleDateString()});
+  syncCurrentUser(); closeModal('giftClaimModal'); renderAll();
+}
+
+function switchWalletTab(tab){
+  $('wTabRecharge').classList.toggle('active', tab === 'recharge');
+  $('wTabWithdraw').classList.toggle('active', tab === 'withdraw');
+  $('wallet-recharge').style.display = tab === 'recharge' ? 'block' : 'none';
+  $('wallet-withdraw').style.display = tab === 'withdraw' ? 'block' : 'none';
+}
+
+function processNagorikRecharge(e){
+  e.preventDefault();
+  if(!currentUser) return alert('আগে Account-এ Sign In করুন।');
+  const amt = parseFloat($('rechargeAmt').value), ref = $('rechargeRef').value.trim();
+  if(isNaN(amt) || amt < 15) return alert('Minimum recharge is $15.');
+  walletTxs.unshift({id:'NP-'+Date.now(), userId:currentUser.id, userName:currentUser.name, type:'Recharge', method:'Nagorik Pay', accountInfo:ref, amount:amt.toFixed(2), status:'Completed', time:new Date().toLocaleString()});
+  currentUser.balance = Number((currentUser.balance + amt).toFixed(2));
+  currentUser.firstRechargeDone = true;
+  $('rechargeAmt').value = ''; $('rechargeRef').value = '';
+  syncCurrentUser(); renderAll();
+  alert(`Recharge of $${amt.toFixed(2)} confirmed!`);
+}
+
+function selectWithdrawMethod(method){
+  selectedWithdrawMethod = method;
+  document.querySelectorAll('.m-opt').forEach(el => el.classList.toggle('active', el.dataset.wm === method));
+  $('mfsFieldsWrap').style.display = method === 'Bank' ? 'none' : 'block';
+  $('bankFieldsWrap').style.display = method === 'Bank' ? 'block' : 'none';
+  if($('mfsLabel')) $('mfsLabel').textContent = `${method} Account Number`;
+}
+
+function processWithdraw(e){
+  e.preventDefault();
+  if(!currentUser) return alert('আগে Account-এ Sign In করুন।');
+  const amt = parseFloat($('wdAmountInput').value), txp = $('wdTxPassword').value;
+  if(!currentUser.txPass || txp !== currentUser.txPass) return alert('ভুল Transaction Password।');
+  if(isNaN(amt) || amt < 5 || currentUser.balance < amt) return alert('Invalid or insufficient amount.');
+  const info = selectedWithdrawMethod === 'Bank'
+    ? `${$('bankName').value.trim()} | ${$('bankHolderName').value.trim()} | A/C: ${$('bankAccNumber').value.trim()}`
+    : `${selectedWithdrawMethod}: ${$('mfsNumberInput').value.trim()}`;
+  currentUser.balance = Number((currentUser.balance - amt).toFixed(2));
+  walletTxs.unshift({id:'WD-'+Date.now(), userId:currentUser.id, userName:currentUser.name, type:'Withdraw', method:selectedWithdrawMethod, accountInfo:info, amount:amt.toFixed(2), status:'Pending', time:new Date().toLocaleString()});
+  e.target.reset(); selectWithdrawMethod(selectedWithdrawMethod); syncCurrentUser(); renderAll();
+  alert('Withdrawal request submitted!');
+}
+
+/* --- ADMIN GATE & CONTROL PANEL (MOUS94002) --- */
+function openAdminModal(){
+  $('adminModal').classList.add('open');
+  if(adminAuthToken){ $('adminGate').style.display = 'none'; $('adminBody').style.display = 'block'; refreshAdminState(); renderAdminTables(); }
+}
+function openGateSubPanel(which){
+  $('gateSubAdd2fa').style.display = which === 'add2fa' ? 'block' : 'none';
+  $('gateSubRecover').style.display = which === 'recover' ? 'block' : 'none';
+}
+function genBase32ForGate(){
+  const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567', bytes = new Uint8Array(32);
+  crypto.getRandomValues(bytes);
+  $('add2faKey').value = Array.from(bytes, b => alphabet[b % alphabet.length]).join('');
+}
+async function submitPermanentAdminLogin(e){
+  e.preventDefault();
+  const res = await fetch('/api/admin/login', {
+    method:'POST', headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({username:$('admLoginUser').value.trim(), password:$('admLoginPass').value, totpCode:$('admLoginTotp').value.replace(/\s+/g,'')})
+  });
+  const data = await res.json().catch(() => ({}));
+  if(!res.ok || !data.ok) return alert(data.message || 'Admin login failed.');
+  adminAuthToken = data.token; sessionStorage.setItem('nx_admin_token', adminAuthToken);
+  $('admLoginTotp').value = ''; $('adminGate').style.display = 'none'; $('adminBody').style.display = 'block';
+  refreshAdminState(); renderAdminTables();
+}
+function logoutAdmin(){ adminAuthToken = ''; sessionStorage.removeItem('nx_admin_token'); $('adminBody').style.display = 'none'; $('adminGate').style.display = 'block'; }
+async function saveGate2Fa(){
+  const res = await fetch('/api/admin/save-2fa', {
+    method:'POST', headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({username:'MOUS94002', password:$('add2faCurPass').value, newTotpSecret:$('add2faKey').value.trim().toUpperCase(), totpCode:$('add2faCode').value.replace(/\s+/g,'')})
+  });
+  const data = await res.json().catch(() => ({}));
+  if(!res.ok || !data.ok) return alert(data.message || 'Failed.');
+  $('add2faCode').value = ''; alert(data.message);
+}
+async function sendSingleGmailChallenge(){
+  const res = await fetch('/api/admin/request-recovery', {
+    method:'POST', headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({email:$('recGmailInput').value.trim().toLowerCase(), purpose:$('recPurposeSelect').value})
+  });
+  const data = await res.json().catch(() => ({}));
+  if(!res.ok || !data.ok) return alert(data.message || 'Could not send.');
+  activeResetLinkToken = data.linkToken || '';
+  $('recLinkStatus').textContent = data.message + (data.previewOtp ? ` [Dev OTP: ${data.previewOtp}]` : '');
+}
+window.addEventListener('message', ev => {
+  if(ev.data && ev.data.type === 'NEXORA_EMAIL_VERIFIED'){
+    activeResetLinkToken = ev.data.token;
+    if($('recLinkStatus')) $('recLinkStatus').textContent = 'Email link verified!';
+  }
+});
+async function completeSingleGmailReset(){
+  const res = await fetch('/api/admin/complete-reset', {
+    method:'POST', headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({linkToken:activeResetLinkToken, otp:$('recOtpInput').value.trim(), newPassword:$('recNewPassInput').value, newTotpSecret:$('recNewTotpSecret').value.trim().toUpperCase(), verifyTotpCodeInput:$('recNewTotpCode').value.replace(/\s+/g,'')})
+  });
+  const data = await res.json().catch(() => ({}));
+  if(!res.ok || !data.ok) return alert(data.message || 'Reset failed.');
+  alert(data.message);
+}
+async function sendUserAction(action){
+  const userId = $('targetUserId').value.trim(); if(!userId) return alert('Enter Target User ID.');
+  const balanceDelta = action === 'BALANCE' ? Number($('balanceDeltaInput').value) : undefined;
+  const res = await fetch('/api/admin/user-control', {
+    method:'POST', headers:{'Content-Type':'application/json','Authorization':`Bearer ${adminAuthToken}`},
+    body:JSON.stringify({userId, action, balanceDelta})
+  });
+  const data = await res.json().catch(() => ({}));
+  if(!res.ok || !data.ok) return alert(data.message || 'Action failed.');
+  $('balanceDeltaInput').value = ''; refreshAdminState();
+}
+async function sendUrgentNotice(){
+  const res = await fetch('/api/admin/notice', {
+    method:'POST', headers:{'Content-Type':'application/json','Authorization':`Bearer ${adminAuthToken}`},
+    body:JSON.stringify({targetUserId:$('noticeTarget').value.trim() || 'ALL', title:$('noticeTitle').value.trim(), message:$('noticeMessage').value.trim()})
+  });
+  const data = await res.json().catch(() => ({}));
+  if(!res.ok || !data.ok) return alert(data.message || 'Failed.');
+  $('noticeTitle').value = ''; $('noticeMessage').value = ''; refreshAdminState();
+}
+async function sendGiftBox(){
+  const res = await fetch('/api/admin/gift-box', {
+    method:'POST', headers:{'Content-Type':'application/json','Authorization':`Bearer ${adminAuthToken}`},
+    body:JSON.stringify({targetUserId:$('giftTarget').value.trim() || 'ALL', label:$('giftLabel').value.trim(), rewardAmount:Number($('giftReward').value)})
+  });
+  const data = await res.json().catch(() => ({}));
+  if(!res.ok || !data.ok) return alert(data.message || 'Failed.');
+  $('giftLabel').value = ''; $('giftReward').value = ''; refreshAdminState();
+}
+async function refreshAdminState(){
+  if(!adminAuthToken || !$('adminLiveSummary')) return;
+  const res = await fetch('/api/admin/state', {headers:{'Authorization':`Bearer ${adminAuthToken}`}});
+  const data = await res.json().catch(() => ({}));
+  if(!res.ok || !data.ok) return;
+  const st = data.state;
+  $('adminLiveSummary').innerHTML = `<strong>Live Summary:</strong> Tracked Users: <b>${Object.keys(st.users||{}).length}</b> | Notices: <b>${(st.notices||[]).length}</b> | Gift Boxes: <b>${(st.gifts||[]).length}</b>`;
+}
+function switchAdmView(paneId, btn){
+  btn.parentElement.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  ['adm-ctrl','adm-yt','adm-tx','adm-users','adm-foods'].forEach(id => $(id).style.display = id === paneId ? 'block' : 'none');
+}
+function adminSaveDailyTask(e){
+  e.preventDefault();
+  dailyTasks.unshift({
+    id:'YT-'+Date.now().toString(36).toUpperCase(), date:new Date().toLocaleDateString(),
+    title:$('admYtTitle').value.trim(), embedUrl:toYouTubeEmbed($('admYtUrl').value.trim()),
+    questions:[
+      {q:$('admQ1').value.trim(), options:[$('admQ1A').value.trim(),$('admQ1B').value.trim(),$('admQ1C').value.trim()], ans:Number($('admQ1Ans').value)},
+      {q:$('admQ2').value.trim(), options:[$('admQ2A').value.trim(),$('admQ2B').value.trim(),$('admQ2C').value.trim()], ans:Number($('admQ2Ans').value)}
+    ]
+  });
+  e.target.reset(); saveState(); renderAdminTables(); renderAll();
+}
+function admDeleteYtTask(i){ if(dailyTasks.length <= 1) return; dailyTasks.splice(i,1); saveState(); renderAdminTables(); renderAll(); }
+function admApproveTx(i, st){ walletTxs[i].status = st; saveState(); renderAdminTables(); renderAll(); }
+function admDeliverGift(i){ giftOrders[i].status = 'Delivered'; saveState(); renderAdminTables(); renderAll(); }
+function admSavePrice(i){ foods[i].price = Math.max(15, parseFloat($('admP-'+i).value)||15); saveState(); renderFoodFrame(); renderAdminTables(); }
+function renderAdminTables(){
+  $('admYtTbl').innerHTML = `<tr><th>Date</th><th>Title</th><th>Action</th></tr>` + dailyTasks.map((t,i)=>`<tr><td>${t.date}</td><td>${t.title}</td><td><button onclick="admDeleteYtTask(${i})">Del</button></td></tr>`).join('');
+  $('admWalletTbl').innerHTML = `<tr><th>User</th><th>Type</th><th>Amt</th><th>Status</th><th>Action</th></tr>` + (walletTxs.length ? walletTxs.map((t,i)=>`<tr><td>${t.userName}</td><td>${t.type}</td><td>$${t.amount}</td><td>${t.status}</td><td><button onclick="admApproveTx(${i},'Approved')">Approve</button></td></tr>`).join('') : '<tr><td colspan="5">No records</td></tr>');
+  $('admGiftTbl').innerHTML = `<tr><th>Receiver</th><th>Gift</th><th>Status</th><th>Action</th></tr>` + (giftOrders.length ? giftOrders.map((g,i)=>`<tr><td>${g.receiver}</td><td>${g.giftName}</td><td>${g.status}</td><td><button onclick="admDeliverGift(${i})">Deliver</button></td></tr>`).join('') : '<tr><td colspan="4">No orders</td></tr>');
+  $('admUsersTbl').innerHTML = `<tr><th>Name</th><th>Contact</th><th>Bal</th><th>Pts</th></tr>` + (users.length ? users.map(u=>`<tr><td>${u.name}</td><td>${u.contact}</td><td>$${u.balance}</td><td>${u.points}</td></tr>`).join('') : '<tr><td colspan="4">No users</td></tr>');
+  $('admFoodsTbl').innerHTML = `<tr><th>Food</th><th>Price</th><th>Action</th></tr>` + foods.map((f,i)=>`<tr><td>${f.name}</td><td><input id="admP-${i}" type="number" min="15" value="${f.price}" style="width:65px;margin:0;padding:4px"></td><td><button onclick="admSavePrice(${i})">Save</button></td></tr>`).join('');
+}
+
+function updateLiveTimersOnly(){
+  updateDigitalClock();
+  if(!currentUser) return;
+  investments.filter(x => x.userId === currentUser.id).forEach(inv => {
+    const now = Date.now(), uLeft = Math.max(0, 7*86400000 - (now - inv.startTime)), cLeft = Math.max(0, 12*3600000 - (now - inv.lastClaimTime));
+    if($('lock-tm-'+inv.id)) $('lock-tm-'+inv.id).textContent = uLeft > 0 ? formatTimer(uLeft) : 'Unlocked';
+    if($('claim-tm-'+inv.id)) $('claim-tm-'+inv.id).textContent = cLeft > 0 ? formatTimer(cLeft) : 'Ready to Claim';
+    if($('work-tm-'+inv.id)) $('work-tm-'+inv.id).textContent = uLeft > 0 ? formatTimer(uLeft) : 'Unlocked';
+  });
+}
+
+function renderAll(){
+  updateDigitalClock(); renderFoodFrame(); renderGifts(); renderDailyWorkPage();
+  if(currentUser){
+    $('topBalChip').textContent = `$${Number(currentUser.balance).toFixed(2)}`;
+    $('topPtsChip').textContent = `${currentUser.points} Pts`;
+    $('walletBalBig').textContent = `$${Number(currentUser.balance).toFixed(2)}`;
+    $('wheelPtsDisplay').textContent = `${currentUser.points} Pts`;
+    $('authCardBox').style.display = 'none'; $('loggedProfileCard').style.display = 'block';
+    if($('profileUserIdBadge')) $('profileUserIdBadge').textContent = `User ID: ${currentUser.id}`;
+    $('loggedProfileDetails').innerHTML = `
+      <div class="h2" style="margin:0;font-size:22px">${currentUser.name}</div>
+      <div class="muted" style="font-size:12px;margin-top:2px">${currentUser.contact} · DOB: ${currentUser.dob}</div>
+      <div class="stat-grid">
+        <div class="stat-box"><small>Wallet Balance</small><strong>$${Number(currentUser.balance).toFixed(2)}</strong></div>
+        <div class="stat-box cyan-box"><small>Gift Points</small><strong>${currentUser.points} Pts</strong></div>
+      </div>`;
+    const myInvs = investments.filter(x => x.userId === currentUser.id);
+    $('activeInvCountBadge').textContent = `${myInvs.length} Active`;
+    $('activeTimersMiniCount').textContent = `${myInvs.length} Active Timers`;
+    $('workPageTimersList').innerHTML = myInvs.length ? myInvs.map(inv => `<div class="rowitem"><div><strong>${inv.foodName}</strong> ($${inv.amount.toFixed(2)})</div><span class="timer-val" id="work-tm-${inv.id}">${formatTimer(Math.max(0, 7*86400000 - (Date.now() - inv.startTime)))}</span></div>`).join('') : '<div class="smallprint">কোনো চলমান প্যাকেজ নেই।</div>';
+    const myDone = taskCompletions.filter(c => c.userId === currentUser.id);
+    $('dailyTaskHistoryList').innerHTML = myDone.length ? myDone.map(c => `<div class="rowitem"><div><strong>${c.title}</strong><div class="smallprint">${c.completedAt}</div></div><span class="pill green">${c.score}</span></div>`).join('') : '<div class="smallprint">No completed tasks yet.</div>';
+    $('myInvestmentsList').innerHTML = myInvs.length ? myInvs.map(inv => {
+      const now = Date.now(), uLeft = Math.max(0, 7*86400000 - (now - inv.startTime)), cLeft = Math.max(0, 12*3600000 - (now - inv.lastClaimTime));
+      const earn = ((inv.amount * (inv.ratePct/100)) / 2).toFixed(2);
+      return `<div class="inv-card"><div class="inv-row"><div class="inv-thumb"><img src="${inv.img}" alt="${inv.foodName}"></div><div style="flex:1"><strong>${inv.foodName}</strong><div class="smallprint">Invested: $${inv.amount.toFixed(2)} · Rate: ${inv.ratePct}% ($${earn}/12h)</div></div></div><div class="timer-box"><div>7-Day Lock: <span class="timer-val" id="lock-tm-${inv.id}">${uLeft > 0 ? formatTimer(uLeft) : 'Unlocked'}</span></div><div>12h Claim: <span class="timer-val cyan" id="claim-tm-${inv.id}">${cLeft > 0 ? formatTimer(cLeft) : 'Ready to Claim'}</span></div></div><button class="${cLeft > 0 ? 'secondary' : 'primary'}" style="padding:8px;font-size:12px" onclick="claimFoodProfit('${inv.id}')" ${cLeft > 0 ? 'disabled' : ''}>${cLeft > 0 ? `Next Claim in ${formatTimer(cLeft)}` : `Claim 12h Profit (+$${earn})`}</button></div>`;
+    }).join('') : '<div class="card-box muted" style="font-size:12px">No food investment yet.</div>';
+    const myRefs = referrals.filter(r => r.userId === currentUser.id);
+    $('refCodeBox').value = `${location.origin || 'nexora.app'}/?ref=${currentUser.refCode}`;
+    $('refEarnedLabel').textContent = `$${(myRefs.length * 3).toFixed(2)} Earned`;
+    $('refHistoryMini').innerHTML = myRefs.length ? myRefs.map(r => `<div class="rowitem"><span>${r.friend}</span><span class="pill green">+$3.00</span></div>`).join('') : '<div class="smallprint">No referrals yet.</div>';
+    const myGifts = giftOrders.filter(g => g.userId === currentUser.id);
+    $('giftOrdersList').innerHTML = myGifts.length ? myGifts.map(g => `<div class="rowitem"><div><strong>${g.giftName}</strong> (${g.ptsUsed} Pts)<div class="smallprint">${g.receiver} · ${g.phone}</div></div><span class="pill cyan">${g.status}</span></div>`).join('') : '<div class="smallprint">No gift orders yet.</div>';
+    const myTxs = walletTxs.filter(t => t.userId === currentUser.id);
+    $('walletHistoryList').innerHTML = myTxs.length ? myTxs.map(t => `<div class="rowitem"><div><strong>${t.type} (${t.method})</strong><div class="smallprint">${t.accountInfo} · ${t.time}</div></div><strong>$${t.amount}</strong></div>`).join('') : '<div class="smallprint">No transactions yet.</div>';
+  } else {
+    $('topBalChip').textContent = '$0.00'; $('topPtsChip').textContent = '0 Pts';
+    $('authCardBox').style.display = 'block'; $('loggedProfileCard').style.display = 'none';
+    $('activeTimersMiniCount').textContent = '0 Active Timers';
+    $('workPageTimersList').innerHTML = '<div class="smallprint">Sign in to view active timers.</div>';
+    $('dailyTaskHistoryList').innerHTML = '<div class="smallprint">Sign in to view task history.</div>';
+    updateVerifyTabState();
+  }
+}
+
+initWheelLabels();
+refreshCaptcha();
+renderAll();
+setInterval(updateLiveTimersOnly, 1000);
+</script>
 </body>
-</html>
+        </html>
