@@ -393,6 +393,67 @@ app.post('/api/admin/gift-box', requireAdminSession, (req, res) => {
   res.json({ ok: true, gift });
 });
 
+app.get('/api/user/:userId/status', (req, res) => {
+  const id = String(req.params.userId || '').trim();
+  if (!id) return res.status(400).json({ ok: false, message: 'User ID is required.' });
+
+  const user = storeState.users[id] || {
+    userId: id,
+    banned: false,
+    locked: false,
+    withdrawLocked: false,
+    balance: 0
+  };
+
+  const notices = (storeState.notices || []).filter(
+    (n) => n.targetUserId === 'ALL' || n.targetUserId === id
+  );
+
+  const gifts = (storeState.gifts || []).filter(
+    (g) => g.targetUserId === 'ALL' || g.targetUserId === id
+  );
+
+  res.json({ ok: true, user, notices, gifts });
+});
+
+app.post('/api/user/:userId/claim-gift', (req, res) => {
+  const id = String(req.params.userId || '').trim();
+  const { giftId } = req.body || {};
+  if (!id || !giftId) {
+    return res.status(400).json({ ok: false, message: 'User ID and Gift ID are required.' });
+  }
+
+  const gift = (storeState.gifts || []).find((g) => g.id === String(giftId).trim());
+  if (!gift) return res.status(404).json({ ok: false, message: 'Gift box not found.' });
+  if (gift.targetUserId !== 'ALL' && gift.targetUserId !== id) {
+    return res.status(403).json({ ok: false, message: 'This gift box is not for your User ID.' });
+  }
+
+  gift.claimedBy = Array.isArray(gift.claimedBy) ? gift.claimedBy : [];
+  if (gift.claimedBy.includes(id)) {
+    return res.status(400).json({ ok: false, message: 'You have already claimed this gift box.' });
+  }
+
+  const current = storeState.users[id] || {
+    userId: id,
+    banned: false,
+    locked: false,
+    withdrawLocked: false,
+    balance: 0
+  };
+
+  if (current.banned || current.locked) {
+    return res.status(403).json({ ok: false, message: 'Account is banned or locked.' });
+  }
+
+  gift.claimedBy.push(id);
+  current.balance = Number((current.balance + Number(gift.rewardAmount || 0)).toFixed(2));
+  storeState.users[id] = current;
+  saveStoreState(storeState);
+
+  res.json({ ok: true, claimedAmount: gift.rewardAmount, balance: current.balance });
+});
+
 app.get('/', (req, res) => {
   res.sendFile(path.join(__dirname, 'index.html'));
 });
@@ -401,3 +462,5 @@ const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
   console.log(`NEXORA DIGITAL SOLUTION server running on port ${PORT}`);
 });
+
+
