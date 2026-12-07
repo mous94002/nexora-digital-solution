@@ -1,0 +1,13 @@
+{
+  "name": "nexora-digital-solution",
+  "version": "1.0.0",
+  "description": "NEXORA DIGITAL SOLUTION web app and secure single-admin backend",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.21.1"
+  }
+}

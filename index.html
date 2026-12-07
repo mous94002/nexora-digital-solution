@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXORA DIGITAL SOLUTION</title>
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --card: #ffffff;
+      --ink: #171717;
+      --muted: #666666;
+      --line: #e3ddd3;
+      --accent: #0b7285;
+      --accent-ink: #ffffff;
+      --warn: #d9480f;
+      --ok: #2b8a3e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.45;
+    }
+    .wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+    .brand { font-weight: 800; font-size: 16px; letter-spacing: 0.3px; }
+    .sub { font-size: 12px; color: var(--muted); }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    h2, h3 { margin: 0 0 10px; }
+    label { display: block; font-size: 12px; font-weight: 600; margin: 10px 0 4px; color: #333; }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cfc8bc;
+      border-radius: 10px;
+      font-size: 14px;
+      background: #fff;
+    }
+    button {
+      border: 0;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 40px;
+    }
+    .primary { background: var(--accent); color: var(--accent-ink); }
+    .ghost { background: #f1ede6; color: var(--ink); }
+    .danger { background: var(--warn); color: #fff; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    @media (max-width: 600px) {
+      .grid2, .grid3 { grid-template-columns: 1fr; }
+    }
+    .box {
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 10px;
+      background: #faf8f4;
+      border: 1px solid var(--line);
+      font-size: 13px;
+    }
+    .badge-ok { color: var(--ok); font-weight: 700; }
+    .badge-warn { color: var(--warn); font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div>
+        <div class="brand">NEXORA DIGITAL SOLUTION</div>
+        <div class="sub">Single Admin Gate &amp; User Control Portal</div>
+      </div>
+      <button type="button" class="ghost" onclick="toggleView('user')">User Portal</button>
+      <button type="button" class="primary" onclick="toggleView('admin')">Admin Gate</button>
+    </div>
+
+    <!-- USER PORTAL VIEW -->
+    <div id="userView" class="card">
+      <h2>User Status, Notices &amp; Surprise Gift Box</h2>
+      <label for="checkUserId">Enter User ID</label>
+      <div style="display:flex;gap:8px">
+        <input type="text" id="checkUserId" placeholder="e.g. USER101" />
+        <button type="button" class="primary" onclick="loadUserStatus()">Check</button>
+      </div>
+      <div id="userStatusResult" class="box">Enter a User ID to view status, notices, and claimable gift boxes.</div>
+    </div>
+
+    <!-- ADMIN VIEW -->
+    <div id="adminView" class="card" style="display:none">
+      <div id="adminGate">
+        <h2>Admin Login (MOUS94002)</h2>
+        <div class="sub">Restricted to single admin account &amp; ecurrencyexchanger2023@gmail.com</div>
+
+        <form onsubmit="submitPermanentAdminLogin(event)">
+          <label for="admLoginUser">Admin Username</label>
+          <input type="text" id="admLoginUser" value="MOUS94002" required />
+
+          <label for="admLoginPass">Password</label>
+          <input type="password" id="admLoginPass" placeholder="Moushumi21@" required />
+
+          <label for="admLoginTotp">Google Authenticator (6-Digit Code)</label>
+          <input type="text" id="admLoginTotp" maxlength="6" placeholder="000000" required />
+
+          <button type="submit" class="primary" style="width:100%;margin-top:12px">Login to Admin Panel</button>
+        </form>
+
+        <div class="grid2" style="margin-top:10px">
+          <button type="button" class="ghost" onclick="openGateSubPanel('add2fa')">+ Add 2-Step Verification</button>
+          <button type="button" class="ghost" onclick="openGateSubPanel('recover')">Reset Password / 2-Step</button>
+        </div>
+
+        <!-- ADD / UPDATE 2-STEP -->
+        <div id="gateSubAdd2fa" class="box" style="display:none">
+          <h3>Add 2-Step Verification (Google Authenticator)</h3>
+          <div class="sub">Enter your current password, setup key, and 6-digit Google Authenticator code.</div>
+          <label for="add2faCurPass">Current Password</label>
+          <input type="password" id="add2faCurPass" placeholder="Moushumi21@" />
+
+          <label for="add2faKey">Setup Key (Base32)</label>
+          <div style="display:flex;gap:6px">
+            <input type="text" id="add2faKey" value="O6ZMIBPFU7VRNKXG7C33YJVMLOAVB4HC" />
+            <button type="button" class="ghost" onclick="genBase32ForGate()">New Key</button>
+          </div>
+
+          <label for="add2faCode">6-Digit Authenticator Code</label>
+          <input type="text" id="add2faCode" maxlength="6" placeholder="000000" />
+
+          <button type="button" class="primary" style="width:100%;margin-top:10px" onclick="saveGate2Fa()">Save 2-Step Verification</button>
+        </div>
+
+        <!-- SINGLE GMAIL OTP + LINK RECOVERY -->
+        <div id="gateSubRecover" class="box" style="display:none">
+          <h3>Single Gmail Recovery (ecurrencyexchanger2023@gmail.com)</h3>
+          <div class="sub">OTP and verification link are sent strictly to ecurrencyexchanger2023@gmail.com.</div>
+
+          <label for="recGmailInput">Admin Gmail</label>
+          <input type="email" id="recGmailInput" value="ecurrencyexchanger2023@gmail.com" />
+
+          <label for="recPurposeSelect">Recovery Purpose</label>
+          <select id="recPurposeSelect">
+            <option value="PASSWORD_RESET">Reset Password</option>
+            <option value="2STEP_RECOVER">Recover / Reset 2-Step Authenticator</option>
+          </select>
+
+          <button type="button" class="primary" style="width:100%;margin-top:10px" onclick="sendSingleGmailChallenge()">Send OTP &amp; Verification Link</button>
+          <div id="recLinkStatus" class="sub" style="margin-top:8px;color:var(--accent);font-weight:600"></div>
+
+          <label for="recOtpInput">6-Digit OTP (optional if link already clicked)</label>
+          <input type="text" id="recOtpInput" maxlength="6" placeholder="123456" />
+
+          <label for="recNewPassInput">New Password (min 8 characters)</label>
+          <input type="password" id="recNewPassInput" placeholder="Enter new password" />
+
+          <label for="recNewTotpSecret">New 2-Step Setup Key (optional)</label>
+          <input type="text" id="recNewTotpSecret" placeholder="Base32 key if updating 2-Step" />
+
+          <label for="recNewTotpCode">6-Digit Code from New 2-Step Key (if changed)</label>
+          <input type="text" id="recNewTotpCode" maxlength="6" placeholder="000000" />
+
+          <button type="button" class="primary" style="width:100%;margin-top:10px" onclick="completeSingleGmailReset()">Verify &amp; Save Changes</button>
+        </div>
+      </div>
+
+      <!-- LOGGED-IN ADMIN BODY -->
+      <div id="adminBody" style="display:none">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+          <div>
+            <h2>Admin Control Panel</h2>
+            <div class="sub">Active Admin: MOUS94002</div>
+          </div>
+          <button type="button" class="ghost" onclick="logoutAdmin()">Logout</button>
+        </div>
+
+        <div class="box">
+          <h3>User ID Control (Ban / Lock / Withdraw Lock)</h3>
+          <label for="targetUserId">Target User ID</label>
+          <input type="text" id="targetUserId" placeholder="e.g. USER101" />
+
+          <label for="balanceDeltaInput">Balance Adjustment (+/- Amount, optional)</label>
+          <input type="number" step="0.01" id="balanceDeltaInput" placeholder="e.g. 50 or -10" />
+
+          <div class="grid3" style="margin-top:10px">
+            <button type="button" class="danger" onclick="sendUserAction('BAN')">Ban User</button>
+            <button type="button" class="ghost" onclick="sendUserAction('UNBAN')">Unban</button>
+            <button type="button" class="danger" onclick="sendUserAction('LOCK')">Lock Account</button>
+            <button type="button" class="ghost" onclick="sendUserAction('UNLOCK')">Unlock</button>
+            <button type="button" class="danger" onclick="sendUserAction('WITHDRAW_LOCK')">Withdraw Lock</button>
+            <button type="button" class="ghost" onclick="sendUserAction('WITHDRAW_UNLOCK')">Withdraw Unlock</button>
+          </div>
+          <button type="button" class="primary" style="width:100%;margin-top:8px" onclick="sendUserAction('BALANCE')">Apply Balance Change</button>
+        </div>
+
+        <div class="box">
+          <h3>Send Urgent Notice</h3>
+          <label for="noticeTarget">Target User ID (use ALL for everyone)</label>
+          <input type="text" id="noticeTarget" value="ALL" />
+          <label for="noticeTitle">Notice Title</label>
+          <input type="text" id="noticeTitle" placeholder="Urgent System Notice" />
+          <label for="noticeMessage">Notice Message</label>
+          <textarea id="noticeMessage" rows="2" placeholder="Write notice details..."></textarea>
+          <button type="button" class="primary" style="width:100%;margin-top:10px" onclick="sendUrgentNotice()">Publish Notice</button>
+        </div>
+
+        <div class="box">
+          <h3>Send Claimable Surprise Gift Box</h3>
+          <label for="giftTarget">Target User ID (use ALL for everyone)</label>
+          <input type="text" id="giftTarget" value="ALL" />
+          <label for="giftLabel">Gift Box Label</label>
+          <input type="text" id="giftLabel" placeholder="NEXORA Surprise Reward" />
+          <label for="giftReward">Reward Amount</label>
+          <input type="number" step="0.01" id="giftReward" placeholder="25" />
+          <button type="button" class="primary" style="width:100%;margin-top:10px" onclick="sendGiftBox()">Send Gift Box</button>
+        </div>
+
+        <div id="adminLiveSummary" class="box">Loading live state...</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    let adminAuthToken = sessionStorage.getItem('nx_admin_token') || '';
+    let activeResetLinkToken = '';
+
+    function toggleView(view) {
+      $('userView').style.display = view === 'user' ? 'block' : 'none';
+      $('adminView').style.display = view === 'admin' ? 'block' : 'none';
+      if (view === 'admin' && adminAuthToken) {
+        $('adminGate').style.display = 'none';
+        $('adminBody').style.display = 'block';
+        refreshAdminState();
+      }
+    }
+
+    function openGateSubPanel(which) {
+      $('gateSubAdd2fa').style.display = which === 'add2fa' ? 'block' : 'none';
+      $('gateSubRecover').style.display = which === 'recover' ? 'block' : 'none';
+    }
+
+    function genBase32ForGate() {
+      const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+      const bytes = new Uint8Array(32);
+      crypto.getRandomValues(bytes);
+      $('add2faKey').value = Array.from(bytes, (b) => alphabet[b % alphabet.length]).join('');
+    }
+
+    async function submitPermanentAdminLogin(e) {
+      e.preventDefault();
+      const username = $('admLoginUser').value.trim();
+      const password = $('admLoginPass').value;
+      const totpCode = $('admLoginTotp').value.replace(/\s+/g, '');
+
+      const res = await fetch('/api/admin/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, password, totpCode })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) return alert(data.message || 'Login failed.');
+
+      adminAuthToken = data.token;
+      sessionStorage.setItem('nx_admin_token', adminAuthToken);
+      $('admLoginTotp').value = '';
+      $('adminGate').style.display = 'none';
+      $('adminBody').style.display = 'block';
+      refreshAdminState();
+    }
+
+    function logoutAdmin() {
+      adminAuthToken = '';
+      sessionStorage.removeItem('nx_admin_token');
+      $('adminBody').style.display = 'none';
+      $('adminGate').style.display = 'block';
+    }
+
+    async function saveGate2Fa() {
+      const password = $('add2faCurPass').value;
+      const newTotpSecret = $('add2faKey').value.trim().toUpperCase();
+      const totpCode = $('add2faCode').value.replace(/\s+/g, '');
+
+      const res = await fetch('/api/admin/save-2fa', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username: 'MOUS94002', password, newTotpSecret, totpCode })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) return alert(data.message || 'Failed to save 2-Step.');
+      $('add2faCode').value = '';
+      alert(data.message);
+    }
+
+    async function sendSingleGmailChallenge() {
+      const email = $('recGmailInput').value.trim().toLowerCase();
+      const purpose = $('recPurposeSelect').value;
+
+      const res = await fetch('/api/admin/request-recovery', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, purpose })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) return alert(data.message || 'Could not send OTP/link.');
+
+      activeResetLinkToken = data.linkToken || '';
+      $('recLinkStatus').textContent = data.message + (data.previewOtp ? ` [Dev OTP: ${data.previewOtp}]` : '');
+      if (data.previewLink) console.log('Verification Link:', data.previewLink);
+    }
+
+    window.addEventListener('message', (event) => {
+      if (event.data && event.data.type === 'NEXORA_EMAIL_VERIFIED') {
+        activeResetLinkToken = event.data.token;
+        if ($('recLinkStatus')) {
+          $('recLinkStatus').textContent = 'Email link verified! Enter your new password/2-Step and click Verify & Save Changes.';
+        }
+      }
+    });
+
+    async function completeSingleGmailReset() {
+      const res = await fetch('/api/admin/complete-reset', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          linkToken: activeResetLinkToken,
+          otp: $('recOtpInput').value.trim(),
+          newPassword: $('recNewPassInput').value,
+          newTotpSecret: $('recNewTotpSecret').value.trim().toUpperCase(),
+          verifyTotpCodeInput: $('recNewTotpCode').value.replace(/\s+/g, '')
+        })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) return alert(data.message || 'Reset failed.');
+
+      $('recOtpInput').value = '';
+      $('recNewPassInput').value = '';
+      $('recNewTotpSecret').value = '';
+      $('recNewTotpCode').value = '';
+      alert(data.message);
+    }
+
+    async function sendUserAction(action) {
+      const userId = $('targetUserId').value.trim();
+      if (!userId) return alert('Enter a Target User ID.');
+      const deltaRaw = $('balanceDeltaInput').value;
+      const balanceDelta = action === 'BALANCE' ? Number(deltaRaw) : undefined;
+
+      const res = await fetch('/api/admin/user-control', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${adminAuthToken}`
+        },
+        body: JSON.stringify({ userId, action, balanceDelta })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) return alert(data.message || 'Action failed.');
+      $('balanceDeltaInput').value = '';
+      refreshAdminState();
+    }
+
+    async function sendUrgentNotice() {
+      const res = await fetch('/api/admin/notice', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${adminAuthToken}`
+        },
+        body: JSON.stringify({
+          targetUserId: $('noticeTarget').value.trim() || 'ALL',
+          title: $('noticeTitle').value.trim(),
+          message: $('noticeMessage').value.trim()
+        })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) return alert(data.message || 'Failed to send notice.');
+      $('noticeTitle').value = '';
+      $('noticeMessage').value = '';
+      refreshAdminState();
+    }
+
+    async function sendGiftBox() {
+      const res = await fetch('/api/admin/gift-box', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${adminAuthToken}`
+        },
+        body: JSON.stringify({
+          targetUserId: $('giftTarget').value.trim() || 'ALL',
+          label: $('giftLabel').value.trim(),
+          rewardAmount: Number($('giftReward').value)
+        })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) return alert(data.message || 'Failed to send gift box.');
+      $('giftLabel').value = '';
+      $('giftReward').value = '';
+      refreshAdminState();
+    }
+
+    async function refreshAdminState() {
+      const res = await fetch('/api/admin/state', {
+        headers: { 'Authorization': `Bearer ${adminAuthToken}` }
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) return;
+      const st = data.state;
+      const userCount = Object.keys(st.users || {}).length;
+      $('adminLiveSummary').innerHTML = `
+        <strong>Live Summary:</strong> Tracked Users: <b>${userCount}</b> | Notices: <b>${(st.notices || []).length}</b> | Gift Boxes: <b>${(st.gifts || []).length}</b>
+      `;
+    }
+
+    async function loadUserStatus() {
+      const userId = $('checkUserId').value.trim();
+      if (!userId) return alert('Enter a User ID.');
+      const res = await fetch(`/api/user/${encodeURIComponent(userId)}/status`);
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) return alert(data.message || 'Could not load status.');
+
+      const u = data.user;
+      const giftsHtml = (data.gifts || []).map((g) => {
+        const claimed = (g.claimedBy || []).includes(userId);
+        return `
+          <div style="margin-top:6px;padding:8px;border:1px dashed #ccc;border-radius:8px">
+            <b>${g.label}</b> — Reward: <b>${g.rewardAmount}</b>
+            ${claimed
+              ? `<span class="badge-ok"> (Claimed)</span>`
+              : `<button type="button" class="primary" style="margin-left:8px;padding:5px 10px;min-height:30px" onclick="claimGift('${userId}','${g.id}')">Claim Gift</button>`}
+          </div>
+        `;
+      }).join('') || '<div class="sub">No gift boxes available.</div>';
+
+      const noticesHtml = (data.notices || []).map((n) => `
+        <div style="margin-top:6px;padding:8px;border-left:3px solid var(--warn);background:#fff">
+          <b>${n.title}</b>: ${n.message}
+        </div>
+      `).join('') || '<div class="sub">No urgent notices.</div>';
+
+      $('userStatusResult').innerHTML = `
+        <div><b>User ID:</b> ${u.userId} | <b>Balance:</b> ${u.balance}</div>
+        <div style="margin-top:4px">
+          Ban: <span class="${u.banned ? 'badge-warn' : 'badge-ok'}">${u.banned ? 'BANNED' : 'Active'}</span> |
+          Lock: <span class="${u.locked ? 'badge-warn' : 'badge-ok'}">${u.locked ? 'LOCKED' : 'Unlocked'}</span> |
+          Withdraw Lock: <span class="${u.withdrawLocked ? 'badge-warn' : 'badge-ok'}">${u.withdrawLocked ? 'LOCKED' : 'Allowed'}</span>
+        </div>
+        <div style="margin-top:10px"><b>Notices:</b>${noticesHtml}</div>
+        <div style="margin-top:10px"><b>Surprise Gift Boxes:</b>${giftsHtml}</div>
+      `;
+    }
+
+    async function claimGift(userId, giftId) {
+      const res = await fetch(`/api/user/${encodeURIComponent(userId)}/claim-gift`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ giftId })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) return alert(data.message || 'Claim failed.');
+      alert(`Claimed +${data.claimedAmount}!`);
+      loadUserStatus();
+    }
+  </script>
+</body>
+</html>
