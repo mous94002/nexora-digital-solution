@@ -377,15 +377,27 @@ app.post('/api/admin/notice', requireAdminSession, (req, res) => {
 app.post('/api/admin/gift-box', requireAdminSession, (req, res) => {
   const { targetUserId, label, rewardAmount } = req.body || {};
   const amount = Number(rewardAmount || 0);
-  if (!label || amount <= 0) {
-    return res.status(400).json({ ok: false, message: 'Gift label and positive reward amount are required.' });
+  if (!label || Number.isNaN(amount) || amount <= 0) {
+    return res.status(400).json({ ok: false, message: 'Valid gift label and positive rewardAmount are required.' });
   }
   const gift = {
     id: crypto.randomBytes(6).toString('hex'),
     targetUserId: String(targetUserId || 'ALL').trim() || 'ALL',
     label: String(label).trim(),
-    rewardAmount: amount,
+    rewardAmount: Number(amount.toFixed(2)),
     claimedBy: [],
     createdAt: new Date().toISOString()
   };
-  storeState
+  storeState.gifts.unshift(gift);
+  saveStoreState(storeState);
+  res.json({ ok: true, gift });
+});
+
+app.get('/', (req, res) => {
+  res.sendFile(path.join(__dirname, 'index.html'));
+});
+
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => {
+  console.log(`NEXORA DIGITAL SOLUTION server running on port ${PORT}`);
+});
