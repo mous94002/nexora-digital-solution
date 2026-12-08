@@ -245,6 +245,62 @@ label{font-size:11px;font-weight:800;color:#5a5047;display:block}
 .convert-preview strong{font-size:14px;color:#0e7490}
 .convert-preview.bdt-out strong{color:#c6540d}
 
+/* Premium Recharge Gateway Frame & Buttons */
+.gateway-link-card{
+  background:linear-gradient(145deg,#fffdf8 0%,#ffeed9 100%);
+  border:1.5px solid #f0b975;
+  border-radius:16px;
+  padding:14px 14px;
+  margin-bottom:13px;
+  box-shadow:0 10px 24px rgba(217,119,6,.13);
+}
+.gateway-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  margin-bottom:9px;
+  padding-bottom:8px;
+  border-bottom:1px dashed #e7b980;
+}
+.gateway-title{
+  color:#9a3412;
+  font-size:13px;
+  font-weight:900;
+  letter-spacing:.25px;
+}
+.premium-rules-list{
+  font-size:12px;
+  line-height:1.62;
+  color:#1c1917;
+  margin-bottom:12px;
+}
+.premium-btn-row{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+}
+.btn-premium-direct{
+  background:linear-gradient(135deg,#ff6b1a 0%,#f59e0b 100%);
+  color:#ffffff;
+  border:0;
+  border-radius:11px;
+  padding:10px 10px;
+  font-size:11.5px;
+  font-weight:900;
+  box-shadow:0 6px 15px rgba(255,107,26,.30);
+}
+.btn-premium-verify{
+  background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%);
+  color:#fde68a;
+  border:1px solid #475569;
+  border-radius:11px;
+  padding:10px 10px;
+  font-size:11.5px;
+  font-weight:900;
+  box-shadow:0 6px 15px rgba(15,23,42,.24);
+}
+
 /* YouTube Video & MCQ Quiz Styling */
 .yt-frame-wrap{
   position:relative;width:100%;padding-top:56.25%;
@@ -803,8 +859,23 @@ th{background:#fff8ef}
         <button type="button" id="wTabWithdraw" onclick="switchWalletTab('withdraw')">Withdraw (USD → BDT)</button>
       </div>
 
-      <!-- AUTO BDT TO USD RECHARGE -->
+      <!-- AUTOMATED BDT TO USD RECHARGE FRAME -->
       <div id="wallet-recharge">
+        <div class="gateway-link-card">
+          <div class="gateway-header">
+            <span class="gateway-title">✦ Automated Recharge Gateway</span>
+            <span class="pill green" id="gatewayModeBadge">Recharge Only</span>
+          </div>
+          <div class="premium-rules-list">
+            <strong>১. নিচে BDT পরিমাণ লিখে Pay &amp; Automate Recharge চাপুন — সার্ভার সংযুক্ত থাকলে সরাসরি চেকআউট লিংকে যাবে, নাহলে ডিরেক্ট লিংক খুলে Ref/TrxID দিয়ে সাবমিট করতে পারবেন।</strong><br>
+            <strong>২. পেমেন্ট সম্পন্ন হলে Verify Pending Trx চাপলে স্ট্যাটাস যাচাই হয়ে USD ব্যালেন্স স্বয়ংক্রিয়ভাবে যুক্ত হবে (Withdraw অপরিবর্তিত)।</strong>
+          </div>
+          <div class="premium-btn-row">
+            <button type="button" class="btn-premium-direct" onclick="openNagorikPayGateway()">✦ Direct Payment Link</button>
+            <button type="button" class="btn-premium-verify" onclick="verifyPendingNagorikRecharge()">◈ Verify Pending Trx</button>
+          </div>
+        </div>
+
         <form onsubmit="processBdtRecharge(event)">
           <label>Payment Amount in BD Currency (BDT)</label>
           <input type="number" id="rechargeBdtAmt" min="1800" step="1" placeholder="e.g. 1800 BDT (Min $15 = 1800 BDT)" oninput="updateBdtToUsdPreview()" required>
@@ -814,9 +885,10 @@ th{background:#fff8ef}
             <strong id="autoUsdPreview">$0.00 USD</strong>
           </div>
 
-          <label>Sender Mobile / Reference ID</label>
-          <input type="text" id="rechargeRef" placeholder="01XXXXXXXXX or TrxID" required>
-          <button type="submit" class="cyan-btn" style="width:100%">Confirm BDT Payment (Auto USD)</button>
+          <label>Sender Mobile / Transaction ID or Ref (Optional for Auto Checkout)</label>
+          <input type="text" id="rechargeRef" placeholder="Leave blank for Auto Checkout or enter TrxID / 01XXXXXXXXX">
+          <button type="submit" id="autoRechargeSubmitBtn" class="cyan-btn" style="width:100%">⚡ Pay &amp; Automate Recharge (BDT → USD)</button>
+          <div id="rechargeFeedbackMsg" style="display:none;padding:9px 11px;border-radius:10px;border:1px solid transparent;font-size:12px;font-weight:800;margin-top:8px"></div>
         </form>
       </div>
 
@@ -990,7 +1062,7 @@ th{background:#fff8ef}
   </div>
 </div>
 
-<!-- ADMIN MODAL (PRIVATE GOOGLE AUTHENTICATOR TOTP ONLY + ALL FULL ADMIN TABS RESTORED) -->
+<!-- ADMIN MODAL -->
 <div class="modal" id="adminModal">
   <div class="dialog admin-dialog">
     <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;gap:8px">
@@ -1002,7 +1074,6 @@ th{background:#fff8ef}
       <button type="button" class="ghost" style="padding:4px 10px;font-size:11px;background:#1e293b;color:#f8fafc;border-color:#334155" onclick="closeModal('adminModal')">Close</button>
     </div>
 
-    <!-- ONLY GOOGLE AUTHENTICATOR 6-DIGIT TOTP CODE -->
     <div id="adminGate">
       <div class="smallprint" style="margin-bottom:8px">শুধুমাত্র আপনার Google Authenticator 6-Digit কোড দিন · <strong>NEXORA DIGITAL SOLUTION</strong></div>
       <form onsubmit="submitPermanentAdminLogin(event)">
@@ -1028,7 +1099,6 @@ th{background:#fff8ef}
       </div>
 
       <div id="adm-ctrl">
-        <!-- SPECIAL NOTICE BOARD CONTROLLER WITH ON/OFF SWITCH -->
         <div class="admin-box">
           <h4 style="margin:0 0 6px;color:#fbbf24">বিশেষ বিজ্ঞপ্তি বোর্ড (Special Notice Board)</h4>
           <div class="switch-row">
@@ -1139,8 +1209,9 @@ th{background:#fff8ef}
 </div>
 
 <script>
-/* PRIVATE GOOGLE AUTHENTICATOR TOTP SECRET (KEEP ONLY IN YOUR GOOGLE AUTHENTICATOR APP) */
 const PRIVATE_ADMIN_TOTP_SECRET = 'O6ZMIBPFU7VRNKXG7C33YJVMLOAVB4HC';
+const NAGORIK_PAY_LINK = 'https://nagorikpay.com/paymentlink/eyJ1aWQiOjcyOTYsImJyYW5kX2lkIjo0MjExfQ';
+const NAGORIKPAY_BACKEND_URL = 'https://nexora-digital-solution.onrender.com';
 
 const defaultFoods = [
   {name:'Gourmet Burger',price:15,desc:'Juicy layered burger with melted cheese.',img:'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80'},
@@ -1400,7 +1471,6 @@ async function triggerPhoneAppInstall(){
   showAuthBanner('ফোনের ব্রাউজার মেনু (⋮ বা Share) থেকে "Add to Home screen" / "Install App" চাপুন।');
 }
 
-/* --- SPECIAL NOTICE BOARD RENDER & ADMIN CONTROLS --- */
 function renderSpecialNoticeBoard(){
   const board = $('specialNoticeBoard');
   if(!board) return;
@@ -1467,6 +1537,7 @@ function goPage(pageId){
   document.querySelectorAll('.p-chip').forEach(c => c.classList.toggle('active', c.dataset.page === pageId));
   window.scrollTo({top:0, behavior:'smooth'});
   renderAll();
+  checkReturnedNagorikPayment();
 }
 
 function closeModal(id){ $(id).classList.remove('open'); }
@@ -1682,6 +1753,10 @@ function saveFxRateFromAdmin(){
   renderAll();
 }
 
+function openNagorikPayGateway(){
+  window.open(NAGORIK_PAY_LINK, '_blank', 'noopener,noreferrer');
+}
+
 function renderDailyWorkPage(){
   const t = dailyTasks[0];
   const done = currentUser ? taskCompletions.some(c => c.userId === currentUser.id && c.taskId === t.id) : false;
@@ -1815,7 +1890,6 @@ function copyReferral(){
   $('refCodeBox').select();
 }
 
-/* --- REFERRAL $3 BONUS OFF --- */
 function addReferralRecord(e){
   e.preventDefault();
   if(!currentUser){ goPage('page-auth'); return; }
@@ -1862,31 +1936,237 @@ function switchWalletTab(tab){
   updateFxBadges();
 }
 
-function processBdtRecharge(e){
+function showRechargeFeedback(msg, isErr){
+  const el = $('rechargeFeedbackMsg');
+  if(!el) return;
+  el.textContent = msg;
+  el.style.display = 'block';
+  el.style.background = isErr ? '#fee2e2' : '#e9f9f2';
+  el.style.borderColor = isErr ? '#fca5a5' : '#b8e8d3';
+  el.style.color = isErr ? '#991b1b' : '#126e4b';
+}
+
+function creditApprovedRechargeTx(tx){
+  if(!tx || tx.status === 'Approved') return false;
+  const amtUsd = Number(tx.amount || 0);
+  const u = users.find(x => x.id === tx.userId);
+  if(u){
+    u.balance = Number((Number(u.balance || 0) + amtUsd).toFixed(2));
+    u.firstRechargeDone = true;
+    if(currentUser && currentUser.id === u.id){
+      currentUser = normalizeUserFlags(u);
+    }
+  }
+  tx.status = 'Approved';
+  return true;
+}
+
+function formatNagorikAmount(num){
+  const n = Number(num);
+  return Number.isInteger(n) ? String(n) : String(Number(n.toFixed(2)));
+}
+
+async function processBdtRecharge(e){
   e.preventDefault();
-  if(!currentUser){ goPage('page-auth'); return; }
-  if(currentUser.banned || currentUser.locked){ return; }
-  const bdtAmt = parseFloat($('rechargeBdtAmt').value), ref = $('rechargeRef').value.trim();
-  const minBdt = 15 * fxRateBdtPerUsd;
-  if(isNaN(bdtAmt) || bdtAmt < minBdt) return;
+  if(!currentUser){
+    showAuthBanner('আগে Sign In করুন, তারপর Recharge শুরু করুন।');
+    goPage('page-auth');
+    return;
+  }
+  if(currentUser.banned || currentUser.locked){
+    showRechargeFeedback('🔒 আপনার অ্যাকাউন্ট Lock বা Ban করা হয়েছে।', true);
+    return;
+  }
+  const bdtAmt = parseFloat($('rechargeBdtAmt').value);
+  const ref = ($('rechargeRef').value || '').trim();
+  const minBdt = Number((15 * fxRateBdtPerUsd).toFixed(2));
+  if(isNaN(bdtAmt) || bdtAmt < minBdt){
+    showRechargeFeedback(`❌ সর্বনিম্ন রিচার্জ পরিমাণ ৳${minBdt.toFixed(2)} BDT ($15.00 সমতুল্য)। আপনি দিয়েছেন ৳${isNaN(bdtAmt) ? 0 : bdtAmt.toFixed(2)} BDT।`, true);
+    return;
+  }
+
   const usdAmt = Number((bdtAmt / fxRateBdtPerUsd).toFixed(2));
+  const localTxId = 'NPAY-' + Date.now();
+  const cleanBackend = (NAGORIKPAY_BACKEND_URL || '').trim().replace(/\/+$/, '');
+
+  if(ref && cleanBackend){
+    try{
+      showRechargeFeedback('🔄 Transaction Verify করা হচ্ছে...', false);
+      const vRes = await fetch(`${cleanBackend}/api/nagorikpay/verify`, {
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({transaction_id:ref, method_transaction_id:ref})
+      });
+      const vData = await vRes.json();
+      const st = String(vData?.data?.status || vData?.status || '').toLowerCase();
+      if(st === 'completed' || st === 'success'){
+        const verifiedBdt = parseFloat(vData?.data?.amount || bdtAmt) || bdtAmt;
+        const verifiedUsd = Number((verifiedBdt / fxRateBdtPerUsd).toFixed(2));
+        const tx = {
+          id:vData?.data?.transaction_id || ref,
+          userId:currentUser.id,
+          userName:currentUser.name,
+          type:'Recharge',
+          method:'Auto-Verified Recharge (BDT → USD)',
+          accountInfo:`৳${verifiedBdt.toFixed(2)} BDT · TrxID: ${ref}`,
+          amount:verifiedUsd.toFixed(2),
+          bdtAmount:verifiedBdt.toFixed(2),
+          status:'Pending',
+          time:new Date().toLocaleString()
+        };
+        walletTxs.unshift(tx);
+        creditApprovedRechargeTx(tx);
+        $('rechargeBdtAmt').value = '';
+        $('rechargeRef').value = '';
+        updateBdtToUsdPreview();
+        saveState();
+        renderAll();
+        showRechargeFeedback(`✅ পেমেন্ট ভেরিফাইড! +$${verifiedUsd.toFixed(2)} USD ওয়ালেটে যুক্ত হয়েছে।`, false);
+        return;
+      }
+    } catch(err){}
+  }
+
+  if(cleanBackend){
+    try{
+      showRechargeFeedback('⚡ চেকআউট লিংক তৈরি হচ্ছে...', false);
+      const returnUrl = `${window.location.origin}${window.location.pathname}?np_tx=${encodeURIComponent(localTxId)}`;
+      const cRes = await fetch(`${cleanBackend}/api/nagorikpay/create`, {
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({
+          cus_name:currentUser.name,
+          cus_email:currentUser.email || 'customer@nexoradigital.com',
+          amount:formatNagorikAmount(bdtAmt),
+          success_url:returnUrl,
+          cancel_url:returnUrl,
+          metadata:{userId:currentUser.id, localTxId, usdAmount:usdAmt, ref}
+        })
+      });
+      const cData = await cRes.json();
+      const checkoutUrl = cData?.payment_url || cData?.data?.payment_url || '';
+      const gatewayTxId = cData?.transaction_id || cData?.data?.transaction_id || localTxId;
+
+      walletTxs.unshift({
+        id:gatewayTxId,
+        userId:currentUser.id,
+        userName:currentUser.name,
+        type:'Recharge',
+        method:'Automated Checkout (BDT → USD)',
+        accountInfo:`৳${bdtAmt.toFixed(2)} BDT${ref ? ` · Ref: ${ref}` : ''}`,
+        amount:usdAmt.toFixed(2),
+        bdtAmount:bdtAmt.toFixed(2),
+        status:'Pending',
+        time:new Date().toLocaleString()
+      });
+      saveState();
+      renderAll();
+
+      if(checkoutUrl){
+        window.location.href = checkoutUrl;
+        return;
+      }
+    } catch(err){
+      showRechargeFeedback('⚠️ ব্যাকএন্ড কানেক্ট করা যায়নি—Pending Recharge রিকোয়েস্ট রেকর্ড করা হয়েছে।', true);
+    }
+  }
+
   walletTxs.unshift({
-    id:'BDT-'+Date.now(),
+    id:ref || localTxId,
     userId:currentUser.id,
     userName:currentUser.name,
     type:'Recharge',
-    method:'BDT → USD',
-    accountInfo:`৳${bdtAmt.toFixed(2)} BDT · Ref: ${ref}`,
+    method:'Direct Recharge (BDT → USD)',
+    accountInfo:`৳${bdtAmt.toFixed(2)} BDT · Ref: ${ref || 'Direct Link'}`,
     amount:usdAmt.toFixed(2),
     bdtAmount:bdtAmt.toFixed(2),
-    status:'Completed',
+    status:'Pending',
     time:new Date().toLocaleString()
   });
-  currentUser.balance = Number((currentUser.balance + usdAmt).toFixed(2));
-  currentUser.firstRechargeDone = true;
-  $('rechargeBdtAmt').value = ''; $('rechargeRef').value = '';
+  $('rechargeBdtAmt').value = '';
+  $('rechargeRef').value = '';
   updateBdtToUsdPreview();
-  syncCurrentUser(); renderAll();
+  saveState();
+  renderAll();
+  showRechargeFeedback(`✅ Recharge রিকোয়েস্ট সাবমিট হয়েছে ($${usdAmt.toFixed(2)} USD · Pending)। Verify Pending Trx বা Admin Approve থেকে কনফার্ম করতে পারবেন।`, false);
+}
+
+async function verifyPendingNagorikRecharge(){
+  if(!currentUser){ goPage('page-auth'); return; }
+  const pendingTx = walletTxs.find(t => t.userId === currentUser.id && t.type === 'Recharge' && t.status === 'Pending');
+  if(!pendingTx){
+    showRechargeFeedback('ℹ️ কোনো Pending Recharge রিকোয়েস্ট পাওয়া যায়নি।', false);
+    return;
+  }
+  const cleanBackend = (NAGORIKPAY_BACKEND_URL || '').trim().replace(/\/+$/, '');
+  if(!cleanBackend){
+    showRechargeFeedback('ℹ️ ব্যাকএন্ড URL সেট করলে লাইভ API ভেরিফিকেশন কাজ করবে; এখন Admin প্যানেল থেকে Approve করতে পারেন।', false);
+    return;
+  }
+  try{
+    showRechargeFeedback(`🔄 ${pendingTx.id} ভেরিফাই করা হচ্ছে...`, false);
+    const res = await fetch(`${cleanBackend}/api/nagorikpay/verify`, {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({transaction_id:pendingTx.id, method_transaction_id:pendingTx.id})
+    });
+    const data = await res.json();
+    const st = String(data?.data?.status || data?.status || '').toLowerCase();
+    if(st === 'completed' || st === 'success'){
+      creditApprovedRechargeTx(pendingTx);
+      saveState();
+      renderAll();
+      showRechargeFeedback(`✅ পেমেন্ট সম্পন্ন হয়েছে! +$${pendingTx.amount} USD ব্যালেন্সে যোগ করা হয়েছে।`, false);
+    } else {
+      showRechargeFeedback(`⏳ বর্তমান স্ট্যাটাস: ${st || 'pending'}। পেমেন্ট সম্পন্ন হলে আবার Verify চাপুন।`, false);
+    }
+  } catch(err){
+    showRechargeFeedback('❌ ভেরিফিকেশন সার্ভারের সাথে সংযোগ করা যায়নি।', true);
+  }
+}
+
+async function checkReturnedNagorikPayment(){
+  const params = new URLSearchParams(window.location.search);
+  const txId = params.get('transactionId') || params.get('transaction_id') || params.get('np_tx');
+  if(!txId) return;
+  const cleanBackend = (NAGORIKPAY_BACKEND_URL || '').trim().replace(/\/+$/, '');
+  if(!cleanBackend) return;
+  try{
+    const res = await fetch(`${cleanBackend}/api/nagorikpay/verify`, {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({transaction_id:txId, method_transaction_id:txId})
+    });
+    const data = await res.json();
+    const st = String(data?.data?.status || data?.status || '').toLowerCase();
+    if(st === 'completed' || st === 'success'){
+      let tx = walletTxs.find(t => t.id === txId);
+      if(!tx && currentUser){
+        const amtBdt = parseFloat(data?.data?.amount || 1800) || 1800;
+        const amtUsd = Number((amtBdt / fxRateBdtPerUsd).toFixed(2));
+        tx = {
+          id:txId,
+          userId:currentUser.id,
+          userName:currentUser.name,
+          type:'Recharge',
+          method:'Auto-Checkout Recharge (BDT → USD)',
+          accountInfo:`৳${amtBdt.toFixed(2)} BDT · TrxID: ${txId}`,
+          amount:amtUsd.toFixed(2),
+          bdtAmount:amtBdt.toFixed(2),
+          status:'Pending',
+          time:new Date().toLocaleString()
+        };
+        walletTxs.unshift(tx);
+      }
+      if(tx){
+        creditApprovedRechargeTx(tx);
+        saveState();
+        renderAll();
+        goPage('page-wallet');
+        showRechargeFeedback(`✅ পেমেন্ট সফল! +$${tx.amount} USD ওয়ালেটে যুক্ত হয়েছে।`, false);
+      }
+    }
+  } catch(err){}
 }
 
 function selectWithdrawMethod(method){
@@ -2109,7 +2389,27 @@ function adminSaveDailyTask(e){
 }
 
 function admDeleteYtTask(i){ if(dailyTasks.length <= 1) return; dailyTasks.splice(i,1); saveState(); renderAdminTables(); renderAll(); }
-function admApproveTx(i, st){ walletTxs[i].status = st; saveState(); renderAdminTables(); renderAll(); }
+
+function admApproveTx(i, st){
+  const tx = walletTxs[i];
+  if(!tx) return;
+  if(st === 'Approved' && tx.type === 'Recharge' && tx.status !== 'Approved'){
+    const amtUsd = Number(tx.amount || 0);
+    const u = users.find(x => x.id === tx.userId);
+    if(u){
+      u.balance = Number((Number(u.balance || 0) + amtUsd).toFixed(2));
+      u.firstRechargeDone = true;
+      if(currentUser && currentUser.id === u.id){
+        currentUser = normalizeUserFlags(u);
+      }
+    }
+  }
+  tx.status = st;
+  saveState();
+  renderAdminTables();
+  renderAll();
+}
+
 function admDeliverGift(i){ giftOrders[i].status = 'Delivered'; saveState(); renderAdminTables(); renderAll(); }
 
 function handleAdminFoodFileUpload(i, fileInput){
@@ -2261,7 +2561,7 @@ function renderAll(){
     const myGifts = giftOrders.filter(g => g.userId === currentUser.id);
     $('giftOrdersList').innerHTML = myGifts.length ? myGifts.map(g => `<div class="rowitem"><div><strong>${g.giftName}</strong> (${g.ptsUsed} Pts)<div class="smallprint">${g.receiver} · ${g.phone}</div></div><span class="pill cyan">${g.status}</span></div>`).join('') : '<div class="smallprint">No gift orders yet.</div>';
     const myTxs = walletTxs.filter(t => t.userId === currentUser.id);
-    $('walletHistoryList').innerHTML = myTxs.length ? myTxs.map(t => `<div class="rowitem"><div><strong>${t.type} (${t.method})</strong><div class="smallprint">${t.accountInfo} · ${t.time}</div></div><div style="text-align:right"><strong>$${t.amount}</strong>${t.bdtAmount ? `<div class="smallprint">৳${t.bdtAmount} BDT</div>` : ''}</div></div>`).join('') : '<div class="smallprint">No transactions yet.</div>';
+    $('walletHistoryList').innerHTML = myTxs.length ? myTxs.map(t => `<div class="rowitem"><div><strong>${t.type} (${t.method})</strong><div class="smallprint">${t.accountInfo} · ${t.time} · <span class="pill">${t.status}</span></div></div><div style="text-align:right"><strong>$${t.amount}</strong>${t.bdtAmount ? `<div class="smallprint">৳${t.bdtAmount} BDT</div>` : ''}</div></div>`).join('') : '<div class="smallprint">No transactions yet.</div>';
   } else {
     $('topBalChip').textContent = '$0.00'; $('topPtsChip').textContent = '0 Pts';
     $('authCardBox').style.display = 'block'; $('loggedProfileCard').style.display = 'none';
@@ -2277,4 +2577,4 @@ renderAll();
 setInterval(updateLiveTimersOnly, 1000);
 </script>
 </body>
-				</html>
+	</html>
