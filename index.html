@@ -120,11 +120,11 @@ label{font-size:11px;font-weight:800;color:#5a5047;display:block}
 /* Auth Segmented Tabs */
 .seg-tabs{
   display:flex;background:#fff7ed;padding:4px;border-radius:12px;
-  border:1px solid var(--line);margin-bottom:12px;gap:4px;
+  border:1px solid var(--line);margin-bottom:12px;gap:4px;flex-wrap:wrap;
 }
 .seg-tabs button{
-  flex:1;border:0;background:transparent;padding:8px 6px;border-radius:9px;
-  font-weight:800;font-size:12px;color:#6d6258;white-space:nowrap;
+  flex:1;min-width:74px;border:0;background:transparent;padding:8px 6px;border-radius:9px;
+  font-weight:800;font-size:11.5px;color:#6d6258;white-space:nowrap;
 }
 .seg-tabs button.active{
   background:#fff;color:var(--orange);box-shadow:0 2px 8px rgba(0,0,0,.08);opacity:1 !important;
@@ -469,6 +469,17 @@ th{background:#fff8ef}
 .switch-pill.on{background:#16a34a;color:#fff}
 .switch-pill.off{background:#475569;color:#e2e8f0}
 
+.food-admin-card{
+  background:rgba(15,23,42,.65);border:1px solid #334155;border-radius:12px;
+  padding:10px;margin-bottom:9px;
+}
+.food-admin-top{
+  display:flex;gap:10px;align-items:center;margin-bottom:8px;
+}
+.food-admin-thumb{
+  width:52px;height:52px;border-radius:9px;object-fit:cover;border:1px solid #475569;flex-shrink:0;background:#1e293b;
+}
+
 .admin-feedback{
   margin-top:8px;
   padding:8px 10px;
@@ -485,9 +496,6 @@ th{background:#fff8ef}
   border-color:rgba(248,113,113,.45);
   color:#fca5a5;
 }
-
-/* Hidden/Off extra options */
-.extra-admin-off{display:none !important}
 </style>
 </head>
 <body>
@@ -982,69 +990,44 @@ th{background:#fff8ef}
   </div>
 </div>
 
-<!-- ADMIN MODAL (CODE-ONLY ENTRY + EXTRA OPTIONS OFF + BAN/UNBAN/LOCK/UNLOCK/WD LOCK/WD UNLOCK) -->
+<!-- ADMIN MODAL (PRIVATE GOOGLE AUTHENTICATOR TOTP ONLY + ALL FULL ADMIN TABS RESTORED) -->
 <div class="modal" id="adminModal">
   <div class="dialog admin-dialog">
     <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;gap:8px">
       <div>
-        <div style="font-size:10px;letter-spacing:1.4px;color:#93c5fd;font-weight:850">ADMIN ACCESS</div>
+        <div style="font-size:10px;letter-spacing:1.4px;color:#93c5fd;font-weight:850">SECURE ADMIN GATE</div>
         <h3 style="margin:0;color:#fff">Admin Control Panel</h3>
         <div class="admin-app-subtitle">NEXORA DIGITAL SOLUTION</div>
       </div>
       <button type="button" class="ghost" style="padding:4px 10px;font-size:11px;background:#1e293b;color:#f8fafc;border-color:#334155" onclick="closeModal('adminModal')">Close</button>
     </div>
 
-    <!-- JUST ENTER CODE TO ENTER ADMIN PANEL (EXTRA OPTIONS OFF) -->
+    <!-- ONLY GOOGLE AUTHENTICATOR 6-DIGIT TOTP CODE -->
     <div id="adminGate">
-      <div class="smallprint" style="margin-bottom:8px">কোড লিখে এন্টার করুন · <strong>NEXORA DIGITAL SOLUTION</strong></div>
+      <div class="smallprint" style="margin-bottom:8px">শুধুমাত্র আপনার Google Authenticator 6-Digit কোড দিন · <strong>NEXORA DIGITAL SOLUTION</strong></div>
       <form onsubmit="submitPermanentAdminLogin(event)">
-        <label>Admin Access Code</label>
-        <input type="password" id="admLoginTotp" placeholder="Enter Admin Code" required autofocus>
-        <button type="submit" class="admin-btn-gold" style="width:100%;margin-top:6px;padding:11px;border-radius:11px;border:0">Enter Admin Panel</button>
+        <label>Google Authenticator (6-Digit Code)</label>
+        <input type="text" id="admLoginTotp" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="000000" autocomplete="one-time-code" required autofocus>
+        <button type="submit" class="admin-btn-gold" style="width:100%;margin-top:6px;padding:11px;border-radius:11px;border:0">Verify Authenticator &amp; Enter</button>
       </form>
       <div id="adminGateFeedback" class="admin-feedback"></div>
-
-      <!-- Extra 2FA & Recovery options OFF -->
-      <div class="extra-admin-off" id="gateSubAdd2fa"></div>
-      <div class="extra-admin-off" id="gateSubRecover"></div>
     </div>
 
     <div id="adminBody" style="display:none;max-height:72vh;overflow-y:auto">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-        <span class="pill" style="background:#fef3c7;color:#92400e">Active · NEXORA DIGITAL SOLUTION</span>
+        <span class="pill" style="background:#fef3c7;color:#92400e">Verified · NEXORA DIGITAL SOLUTION</span>
         <button type="button" class="ghost" style="padding:4px 10px;font-size:11px;background:#1e293b;color:#f8fafc;border-color:#334155" onclick="logoutAdmin()">Logout</button>
       </div>
 
       <div class="seg-tabs">
-        <button type="button" class="active" onclick="switchAdmView('adm-ctrl',this)">User &amp; Notice</button>
+        <button type="button" class="active" onclick="switchAdmView('adm-ctrl',this)">Notice &amp; User</button>
+        <button type="button" onclick="switchAdmView('adm-yt',this)">Video &amp; Quiz</button>
+        <button type="button" onclick="switchAdmView('adm-tx',this)">Wallet &amp; Gifts</button>
         <button type="button" onclick="switchAdmView('adm-users',this)">Customers</button>
+        <button type="button" onclick="switchAdmView('adm-foods',this)">Food Editor</button>
       </div>
 
       <div id="adm-ctrl">
-        <!-- TARGET USER ID + BAN/UNBAN/LOCK/UNLOCK/WD LOCK/WD UNLOCK -->
-        <div class="admin-box">
-          <h4 style="margin:0 0 6px;color:#fbbf24">User Control (Ban / Lock / WD Lock)</h4>
-
-          <label>Target User ID (ইউজারের ID বা ALL)</label>
-          <input type="text" id="targetUserId" placeholder="e.g. NXU-... or ALL" list="userIdSuggestions">
-          <datalist id="userIdSuggestions"></datalist>
-
-          <label>Balance Change (+/- Amount in USD)</label>
-          <input type="number" step="0.01" id="balanceDeltaInput" placeholder="e.g. 25 or -5">
-
-          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px">
-            <button type="button" class="ghost" style="padding:8px 6px;font-size:11px;font-weight:850;background:#7f1d1d;color:#fff;border-color:#991b1b" onclick="sendUserAction('BAN')">Ban</button>
-            <button type="button" class="ghost" style="padding:8px 6px;font-size:11px;font-weight:850;background:#1e293b;color:#fff;border-color:#475569" onclick="sendUserAction('UNBAN')">Unban</button>
-            <button type="button" class="ghost" style="padding:8px 6px;font-size:11px;font-weight:850;background:#7f1d1d;color:#fff;border-color:#991b1b" onclick="sendUserAction('LOCK')">Lock</button>
-            <button type="button" class="ghost" style="padding:8px 6px;font-size:11px;font-weight:850;background:#1e293b;color:#fff;border-color:#475569" onclick="sendUserAction('UNLOCK')">Unlock</button>
-            <button type="button" class="ghost" style="padding:8px 6px;font-size:11px;font-weight:850;background:#7f1d1d;color:#fff;border-color:#991b1b" onclick="sendUserAction('WITHDRAW_LOCK')">WD Lock</button>
-            <button type="button" class="ghost" style="padding:8px 6px;font-size:11px;font-weight:850;background:#1e293b;color:#fff;border-color:#475569" onclick="sendUserAction('WITHDRAW_UNLOCK')">WD Unlock</button>
-          </div>
-
-          <button type="button" class="admin-btn-gold" style="width:100%;margin-top:8px;padding:10px;border-radius:10px;border:0" onclick="sendUserAction('BALANCE')">Apply Balance Change</button>
-          <div id="userActionFeedback" class="admin-feedback"></div>
-        </div>
-
         <!-- SPECIAL NOTICE BOARD CONTROLLER WITH ON/OFF SWITCH -->
         <div class="admin-box">
           <h4 style="margin:0 0 6px;color:#fbbf24">বিশেষ বিজ্ঞপ্তি বোর্ড (Special Notice Board)</h4>
@@ -1062,7 +1045,79 @@ th{background:#fff8ef}
           <button type="button" class="admin-btn-gold" style="width:100%;padding:10px;border-radius:10px;border:0" onclick="saveSpecialNoticeBoard()">Save &amp; Update Board</button>
         </div>
 
+        <div class="admin-box">
+          <h4 style="margin:0 0 6px;color:#fbbf24">USD ↔ BDT Rate &amp; User Control</h4>
+          <label>Exchange Rate (1 USD = ? BDT)</label>
+          <div style="display:flex;gap:6px">
+            <input type="number" step="0.01" id="admFxRateInput" value="120.00" style="margin:0">
+            <button type="button" class="admin-btn-gold" style="padding:8px 12px;border-radius:10px;border:0;white-space:nowrap" onclick="saveFxRateFromAdmin()">Save Rate</button>
+          </div>
+
+          <label style="margin-top:10px">Target User ID (ইউজারের ID বা ALL)</label>
+          <input type="text" id="targetUserId" placeholder="e.g. NXU-... or ALL" list="userIdSuggestions">
+          <datalist id="userIdSuggestions"></datalist>
+
+          <label>Balance Change (+/- Amount in USD)</label>
+          <input type="number" step="0.01" id="balanceDeltaInput" placeholder="e.g. 25 or -5">
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px">
+            <button type="button" class="ghost" style="padding:7px;font-size:11px;font-weight:850;background:#7f1d1d;color:#fff;border-color:#991b1b" onclick="sendUserAction('BAN')">Ban</button>
+            <button type="button" class="ghost" style="padding:7px;font-size:11px;font-weight:850;background:#1e293b;color:#fff;border-color:#475569" onclick="sendUserAction('UNBAN')">Unban</button>
+            <button type="button" class="ghost" style="padding:7px;font-size:11px;font-weight:850;background:#7f1d1d;color:#fff;border-color:#991b1b" onclick="sendUserAction('LOCK')">Lock</button>
+            <button type="button" class="ghost" style="padding:7px;font-size:11px;font-weight:850;background:#1e293b;color:#fff;border-color:#475569" onclick="sendUserAction('UNLOCK')">Unlock</button>
+            <button type="button" class="ghost" style="padding:7px;font-size:11px;font-weight:850;background:#7f1d1d;color:#fff;border-color:#991b1b" onclick="sendUserAction('WITHDRAW_LOCK')">WD Lock</button>
+            <button type="button" class="ghost" style="padding:7px;font-size:11px;font-weight:850;background:#1e293b;color:#fff;border-color:#475569" onclick="sendUserAction('WITHDRAW_UNLOCK')">WD Unlock</button>
+          </div>
+          <button type="button" class="admin-btn-gold" style="width:100%;margin-top:8px;padding:10px;border-radius:10px;border:0" onclick="sendUserAction('BALANCE')">Apply Balance Change</button>
+          <div id="userActionFeedback" class="admin-feedback"></div>
+        </div>
+
+        <div class="admin-box">
+          <h4 style="margin:0 0 6px;color:#fbbf24">Send Claimable Surprise Gift Box</h4>
+          <label>Target User ID (ALL for everyone)</label>
+          <input type="text" id="giftTarget" value="ALL">
+          <label>Gift Label</label>
+          <input type="text" id="giftLabel" placeholder="NEXORA Surprise Reward">
+          <label>Reward Amount</label>
+          <input type="number" step="0.01" id="giftReward" placeholder="25">
+          <button type="button" class="admin-btn-gold" style="width:100%;padding:10px;border-radius:10px;border:0" onclick="sendGiftBox()">Send Gift Box</button>
+          <div id="giftBoxFeedback" class="admin-feedback"></div>
+        </div>
+
         <div id="adminLiveSummary" class="admin-box smallprint">Loading live state...</div>
+      </div>
+
+      <div id="adm-yt" style="display:none">
+        <form onsubmit="adminSaveDailyTask(event)" class="admin-box">
+          <label>Video Title</label>
+          <input type="text" id="admYtTitle" required>
+          <label>YouTube Video URL</label>
+          <input type="url" id="admYtUrl" required>
+          <label>MCQ Question 1</label>
+          <input type="text" id="admQ1" required>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px">
+            <input type="text" id="admQ1A" placeholder="Option A" required>
+            <input type="text" id="admQ1B" placeholder="Option B" required>
+            <input type="text" id="admQ1C" placeholder="Option C" required>
+          </div>
+          <select id="admQ1Ans"><option value="0">Option A</option><option value="1">Option B</option><option value="2">Option C</option></select>
+          <label>MCQ Question 2</label>
+          <input type="text" id="admQ2" required>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px">
+            <input type="text" id="admQ2A" placeholder="Option A" required>
+            <input type="text" id="admQ2B" placeholder="Option B" required>
+            <input type="text" id="admQ2C" placeholder="Option C" required>
+          </div>
+          <select id="admQ2Ans"><option value="0">Option A</option><option value="1">Option B</option><option value="2">Option C</option></select>
+          <button type="submit" class="admin-btn-gold" style="width:100%;padding:10px;border-radius:10px;border:0">Publish Today's Video &amp; Quiz</button>
+        </form>
+        <div class="table-wrap" style="margin-top:10px"><table id="admYtTbl"></table></div>
+      </div>
+
+      <div id="adm-tx" style="display:none">
+        <h4>Wallet Requests</h4>
+        <div class="table-wrap"><table id="admWalletTbl"></table></div>
+        <h4 style="margin-top:12px">Gift Delivery Orders</h4>
+        <div class="table-wrap"><table id="admGiftTbl"></table></div>
       </div>
 
       <div id="adm-users" style="display:none">
@@ -1072,15 +1127,21 @@ th{background:#fff8ef}
         </div>
       </div>
 
-      <!-- Extra admin sections kept OFF -->
-      <div class="extra-admin-off" id="adm-yt"></div>
-      <div class="extra-admin-off" id="adm-tx"></div>
-      <div class="extra-admin-off" id="adm-foods"></div>
+      <div id="adm-foods" style="display:none">
+        <div class="admin-box">
+          <h4 style="margin:0 0 4px;color:#fbbf24">Edit Food Name, Upload Picture &amp; Price</h4>
+          <div class="smallprint" style="margin-bottom:8px">ফোন থেকে ছবি আপলোড (Upload Pic) বা URL দিন, নাম ও দাম ($) লিখে Save চাপুন।</div>
+          <div id="admFoodsEditorList"></div>
+        </div>
+      </div>
     </div>
   </div>
 </div>
 
 <script>
+/* PRIVATE GOOGLE AUTHENTICATOR TOTP SECRET (KEEP ONLY IN YOUR GOOGLE AUTHENTICATOR APP) */
+const PRIVATE_ADMIN_TOTP_SECRET = 'O6ZMIBPFU7VRNKXG7C33YJVMLOAVB4HC';
+
 const defaultFoods = [
   {name:'Gourmet Burger',price:15,desc:'Juicy layered burger with melted cheese.',img:'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80'},
   {name:'Premium Meat Box',price:22,desc:'Loaded meat, sides & signature sauces.',img:'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80'},
@@ -1160,7 +1221,8 @@ let giftOrders = safeGet('nx_gifts_v11', []);
 let localAdminConfig = safeGet('nx_local_adm_cfg_v11', {
   boardEnabled:true,
   boardTitle:'NEXORA বিশেষ বিজ্ঞপ্তি',
-  boardMessage:'আমাদের নতুন ফুড ইনভেস্টমেন্ট ও ডেইলি টাস্ক আপডেট চালু আছে। যেকোনো সহায়তায় সাপোর্টে যোগাযোগ করুন।'
+  boardMessage:'আমাদের নতুন ফুড ইনভেস্টমেন্ট ও ডেইলি টাস্ক আপডেট চালু আছে। যেকোনো সহায়তায় সাপোর্টে যোগাযোগ করুন।',
+  giftBoxes:[]
 });
 
 let selectedFoodIdx = null, selectedGiftObj = null, selectedWithdrawMethod = 'Nagad', activeSocialProvider = 'Google';
@@ -1170,6 +1232,109 @@ let deferredInstallPrompt = null;
 try{ adminAuthToken = sessionStorage.getItem('nx_admin_token') || ''; } catch(e){}
 
 const $ = id => document.getElementById(id);
+
+/* --- REAL RFC 6238 TOTP (GOOGLE AUTHENTICATOR) VERIFIER --- */
+function base32ToBytes(base32){
+  const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+  const cleaned = (base32 || '').toUpperCase().replace(/[^A-Z2-7]/g, '');
+  let bits = 0, value = 0;
+  const out = [];
+  for(let i = 0; i < cleaned.length; i++){
+    const idx = alphabet.indexOf(cleaned[i]);
+    if(idx === -1) continue;
+    value = (value << 5) | idx;
+    bits += 5;
+    if(bits >= 8){
+      out.push((value >>> (bits - 8)) & 0xff);
+      bits -= 8;
+    }
+  }
+  return new Uint8Array(out);
+}
+
+function sha1Bytes(msgBytes){
+  const ml = msgBytes.length;
+  const bitLen = ml * 8;
+  const padLen = (((ml + 8) >>> 6) + 1) * 64;
+  const buf = new Uint8Array(padLen);
+  buf.set(msgBytes);
+  buf[ml] = 0x80;
+  const dv = new DataView(buf.buffer);
+  dv.setUint32(padLen - 8, Math.floor(bitLen / 0x100000000), false);
+  dv.setUint32(padLen - 4, bitLen >>> 0, false);
+
+  let h0 = 0x67452301, h1 = 0xEFCDAB89, h2 = 0x98BADCFE, h3 = 0x10325476, h4 = 0xC3D2E1F0;
+  const w = new Uint32Array(80);
+  const rotl = (n, s) => ((n << s) | (n >>> (32 - s))) >>> 0;
+
+  for(let i = 0; i < padLen; i += 64){
+    for(let j = 0; j < 16; j++) w[j] = dv.getUint32(i + j * 4, false);
+    for(let j = 16; j < 80; j++) w[j] = rotl(w[j - 3] ^ w[j - 8] ^ w[j - 14] ^ w[j - 16], 1);
+
+    let a = h0, b = h1, c = h2, d = h3, e = h4;
+    for(let j = 0; j < 80; j++){
+      let f, k;
+      if(j < 20){ f = (b & c) | (~b & d); k = 0x5A827999; }
+      else if(j < 40){ f = b ^ c ^ d; k = 0x6ED9EBA1; }
+      else if(j < 60){ f = (b & c) | (b & d) | (c & d); k = 0x8F1BBCDC; }
+      else { f = b ^ c ^ d; k = 0xCA62C1D6; }
+      const temp = (rotl(a, 5) + f + e + k + w[j]) >>> 0;
+      e = d; d = c; c = rotl(b, 30); b = a; a = temp;
+    }
+    h0 = (h0 + a) >>> 0; h1 = (h1 + b) >>> 0; h2 = (h2 + c) >>> 0; h3 = (h3 + d) >>> 0; h4 = (h4 + e) >>> 0;
+  }
+
+  const out = new Uint8Array(20);
+  const outDv = new DataView(out.buffer);
+  outDv.setUint32(0, h0, false); outDv.setUint32(4, h1, false); outDv.setUint32(8, h2, false);
+  outDv.setUint32(12, h3, false); outDv.setUint32(16, h4, false);
+  return out;
+}
+
+function hmacSha1(keyBytes, msgBytes){
+  let key = keyBytes;
+  if(key.length > 64) key = sha1Bytes(key);
+  const oPad = new Uint8Array(64), iPad = new Uint8Array(64);
+  for(let i = 0; i < 64; i++){
+    const b = i < key.length ? key[i] : 0;
+    oPad[i] = b ^ 0x5c;
+    iPad[i] = b ^ 0x36;
+  }
+  const inner = new Uint8Array(64 + msgBytes.length);
+  inner.set(iPad); inner.set(msgBytes, 64);
+  const innerHash = sha1Bytes(inner);
+
+  const outer = new Uint8Array(64 + 20);
+  outer.set(oPad); outer.set(innerHash, 64);
+  return sha1Bytes(outer);
+}
+
+function generateTotpAtCounter(secretBase32, counter){
+  const key = base32ToBytes(secretBase32);
+  const msg = new Uint8Array(8);
+  const dv = new DataView(msg.buffer);
+  dv.setUint32(0, Math.floor(counter / 0x100000000), false);
+  dv.setUint32(4, counter >>> 0, false);
+  const hmac = hmacSha1(key, msg);
+  const offset = hmac[19] & 0x0f;
+  const binCode = ((hmac[offset] & 0x7f) << 24) |
+                  ((hmac[offset + 1] & 0xff) << 16) |
+                  ((hmac[offset + 2] & 0xff) << 8) |
+                  (hmac[offset + 3] & 0xff);
+  return String(binCode % 1000000).padStart(6, '0');
+}
+
+function verifyGoogleAuthenticatorCode(inputCode, secretBase32){
+  const clean = (inputCode || '').replace(/\s+/g, '');
+  if(!/^\d{6}$/.test(clean)) return false;
+  const currentStep = Math.floor(Date.now() / 1000 / 30);
+  for(let drift = -1; drift <= 1; drift++){
+    if(generateTotpAtCounter(secretBase32, currentStep + drift) === clean){
+      return true;
+    }
+  }
+  return false;
+}
 
 function getUserStatusSummary(u){
   if(!u) return 'Active';
@@ -1312,6 +1477,14 @@ function updateDigitalClock(){
     $('liveDigitalClock').textContent = now.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
     $('liveDigitalDate').textContent = now.toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'short',day:'numeric'});
   }
+}
+
+function toYouTubeEmbed(url){
+  try{
+    const u = new URL(url);
+    let vid = u.searchParams.get('v') || (u.hostname.includes('youtu.be') ? u.pathname.slice(1) : '');
+    return vid ? `https://www.youtube.com/embed/${vid}?rel=0` : url;
+  } catch(e){ return url; }
 }
 
 function setAuthStep(step){
@@ -1483,6 +1656,7 @@ function syncCurrentUser(){
 /* --- BDT <-> USD AUTOMATIC CONVERSION HELPERS --- */
 function updateFxBadges(){
   if($('fxRateBadge')) $('fxRateBadge').textContent = `1 USD = ${fxRateBdtPerUsd.toFixed(2)} BDT`;
+  if($('admFxRateInput')) $('admFxRateInput').value = fxRateBdtPerUsd.toFixed(2);
   updateBdtToUsdPreview();
   updateUsdToBdtPreview();
 }
@@ -1497,6 +1671,15 @@ function updateUsdToBdtPreview(){
   const usdVal = parseFloat($('wdAmountInput')?.value || '0');
   const bdtEq = (!isNaN(usdVal) && usdVal > 0) ? (usdVal * fxRateBdtPerUsd) : 0;
   if($('autoBdtPreview')) $('autoBdtPreview').textContent = `৳${bdtEq.toFixed(2)} BDT`;
+}
+
+function saveFxRateFromAdmin(){
+  const val = parseFloat($('admFxRateInput').value);
+  if(isNaN(val) || val <= 0) return;
+  fxRateBdtPerUsd = Number(val.toFixed(2));
+  saveState();
+  updateFxBadges();
+  renderAll();
 }
 
 function renderDailyWorkPage(){
@@ -1744,7 +1927,7 @@ function processWithdraw(e){
   e.target.reset(); selectWithdrawMethod(selectedWithdrawMethod); updateUsdToBdtPreview(); syncCurrentUser(); renderAll();
 }
 
-/* --- ADMIN GATE (CODE-ONLY ENTRY) & USER CONTROL --- */
+/* --- PRIVATE GOOGLE AUTHENTICATOR GATE & USER CONTROL --- */
 function syncBoardInputsInAdmin(){
   if($('admBoardTitleInput')) $('admBoardTitleInput').value = localAdminConfig.boardTitle || '';
   if($('admBoardMsgInput')) $('admBoardMsgInput').value = localAdminConfig.boardMessage || '';
@@ -1784,14 +1967,17 @@ function openAdminModal(){
 
 function submitPermanentAdminLogin(e){
   e.preventDefault();
-  const codeVal = ($('admLoginTotp').value || '').trim();
-  if(!codeVal){
-    setAdminFeedback('adminGateFeedback', '❌ অ্যাডমিন কোড লিখুন।', true);
+  const codeVal = ($('admLoginTotp').value || '').replace(/\s+/g, '');
+  if(!verifyGoogleAuthenticatorCode(codeVal, PRIVATE_ADMIN_TOTP_SECRET)){
+    $('admLoginTotp').value = '';
+    setAdminFeedback('adminGateFeedback', '❌ ভুল Authenticator কোড! প্রবেশ অনুমতি নেই।', true);
+    $('admLoginTotp').focus();
     return;
   }
-  adminAuthToken = 'admin-code-session-' + Date.now();
+  adminAuthToken = 'totp-verified-' + Date.now();
   try{ sessionStorage.setItem('nx_admin_token', adminAuthToken); } catch(err){}
   $('admLoginTotp').value = '';
+  if($('adminGateFeedback')) $('adminGateFeedback').style.display = 'none';
   $('adminGate').style.display = 'none';
   $('adminBody').style.display = 'block';
   populateUserIdSuggestions();
@@ -1808,6 +1994,10 @@ function logoutAdmin(){
 }
 
 function sendUserAction(action){
+  if(!adminAuthToken){
+    logoutAdmin();
+    return;
+  }
   const rawId = ($('targetUserId').value || '').trim();
   if(!rawId){
     setAdminFeedback('userActionFeedback', '❌ আগে Target User ID (যেমন NXU-... বা ALL) লিখুন।', true);
@@ -1868,41 +2058,135 @@ function sendUserAction(action){
   setAdminFeedback('userActionFeedback', `✅ ${targets.length}টি ইউজারে "${actionLabels[action]}" প্রয়োগ হয়েছে (${isAll ? 'ALL' : targets[0].id})।`, false);
 }
 
+function sendGiftBox(){
+  if(!adminAuthToken){ logoutAdmin(); return; }
+  const targetUserId = ($('giftTarget').value || '').trim() || 'ALL';
+  const label = ($('giftLabel').value || '').trim();
+  const rewardAmount = parseFloat($('giftReward').value);
+  if(!label || isNaN(rewardAmount) || rewardAmount <= 0){
+    setAdminFeedback('giftBoxFeedback', '❌ সঠিক Gift Label ও Reward Amount লিখুন।', true);
+    return;
+  }
+  if(!Array.isArray(localAdminConfig.giftBoxes)) localAdminConfig.giftBoxes = [];
+  localAdminConfig.giftBoxes.unshift({id:'GBX-'+Date.now(), targetUserId, label, rewardAmount, time:new Date().toLocaleString()});
+  saveState();
+  $('giftLabel').value = '';
+  $('giftReward').value = '';
+  refreshAdminState();
+  setAdminFeedback('giftBoxFeedback', `✅ Gift Box (${label}, $${rewardAmount.toFixed(2)}) পাঠানো হয়েছে।`, false);
+}
+
 function refreshAdminState(){
   if(!$('adminLiveSummary')) return;
   const bState = localAdminConfig.boardEnabled ? 'ON' : 'OFF';
   const bannedCount = users.filter(u => u.banned).length;
   const lockedCount = users.filter(u => u.locked).length;
   const wdLockedCount = users.filter(u => u.withdrawLocked).length;
-  $('adminLiveSummary').innerHTML = `<strong>NEXORA DIGITAL SOLUTION:</strong> Board: <b>${bState}</b> | Users: <b>${users.length}</b> | Banned: <b>${bannedCount}</b> | Locked: <b>${lockedCount}</b> | WD Locked: <b>${wdLockedCount}</b>`;
+  const giftBoxesCount = Array.isArray(localAdminConfig.giftBoxes) ? localAdminConfig.giftBoxes.length : 0;
+  $('adminLiveSummary').innerHTML = `<strong>NEXORA DIGITAL SOLUTION:</strong> Board: <b>${bState}</b> | Users: <b>${users.length}</b> | Banned: <b>${bannedCount}</b> | Locked: <b>${lockedCount}</b> | WD Locked: <b>${wdLockedCount}</b> | Gift Boxes: <b>${giftBoxesCount}</b>`;
 }
 
 function switchAdmView(paneId, btn){
   btn.parentElement.querySelectorAll('button').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
-  ['adm-ctrl','adm-users'].forEach(id => {
+  ['adm-ctrl','adm-yt','adm-tx','adm-users','adm-foods'].forEach(id => {
     if($(id)) $(id).style.display = id === paneId ? 'block' : 'none';
   });
-  if(paneId === 'adm-users') renderAdminTables();
+  renderAdminTables();
+}
+
+function adminSaveDailyTask(e){
+  e.preventDefault();
+  dailyTasks.unshift({
+    id:'YT-'+Date.now().toString(36).toUpperCase(), date:new Date().toLocaleDateString(),
+    title:$('admYtTitle').value.trim(), embedUrl:toYouTubeEmbed($('admYtUrl').value.trim()),
+    questions:[
+      {q:$('admQ1').value.trim(), options:[$('admQ1A').value.trim(),$('admQ1B').value.trim(),$('admQ1C').value.trim()], ans:Number($('admQ1Ans').value)},
+      {q:$('admQ2').value.trim(), options:[$('admQ2A').value.trim(),$('admQ2B').value.trim(),$('admQ2C').value.trim()], ans:Number($('admQ2Ans').value)}
+    ]
+  });
+  e.target.reset(); saveState(); renderAdminTables(); renderAll();
+}
+
+function admDeleteYtTask(i){ if(dailyTasks.length <= 1) return; dailyTasks.splice(i,1); saveState(); renderAdminTables(); renderAll(); }
+function admApproveTx(i, st){ walletTxs[i].status = st; saveState(); renderAdminTables(); renderAll(); }
+function admDeliverGift(i){ giftOrders[i].status = 'Delivered'; saveState(); renderAdminTables(); renderAll(); }
+
+function handleAdminFoodFileUpload(i, fileInput){
+  const file = fileInput.files && fileInput.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    const dataUrl = ev.target.result;
+    if($('admFImg-' + i)) $('admFImg-' + i).value = dataUrl;
+    if($('admFThumb-' + i)) $('admFThumb-' + i).src = dataUrl;
+  };
+  reader.readAsDataURL(file);
+}
+
+function admSaveFoodItem(i){
+  const nameVal = ($('admFName-' + i)?.value || '').trim();
+  const priceVal = Math.max(15, parseFloat($('admFPrice-' + i)?.value) || 15);
+  const imgVal = ($('admFImg-' + i)?.value || '').trim();
+  if(nameVal) foods[i].name = nameVal;
+  foods[i].price = priceVal;
+  if(imgVal) foods[i].img = imgVal;
+  saveState();
+  renderFoodFrame();
+  renderAdminTables();
 }
 
 function renderAdminTables(){
   populateUserIdSuggestions();
-  if(!$('admUsersTbl')) return;
-  $('admUsersTbl').innerHTML = `<tr><th>ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Bal</th><th>Pts</th><th>Ban</th><th>Lock</th><th>WD Lock</th></tr>` + (users.length ? users.map(u => {
-    const nu = normalizeUserFlags(u);
-    return `<tr onclick="document.getElementById('targetUserId').value='${nu.id}'" style="cursor:pointer" title="Click to select ID">
-      <td><strong>${nu.id}</strong></td>
-      <td>${nu.name}</td>
-      <td>${nu.email || '-'}</td>
-      <td>${nu.phone || '-'}</td>
-      <td>$${nu.balance.toFixed(2)}</td>
-      <td>${nu.points} Pts</td>
-      <td>${nu.banned ? '<span style="color:#f87171;font-weight:800">BANNED</span>' : 'No'}</td>
-      <td>${nu.locked ? '<span style="color:#fbbf24;font-weight:800">LOCKED</span>' : 'No'}</td>
-      <td>${nu.withdrawLocked ? '<span style="color:#fb923c;font-weight:800">WD LOCK</span>' : 'No'}</td>
-    </tr>`;
-  }).join('') : '<tr><td colspan="9">No users registered yet.</td></tr>');
+  if($('admYtTbl')){
+    $('admYtTbl').innerHTML = `<tr><th>Date</th><th>Title</th><th>Action</th></tr>` + dailyTasks.map((t,i)=>`<tr><td>${t.date}</td><td>${t.title}</td><td><button type="button" onclick="admDeleteYtTask(${i})">Del</button></td></tr>`).join('');
+  }
+  if($('admWalletTbl')){
+    $('admWalletTbl').innerHTML = `<tr><th>User</th><th>Type</th><th>Amt</th><th>Status</th><th>Action</th></tr>` + (walletTxs.length ? walletTxs.map((t,i)=>`<tr><td>${t.userName}</td><td>${t.type}</td><td>$${t.amount}</td><td>${t.status}</td><td><button type="button" onclick="admApproveTx(${i},'Approved')">Approve</button></td></tr>`).join('') : '<tr><td colspan="5">No records</td></tr>');
+  }
+  if($('admGiftTbl')){
+    $('admGiftTbl').innerHTML = `<tr><th>Receiver</th><th>Gift</th><th>Status</th><th>Action</th></tr>` + (giftOrders.length ? giftOrders.map((g,i)=>`<tr><td>${g.receiver}</td><td>${g.giftName}</td><td>${g.status}</td><td><button type="button" onclick="admDeliverGift(${i})">Deliver</button></td></tr>`).join('') : '<tr><td colspan="4">No orders</td></tr>');
+  }
+  if($('admUsersTbl')){
+    $('admUsersTbl').innerHTML = `<tr><th>ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Bal</th><th>Pts</th><th>Ban</th><th>Lock</th><th>WD Lock</th></tr>` + (users.length ? users.map(u => {
+      const nu = normalizeUserFlags(u);
+      return `<tr onclick="document.getElementById('targetUserId').value='${nu.id}'" style="cursor:pointer" title="Click to select ID">
+        <td><strong>${nu.id}</strong></td>
+        <td>${nu.name}</td>
+        <td>${nu.email || '-'}</td>
+        <td>${nu.phone || '-'}</td>
+        <td>$${nu.balance.toFixed(2)}</td>
+        <td>${nu.points} Pts</td>
+        <td>${nu.banned ? '<span style="color:#f87171;font-weight:800">BANNED</span>' : 'No'}</td>
+        <td>${nu.locked ? '<span style="color:#fbbf24;font-weight:800">LOCKED</span>' : 'No'}</td>
+        <td>${nu.withdrawLocked ? '<span style="color:#fb923c;font-weight:800">WD LOCK</span>' : 'No'}</td>
+      </tr>`;
+    }).join('') : '<tr><td colspan="9">No users registered yet.</td></tr>');
+  }
+  if($('admFoodsEditorList')){
+    $('admFoodsEditorList').innerHTML = foods.map((f, i) => `
+      <div class="food-admin-card">
+        <div class="food-admin-top">
+          <img id="admFThumb-${i}" src="${f.img}" alt="${f.name}" class="food-admin-thumb">
+          <div style="flex:1">
+            <label style="margin:0 0 2px">Food Name #${i + 1}</label>
+            <input id="admFName-${i}" type="text" value="${f.name}" style="margin:0;padding:7px 9px;font-size:12px">
+          </div>
+          <div style="width:86px">
+            <label style="margin:0 0 2px">Price ($)</label>
+            <input id="admFPrice-${i}" type="number" min="15" step="0.01" value="${f.price}" style="margin:0;padding:7px 8px;font-size:12px">
+          </div>
+        </div>
+        <div style="display:flex;gap:6px;align-items:center">
+          <input id="admFImg-${i}" type="text" value="${f.img}" placeholder="Image URL or uploaded pic" style="margin:0;padding:7px 9px;font-size:11.5px;flex:1">
+          <label style="margin:0;background:#334155;color:#fff;padding:7px 9px;border-radius:9px;font-size:11px;white-space:nowrap;cursor:pointer">
+            Upload Pic
+            <input type="file" accept="image/*" style="display:none" onchange="handleAdminFoodFileUpload(${i}, this)">
+          </label>
+          <button type="button" class="admin-btn-gold" style="padding:7px 12px;border-radius:9px;border:0;font-size:11.5px;white-space:nowrap" onclick="admSaveFoodItem(${i})">Save</button>
+        </div>
+      </div>`).join('');
+  }
 }
 
 function updateLiveTimersOnly(){
@@ -1993,4 +2277,4 @@ renderAll();
 setInterval(updateLiveTimersOnly, 1000);
 </script>
 </body>
-			</html>
+				</html>
