@@ -35,6 +35,7 @@ body{
 button,input,select,textarea{font-family:inherit}
 button{cursor:pointer}
 
+/* Compact Top App Header */
 .app-topbar{
   position:sticky;top:0;z-index:30;
   background:rgba(255,255,255,.96);backdrop-filter:blur(10px);
@@ -57,6 +58,7 @@ button{cursor:pointer}
 }
 .chip.cyan{background:#e9fbfe;border-color:#b8eef7;color:#117a8b}
 
+/* Page Switcher Strip (6 Pages) */
 .page-strip-wrap{
   max-width:540px;margin:10px auto 0;padding:0 12px;
 }
@@ -76,11 +78,13 @@ button{cursor:pointer}
   color:#fff;box-shadow:0 4px 10px rgba(255,107,26,.24);
 }
 
+/* Main App Container */
 .app-shell{max-width:540px;margin:0 auto;padding:10px 12px 24px}
 .page{display:none}
 .page.active{display:block;animation:fadeIn .2s ease}
 @keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
 
+/* Live Clock Banner */
 .clock-banner{
   background:linear-gradient(125deg,#1e293b,#0f172a);
   color:#fff;border-radius:18px;padding:14px 16px;
@@ -113,6 +117,7 @@ input,select,textarea{
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--orange)}
 label{font-size:11px;font-weight:800;color:#5a5047;display:block}
 
+/* Auth Segmented Tabs */
 .seg-tabs{
   display:flex;background:#fff7ed;padding:4px;border-radius:12px;
   border:1px solid var(--line);margin-bottom:12px;gap:4px;
@@ -132,7 +137,9 @@ label{font-size:11px;font-weight:800;color:#5a5047;display:block}
   padding:10px 8px;border-radius:11px;border:1px solid var(--line);background:#fff;
   font-weight:800;font-size:12px;color:#242424;
 }
-.social-btn.fb{background:#1877f2;border-color:#1877f2;color:#fff;}
+.social-btn.fb{
+  background:#1877f2;border-color:#1877f2;color:#fff;
+}
 .linked-badge{
   background:#e9f9f2;border:1px solid #bce8cc;color:#126e4b;
   padding:8px 10px;border-radius:10px;font-size:11.5px;font-weight:800;margin-bottom:10px;
@@ -143,30 +150,65 @@ label{font-size:11px;font-weight:800;color:#5a5047;display:block}
   margin-bottom:10px;display:none;
 }
 
+/* Support Footer Line */
 .auth-support-footer{
-  text-align:center;font-family:inherit;font-size:12px;color:#6b7280;
-  line-height:1.55;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);
+  text-align:center;
+  font-family:inherit;
+  font-size:12px;
+  color:#6b7280;
+  line-height:1.55;
+  margin-top:14px;
+  padding-top:12px;
+  border-top:1px solid var(--line);
 }
-.auth-support-email{font-size:13.5px;font-weight:800;color:var(--orange);text-decoration:none;}
-.auth-support-footer a.auth-social-link{color:#16a34a;font-weight:700;text-decoration:none;}
-.auth-support-footer a.auth-social-link:hover{text-decoration:underline;}
-.auth-support-copy{font-size:11px;color:#6b7280;margin-top:4px;}
+.auth-support-email{
+  font-size:13.5px;
+  font-weight:800;
+  color:var(--orange);
+  text-decoration:none;
+}
+.auth-support-footer a.auth-social-link{
+  color:#16a34a;
+  font-weight:700;
+  text-decoration:none;
+}
+.auth-support-footer a.auth-social-link:hover{
+  text-decoration:underline;
+}
+.auth-support-copy{
+  font-size:11px;
+  color:#6b7280;
+  margin-top:4px;
+}
 
+/* Special Notice Board Below Profile Card */
 .special-notice-board{
   background:linear-gradient(135deg,#fff8eb 0%,#ffffff 100%);
-  border:1.5px solid #ffd09b;border-radius:16px;padding:13px 14px;
-  margin-top:12px;box-shadow:0 6px 18px rgba(255,107,26,.08);
+  border:1.5px solid #ffd09b;
+  border-radius:16px;
+  padding:13px 14px;
+  margin-top:12px;
+  box-shadow:0 6px 18px rgba(255,107,26,.08);
 }
-.notice-board-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;}
+.notice-board-head{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  margin-bottom:6px;
+}
 .notice-board-badge{
   font-size:10px;font-weight:900;letter-spacing:1px;text-transform:uppercase;
   background:#ff6b1a;color:#fff;padding:2px 8px;border-radius:99px;
 }
-.notice-board-title{font-size:14px;font-weight:900;color:#1f1b16;margin-bottom:4px;}
-.notice-board-body{font-size:12.5px;color:#4a4037;line-height:1.5;white-space:pre-line;}
+.notice-board-title{
+  font-size:14px;font-weight:900;color:#1f1b16;margin-bottom:4px;
+}
+.notice-board-body{
+  font-size:12.5px;color:#4a4037;line-height:1.5;white-space:pre-line;
+}
 
+/* User Verification Details Card */
 .verify-details-box{
-  background:#fffaf3;border:1px solid #eddcc7;border-radius:14px;padding:12px;margin-top:12px;
+  background:#fffaf3;border:1px solid #eddcc7;border-radius:14px;
+  padding:12px;margin-top:12px;
 }
 .verify-row{
   display:flex;justify-content:space-between;align-items:center;gap:8px;
@@ -176,11 +218,14 @@ label{font-size:11px;font-weight:800;color:#5a5047;display:block}
 .verify-row span{color:var(--muted);font-weight:700}
 .verify-row strong{color:var(--text);font-weight:850;text-align:right;word-break:break-word}
 
+/* Install App Banner */
 .install-app-bar{
-  margin-top:12px;background:#effbfe;border:1px solid #b8eef7;border-radius:14px;
+  margin-top:12px;
+  background:#effbfe;border:1px solid #b8eef7;border-radius:14px;
   padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;
 }
 
+/* Profile & Details */
 .stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
 .stat-box{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:11px}
 .stat-box small{display:block;font-size:11px;color:var(--muted);font-weight:700}
@@ -188,21 +233,29 @@ label{font-size:11px;font-weight:800;color:#5a5047;display:block}
 .stat-box.cyan-box{background:#effbfe;border-color:#c8eff6}
 .stat-box.cyan-box strong{color:#117a8b}
 
+/* Converter Preview Box */
 .convert-preview{
   background:#effbfe;border:1px solid #bcecf4;border-radius:12px;
   padding:10px 12px;margin:-4px 0 12px;font-size:12px;
   display:flex;justify-content:space-between;align-items:center;gap:8px;
 }
-.convert-preview.bdt-out{background:#fff6eb;border-color:#ffd4b1;}
+.convert-preview.bdt-out{
+  background:#fff6eb;border-color:#ffd4b1;
+}
 .convert-preview strong{font-size:14px;color:#0e7490}
 .convert-preview.bdt-out strong{color:#c6540d}
 
+/* YouTube Video & MCQ Quiz Styling */
 .yt-frame-wrap{
   position:relative;width:100%;padding-top:56.25%;
-  border-radius:14px;overflow:hidden;background:#111;border:1px solid var(--line);margin:10px 0;
+  border-radius:14px;overflow:hidden;background:#111;border:1px solid var(--line);
+  margin:10px 0;
 }
 .yt-frame-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.quiz-box{background:var(--surface2);border:1px solid #f2dcc2;border-radius:14px;padding:12px;margin-top:10px;}
+.quiz-box{
+  background:var(--surface2);border:1px solid #f2dcc2;border-radius:14px;
+  padding:12px;margin-top:10px;
+}
 .q-item{background:#fff;border:1px solid var(--line);border-radius:11px;padding:10px;margin-bottom:9px}
 .q-title{font-weight:850;font-size:12.5px;margin-bottom:7px;color:#222}
 .opt-label{
@@ -212,6 +265,7 @@ label{font-size:11px;font-weight:800;color:#5a5047;display:block}
 }
 .opt-label input{width:auto;margin:0}
 
+/* Support Channel Buttons */
 .support-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
 .sup-btn{
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
@@ -222,6 +276,7 @@ label{font-size:11px;font-weight:800;color:#5a5047;display:block}
 .sup-btn.tg{background:#effbfe;border-color:#bcecf4;color:#0e7490}
 .sup-btn.em{background:#fff7ed;border-color:#ffd8b8;color:#c6540d}
 
+/* Single Frame Food Collection */
 .food-frame{
   background:rgba(255,253,250,.95);border:1.5px solid #f2dcc2;border-radius:20px;
   padding:12px;box-shadow:var(--shadow);
@@ -250,6 +305,7 @@ label{font-size:11px;font-weight:800;color:#5a5047;display:block}
   border:1px solid #ffe0bd;padding:2px 7px;border-radius:7px;
 }
 
+/* Active Investment & 12h Claim Cards */
 .inv-card{
   background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;
   margin-bottom:10px;box-shadow:0 4px 14px rgba(139,91,33,.06);
@@ -266,7 +322,9 @@ label{font-size:11px;font-weight:800;color:#5a5047;display:block}
 .pill{display:inline-flex;align-items:center;padding:3px 8px;border-radius:99px;font-size:10px;font-weight:800;background:#fff1df;color:#a34b0c}
 .pill.green{background:#e9f9f2;color:#126e4b}
 .pill.cyan{background:#effbfe;color:#117a8b}
+.pill.danger{background:#fee2e2;color:#b91c1c}
 
+/* Spin Wheel Styling */
 .wheel-stage{position:relative;width:240px;height:240px;margin:14px auto;display:grid;place-items:center}
 .wheel-pointer{
   position:absolute;top:-10px;left:50%;transform:translateX(-50%);
@@ -291,6 +349,7 @@ label{font-size:11px;font-weight:800;color:#5a5047;display:block}
   display:grid;place-items:center;font-weight:950;font-size:11px;color:var(--orange);z-index:4;
 }
 
+/* Gift Rewards Grid */
 .gift-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .gift-card{
   background:#fff;border:1px solid var(--line);border-radius:14px;padding:9px;
@@ -304,6 +363,7 @@ label{font-size:11px;font-weight:800;color:#5a5047;display:block}
 }
 .gift-card h5{margin:7px 0 3px;font-size:12px;font-weight:900}
 
+/* Wallet Method Grid */
 .method-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:6px 0 12px}
 .m-opt{
   border:1.5px solid var(--line);border-radius:10px;padding:8px 6px;
@@ -311,6 +371,7 @@ label{font-size:11px;font-weight:800;color:#5a5047;display:block}
 }
 .m-opt.active{border-color:var(--orange);background:#fff6eb;color:#c6540d}
 
+/* Sponsor Strip (8 Verified Brands) */
 .sponsor-section{
   padding:14px;border-radius:18px;
   background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);margin-bottom:12px;
@@ -323,6 +384,7 @@ label{font-size:11px;font-weight:800;color:#5a5047;display:block}
 .sp-icon{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;font-weight:950;font-size:12px;color:#fff}
 .sponsor-badge span{font-size:9.5px;font-weight:850;color:#4a4037;line-height:1.15}
 
+/* Bottom App Navigation */
 .bottom-nav{
   position:fixed;bottom:0;left:0;right:0;z-index:35;
   background:rgba(255,255,255,.98);backdrop-filter:blur(10px);border-top:1px solid var(--line);
@@ -336,6 +398,7 @@ label{font-size:11px;font-weight:800;color:#5a5047;display:block}
 .bottom-nav button.active{color:var(--orange)}
 .bottom-nav svg{width:18px;height:18px;display:block}
 
+/* Modals */
 .modal{
   position:fixed;inset:0;background:rgba(36,24,12,.55);
   display:none;place-items:center;padding:16px;z-index:50;overflow-y:auto;
@@ -355,6 +418,7 @@ table{width:100%;border-collapse:collapse;font-size:11.5px;min-width:620px}
 th,td{padding:8px 8px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
 th{background:#fff8ef}
 
+/* Distinct Admin Panel Theme (Midnight Indigo & Gold) */
 .admin-dialog{
   max-width:540px;
   background:linear-gradient(180deg,#0f172a 0%,#1e1b4b 100%);
@@ -384,18 +448,6 @@ th{background:#fff8ef}
 .admin-dialog th{background:#1e293b;color:#fbbf24}
 .admin-dialog td,.admin-dialog th,.admin-dialog .table-wrap{border-color:#334155}
 
-.stealth-cred-input{
-  display:none !important;
-  visibility:hidden !important;
-  opacity:0 !important;
-  width:0 !important;
-  height:0 !important;
-  padding:0 !important;
-  margin:0 !important;
-  border:0 !important;
-  position:absolute !important;
-  pointer-events:none !important;
-}
 .admin-app-subtitle{
   font-size:10.5px;
   font-weight:800;
@@ -405,6 +457,7 @@ th{background:#fff8ef}
   margin-top:3px;
 }
 
+/* Board Toggle Switch */
 .switch-row{
   display:flex;align-items:center;justify-content:space-between;gap:10px;
   background:rgba(15,23,42,.55);border:1px solid #334155;border-radius:10px;
@@ -416,26 +469,25 @@ th{background:#fff8ef}
 .switch-pill.on{background:#16a34a;color:#fff}
 .switch-pill.off{background:#475569;color:#e2e8f0}
 
-.food-admin-card{
-  background:rgba(15,23,42,.65);border:1px solid #334155;border-radius:12px;
-  padding:10px;margin-bottom:9px;
+.admin-feedback{
+  margin-top:8px;
+  padding:8px 10px;
+  border-radius:10px;
+  font-size:12px;
+  font-weight:800;
+  background:rgba(16,185,129,.16);
+  border:1px solid rgba(52,211,153,.4);
+  color:#6ee7b7;
+  display:none;
 }
-.food-admin-top{
-  display:flex;gap:10px;align-items:center;margin-bottom:8px;
+.admin-feedback.err{
+  background:rgba(239,68,68,.18);
+  border-color:rgba(248,113,113,.45);
+  color:#fca5a5;
 }
-.food-admin-thumb{
-  width:52px;height:52px;border-radius:9px;object-fit:cover;border:1px solid #475569;flex-shrink:0;background:#1e293b;
-}
-.admin-feedback-box{
-  margin-top:8px;padding:8px 10px;border-radius:10px;
-  font-size:11.5px;font-weight:800;display:none;
-}
-.admin-feedback-box.ok{
-  display:block;background:rgba(22,163,74,.2);border:1px solid #22c55e;color:#86efac;
-}
-.admin-feedback-box.err{
-  display:block;background:rgba(220,38,38,.2);border:1px solid #ef4444;color:#fca5a5;
-}
+
+/* Hidden/Off extra options */
+.extra-admin-off{display:none !important}
 </style>
 </head>
 <body>
@@ -454,6 +506,7 @@ th{background:#fff8ef}
   </div>
 </header>
 
+<!-- 6-PAGE QUICK SWITCHER BAR -->
 <div class="page-strip-wrap">
   <div class="page-strip" id="sixPageStrip">
     <button type="button" class="p-chip active" data-page="page-auth" onclick="goPage('page-auth')">1. Account</button>
@@ -467,7 +520,7 @@ th{background:#fff8ef}
 
 <main class="app-shell">
 
-  <!-- PAGE 1: ACCOUNT -->
+  <!-- PAGE 1: ACCOUNT (SIGN UP -> SIGN IN + USER VERIFICATION DETAILS) -->
   <section id="page-auth" class="page active">
     <div class="card-box" id="authCardBox">
       <div class="eyebrow">PAGE 1 · CUSTOMER ACCESS PORTAL</div>
@@ -480,6 +533,7 @@ th{background:#fff8ef}
         <button type="button" id="btnStepSignin" onclick="setAuthStep('signin')">2. Sign In</button>
       </div>
 
+      <!-- STEP 1: SIGN UP -->
       <div id="step-signup">
         <div class="social-auth-row">
           <button type="button" class="social-btn" onclick="openSocialBindModal('Google')">
@@ -514,6 +568,7 @@ th{background:#fff8ef}
         </form>
       </div>
 
+      <!-- STEP 2: SIGN IN -->
       <div id="step-signin" style="display:none">
         <form id="signinForm" onsubmit="handleSignIn(event)">
           <label>Email or Phone Number</label>
@@ -543,6 +598,7 @@ th{background:#fff8ef}
         </div>
       </div>
 
+      <!-- INSTALL APP BAR ON ACCOUNT CARD -->
       <div class="install-app-bar">
         <div>
           <strong style="font-size:12px;color:#0e7490">Install NEXORA App</strong>
@@ -551,6 +607,7 @@ th{background:#fff8ef}
         <button type="button" class="cyan-btn" style="padding:8px 12px;font-size:11.5px;white-space:nowrap" onclick="triggerPhoneAppInstall()">Install App</button>
       </div>
 
+      <!-- SUPPORT FOOTER ON ACCOUNT CARD -->
       <div class="auth-support-footer">
         <div>
           Support: <a href="mailto:nexoradigitalsolution@yahoo.com" class="auth-support-email">nexoradigitalsolution@yahoo.com</a> &middot;
@@ -561,6 +618,7 @@ th{background:#fff8ef}
       </div>
     </div>
 
+    <!-- LOGGED IN PROFILE & VERIFICATION DETAILS CARD -->
     <div class="card-box" id="loggedProfileCard" style="display:none">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">
         <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
@@ -585,6 +643,7 @@ th{background:#fff8ef}
       </div>
     </div>
 
+    <!-- SMALL SPECIAL NOTICE BOARD IN WHITE SPACE BELOW PROFILE CARD -->
     <div id="specialNoticeBoard" class="special-notice-board" style="display:none">
       <div class="notice-board-head">
         <span class="notice-board-badge">বিশেষ বিজ্ঞপ্তি</span>
@@ -673,12 +732,12 @@ th{background:#fff8ef}
     </div>
   </section>
 
-  <!-- PAGE 4: SPIN & GIFTS (REFERRAL $3 BONUS OFF) -->
+  <!-- PAGE 4: SPIN & GIFTS -->
   <section id="page-rewards" class="page">
     <div class="card-box">
       <div style="display:flex;justify-content:space-between;align-items:center">
-        <span class="pill cyan">PAGE 4 · REFERRAL (BONUS OFF)</span>
-        <strong style="font-size:12px;color:var(--muted)" id="refEarnedLabel">$0.00 Earned</strong>
+        <span class="pill cyan">PAGE 4 · REFERRAL PROGRAM</span>
+        <strong style="font-size:12px;color:var(--muted)" id="refEarnedLabel">Referral Bonus: OFF</strong>
       </div>
       <div class="h2" style="margin-top:8px">Personal Referral Link &amp; Code</div>
       <div style="display:flex;gap:7px;margin:8px 0">
@@ -687,7 +746,7 @@ th{background:#fff8ef}
       </div>
       <form onsubmit="addReferralRecord(event)" style="display:flex;gap:7px;margin-top:8px">
         <input type="text" id="refFriendInput" placeholder="Referred friend name / phone" required style="margin:0">
-        <button type="submit" class="secondary" style="width:auto;white-space:nowrap;padding:0 12px">+ Add (No Bonus)</button>
+        <button type="submit" class="secondary" style="width:auto;white-space:nowrap;padding:0 12px">+ Add</button>
       </form>
       <div id="refHistoryMini" class="list" style="margin-top:10px;max-height:130px;overflow-y:auto"></div>
     </div>
@@ -736,6 +795,7 @@ th{background:#fff8ef}
         <button type="button" id="wTabWithdraw" onclick="switchWalletTab('withdraw')">Withdraw (USD → BDT)</button>
       </div>
 
+      <!-- AUTO BDT TO USD RECHARGE -->
       <div id="wallet-recharge">
         <form onsubmit="processBdtRecharge(event)">
           <label>Payment Amount in BD Currency (BDT)</label>
@@ -752,7 +812,11 @@ th{background:#fff8ef}
         </form>
       </div>
 
+      <!-- AUTO USD TO BDT WITHDRAW -->
       <div id="wallet-withdraw" style="display:none">
+        <div id="wdLockWarning" style="display:none;background:#fee2e2;border:1px solid #fca5a5;color:#991b1b;padding:9px 11px;border-radius:10px;font-size:12px;font-weight:800;margin-bottom:10px">
+          🔒 আপনার অ্যাকাউন্টে Withdraw Lock (WD Lock) চালু আছে।
+        </div>
         <form onsubmit="processWithdraw(event)">
           <label>Select Withdrawal Method</label>
           <div class="method-grid">
@@ -798,7 +862,7 @@ th{background:#fff8ef}
     </div>
   </section>
 
-  <!-- PAGE 6 -->
+  <!-- PAGE 6: OFFICIAL SPONSORS, PLATFORM OVERVIEW & ADMIN PANEL -->
   <section id="page-more" class="page">
     <div class="sponsor-section">
       <div style="display:flex;justify-content:space-between;align-items:center">
@@ -837,6 +901,7 @@ th{background:#fff8ef}
 
 </main>
 
+<!-- 6-PAGE BOTTOM NAVIGATION -->
 <nav class="bottom-nav">
   <button type="button" class="active" data-page="page-auth" onclick="goPage('page-auth')">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
@@ -893,6 +958,7 @@ th{background:#fff8ef}
   </div>
 </div>
 
+<!-- GOOGLE / FACEBOOK ACCOUNT BIND MODAL -->
 <div class="modal" id="socialBindModal">
   <div class="dialog">
     <h3 style="margin-top:0" id="socialModalTitle">Link / Bind Account</h3>
@@ -916,99 +982,84 @@ th{background:#fff8ef}
   </div>
 </div>
 
-<!-- ADMIN MODAL (DIRECT CODE ENTRY + EXTRA OPTIONS OFF) -->
+<!-- ADMIN MODAL (CODE-ONLY ENTRY + EXTRA OPTIONS OFF + BAN/UNBAN/LOCK/UNLOCK/WD LOCK/WD UNLOCK) -->
 <div class="modal" id="adminModal">
   <div class="dialog admin-dialog">
     <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;gap:8px">
       <div>
-        <div style="font-size:10px;letter-spacing:1.4px;color:#93c5fd;font-weight:850">SECURE ADMIN GATE</div>
+        <div style="font-size:10px;letter-spacing:1.4px;color:#93c5fd;font-weight:850">ADMIN ACCESS</div>
         <h3 style="margin:0;color:#fff">Admin Control Panel</h3>
         <div class="admin-app-subtitle">NEXORA DIGITAL SOLUTION</div>
       </div>
       <button type="button" class="ghost" style="padding:4px 10px;font-size:11px;background:#1e293b;color:#f8fafc;border-color:#334155" onclick="closeModal('adminModal')">Close</button>
     </div>
 
-    <!-- JUST CODE TO ENTER -->
+    <!-- JUST ENTER CODE TO ENTER ADMIN PANEL (EXTRA OPTIONS OFF) -->
     <div id="adminGate">
-      <div class="smallprint" style="margin-bottom:8px">শুধু ৬ ডিজিটের Admin Code চেপে ভেতরে ঢুকুন।</div>
+      <div class="smallprint" style="margin-bottom:8px">কোড লিখে এন্টার করুন · <strong>NEXORA DIGITAL SOLUTION</strong></div>
       <form onsubmit="submitPermanentAdminLogin(event)">
-        <input type="text" id="admLoginUser" value="MOUS94002" class="stealth-cred-input" tabindex="-1" aria-hidden="true">
-        <input type="password" id="admLoginPass" value="Moushumi21@" class="stealth-cred-input" tabindex="-1" aria-hidden="true">
-
-        <label>Admin Access Code (6 Digits)</label>
-        <input type="text" id="admLoginTotp" maxlength="6" pattern="\d{6}" placeholder="যেমন: 123456" required>
+        <label>Admin Access Code</label>
+        <input type="password" id="admLoginTotp" placeholder="Enter Admin Code" required autofocus>
         <button type="submit" class="admin-btn-gold" style="width:100%;margin-top:6px;padding:11px;border-radius:11px;border:0">Enter Admin Panel</button>
       </form>
-      <div id="adminGateFeedback" class="admin-feedback-box"></div>
+      <div id="adminGateFeedback" class="admin-feedback"></div>
+
+      <!-- Extra 2FA & Recovery options OFF -->
+      <div class="extra-admin-off" id="gateSubAdd2fa"></div>
+      <div class="extra-admin-off" id="gateSubRecover"></div>
     </div>
 
-    <div id="adminBody" style="display:none;max-height:70vh;overflow-y:auto">
+    <div id="adminBody" style="display:none;max-height:72vh;overflow-y:auto">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
         <span class="pill" style="background:#fef3c7;color:#92400e">Active · NEXORA DIGITAL SOLUTION</span>
         <button type="button" class="ghost" style="padding:4px 10px;font-size:11px;background:#1e293b;color:#f8fafc;border-color:#334155" onclick="logoutAdmin()">Logout</button>
       </div>
 
       <div class="seg-tabs">
-        <button type="button" class="active" onclick="switchAdmView('adm-ctrl',this)">User Control</button>
+        <button type="button" class="active" onclick="switchAdmView('adm-ctrl',this)">User &amp; Notice</button>
         <button type="button" onclick="switchAdmView('adm-users',this)">Customers</button>
-        <button type="button" onclick="switchAdmView('adm-tx',this)">Wallet &amp; Gifts</button>
-        <button type="button" onclick="switchAdmView('adm-foods',this)">Food Editor</button>
       </div>
 
       <div id="adm-ctrl">
-        <!-- TARGET USER ID + BAN / UNBAN / LOCK / UNLOCK / WD LOCK / WD UNLOCK -->
+        <!-- TARGET USER ID + BAN/UNBAN/LOCK/UNLOCK/WD LOCK/WD UNLOCK -->
         <div class="admin-box">
-          <h4 style="margin:0 0 6px;color:#fbbf24">Target User ID &amp; Account Control</h4>
-          <label>Target User ID (যে ইউজারের আইডিতে কাজ করবেন, যেমন: NXU-... অথবা ALL)</label>
-          <input type="text" id="targetUserId" list="registeredUserIdsList" placeholder="User ID লিখুন বা সিলেক্ট করুন (e.g. NXU-... or ALL)">
-          <datalist id="registeredUserIdsList"></datalist>
+          <h4 style="margin:0 0 6px;color:#fbbf24">User Control (Ban / Lock / WD Lock)</h4>
+
+          <label>Target User ID (ইউজারের ID বা ALL)</label>
+          <input type="text" id="targetUserId" placeholder="e.g. NXU-... or ALL" list="userIdSuggestions">
+          <datalist id="userIdSuggestions"></datalist>
 
           <label>Balance Change (+/- Amount in USD)</label>
           <input type="number" step="0.01" id="balanceDeltaInput" placeholder="e.g. 25 or -5">
 
           <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px">
             <button type="button" class="ghost" style="padding:8px 6px;font-size:11px;font-weight:850;background:#7f1d1d;color:#fff;border-color:#991b1b" onclick="sendUserAction('BAN')">Ban</button>
-            <button type="button" class="ghost" style="padding:8px 6px;font-size:11px;font-weight:850;background:#14532d;color:#fff;border-color:#166534" onclick="sendUserAction('UNBAN')">Unban</button>
+            <button type="button" class="ghost" style="padding:8px 6px;font-size:11px;font-weight:850;background:#1e293b;color:#fff;border-color:#475569" onclick="sendUserAction('UNBAN')">Unban</button>
             <button type="button" class="ghost" style="padding:8px 6px;font-size:11px;font-weight:850;background:#7f1d1d;color:#fff;border-color:#991b1b" onclick="sendUserAction('LOCK')">Lock</button>
-            <button type="button" class="ghost" style="padding:8px 6px;font-size:11px;font-weight:850;background:#14532d;color:#fff;border-color:#166534" onclick="sendUserAction('UNLOCK')">Unlock</button>
+            <button type="button" class="ghost" style="padding:8px 6px;font-size:11px;font-weight:850;background:#1e293b;color:#fff;border-color:#475569" onclick="sendUserAction('UNLOCK')">Unlock</button>
             <button type="button" class="ghost" style="padding:8px 6px;font-size:11px;font-weight:850;background:#7f1d1d;color:#fff;border-color:#991b1b" onclick="sendUserAction('WITHDRAW_LOCK')">WD Lock</button>
-            <button type="button" class="ghost" style="padding:8px 6px;font-size:11px;font-weight:850;background:#14532d;color:#fff;border-color:#166534" onclick="sendUserAction('WITHDRAW_UNLOCK')">WD Unlock</button>
+            <button type="button" class="ghost" style="padding:8px 6px;font-size:11px;font-weight:850;background:#1e293b;color:#fff;border-color:#475569" onclick="sendUserAction('WITHDRAW_UNLOCK')">WD Unlock</button>
           </div>
 
           <button type="button" class="admin-btn-gold" style="width:100%;margin-top:8px;padding:10px;border-radius:10px;border:0" onclick="sendUserAction('BALANCE')">Apply Balance Change</button>
-          <div id="adminUserActionFeedback" class="admin-feedback-box"></div>
+          <div id="userActionFeedback" class="admin-feedback"></div>
         </div>
 
-        <!-- EXTRA OPTIONS OFF BY DEFAULT (NOTICE BOARD / RATE / GIFT BOX OFF) -->
+        <!-- SPECIAL NOTICE BOARD CONTROLLER WITH ON/OFF SWITCH -->
         <div class="admin-box">
-          <div class="switch-row" style="margin:0">
+          <h4 style="margin:0 0 6px;color:#fbbf24">বিশেষ বিজ্ঞপ্তি বোর্ড (Special Notice Board)</h4>
+          <div class="switch-row">
             <div>
-              <strong style="font-size:12px;color:#fff">Extra Admin Options (Notice / Rate / Gift Box)</strong>
-              <div class="smallprint" id="extraAdminOptStatus">Status: OFF (বাকি সব অপশন অফ করা আছে)</div>
+              <strong style="font-size:12.5px;color:#fff">Board ON / OFF Switch</strong>
+              <div class="smallprint" id="admBoardStatusLabel">Status: OFF</div>
             </div>
-            <button type="button" id="extraAdminOptToggleBtn" class="switch-pill off" onclick="toggleExtraAdminOptions()">OFF</button>
+            <button type="button" id="admBoardSwitchBtn" class="switch-pill off" onclick="toggleSpecialNoticeBoard()">OFF</button>
           </div>
-
-          <div id="extraAdminOptionsPanel" style="display:none;margin-top:10px">
-            <div class="switch-row">
-              <div>
-                <strong style="font-size:12.5px;color:#fff">Special Notice Board</strong>
-                <div class="smallprint" id="admBoardStatusLabel">Status: OFF</div>
-              </div>
-              <button type="button" id="admBoardSwitchBtn" class="switch-pill off" onclick="toggleSpecialNoticeBoard()">OFF</button>
-            </div>
-            <label>বিশেষ বিজ্ঞপ্তির শিরোনাম</label>
-            <input type="text" id="admBoardTitleInput" placeholder="যেমন: জরুরি ঘোষণা">
-            <label>বিশেষ বিজ্ঞপ্তির লেখা</label>
-            <textarea id="admBoardMsgInput" rows="2" placeholder="বিশেষ বিজ্ঞপ্তি লিখুন..."></textarea>
-            <button type="button" class="admin-btn-gold" style="width:100%;padding:9px;border-radius:10px;border:0;margin-bottom:10px" onclick="saveSpecialNoticeBoard()">Save Notice Board</button>
-
-            <label>Exchange Rate (1 USD = ? BDT)</label>
-            <div style="display:flex;gap:6px">
-              <input type="number" step="0.01" id="admFxRateInput" value="120.00" style="margin:0">
-              <button type="button" class="admin-btn-gold" style="padding:8px 12px;border-radius:10px;border:0;white-space:nowrap" onclick="saveFxRateFromAdmin()">Save Rate</button>
-            </div>
-          </div>
+          <label>বিশেষ বিজ্ঞপ্তির শিরোনাম</label>
+          <input type="text" id="admBoardTitleInput" placeholder="যেমন: জরুরি ঘোষণা / বিশেষ অফার">
+          <label>বিশেষ বিজ্ঞপ্তির লেখা</label>
+          <textarea id="admBoardMsgInput" rows="2" placeholder="এখানে আপনার বিশেষ বিজ্ঞপ্তি লিখুন..."></textarea>
+          <button type="button" class="admin-btn-gold" style="width:100%;padding:10px;border-radius:10px;border:0" onclick="saveSpecialNoticeBoard()">Save &amp; Update Board</button>
         </div>
 
         <div id="adminLiveSummary" class="admin-box smallprint">Loading live state...</div>
@@ -1016,25 +1067,15 @@ th{background:#fff8ef}
 
       <div id="adm-users" style="display:none">
         <div class="admin-box">
-          <h4 style="margin:0 0 6px;color:#fbbf24">Registered Users &amp; Account Status (Tap ID to Select)</h4>
+          <h4 style="margin:0 0 6px;color:#fbbf24">User Verification &amp; All Customer Details</h4>
           <div class="table-wrap"><table id="admUsersTbl"></table></div>
         </div>
       </div>
 
-      <div id="adm-tx" style="display:none">
-        <h4>Wallet Requests</h4>
-        <div class="table-wrap"><table id="admWalletTbl"></table></div>
-        <h4 style="margin-top:12px">Gift Delivery Orders</h4>
-        <div class="table-wrap"><table id="admGiftTbl"></table></div>
-      </div>
-
-      <div id="adm-foods" style="display:none">
-        <div class="admin-box">
-          <h4 style="margin:0 0 4px;color:#fbbf24">Edit Food Name, Upload Picture &amp; Price</h4>
-          <div class="smallprint" style="margin-bottom:8px">ফোন থেকে ছবি আপলোড বা URL দিন, নাম ও দাম ($) লিখে Save চাপুন।</div>
-          <div id="admFoodsEditorList"></div>
-        </div>
-      </div>
+      <!-- Extra admin sections kept OFF -->
+      <div class="extra-admin-off" id="adm-yt"></div>
+      <div class="extra-admin-off" id="adm-tx"></div>
+      <div class="extra-admin-off" id="adm-foods"></div>
     </div>
   </div>
 </div>
@@ -1093,57 +1134,69 @@ function safeSet(key, value){
   } catch(e){}
 }
 
-let fxRateBdtPerUsd = parseFloat(safeGet('nx_fx_rate_v12', 120)) || 120;
-let foods = safeGet('nx_foods_v12', defaultFoods);
-let dailyTasks = safeGet('nx_yt_tasks_v12', defaultDailyTasks);
-let taskCompletions = safeGet('nx_yt_done_v12', []);
-let users = safeGet('nx_users_v12', []);
-let currentUser = safeGet('nx_cur_user_v12', null);
-let investments = safeGet('nx_invests_v12', []);
-let referrals = safeGet('nx_refs_v12', []);
-let walletTxs = safeGet('nx_wallet_v12', []);
-let giftOrders = safeGet('nx_gifts_v12', []);
-let localAdminConfig = safeGet('nx_local_adm_cfg_v12', {
-  username:'MOUS94002',
-  password:'Moushumi21@',
-  extraOptionsEnabled:false,
-  boardEnabled:false,
+function normalizeUserFlags(u){
+  if(!u) return u;
+  return {
+    ...u,
+    banned: Boolean(u.banned),
+    locked: Boolean(u.locked),
+    withdrawLocked: Boolean(u.withdrawLocked),
+    balance: Number(u.balance || 0),
+    points: Number(u.points || 0)
+  };
+}
+
+let fxRateBdtPerUsd = parseFloat(safeGet('nx_fx_rate_v11', 120)) || 120;
+let foods = safeGet('nx_foods_v11', defaultFoods);
+let dailyTasks = safeGet('nx_yt_tasks_v11', defaultDailyTasks);
+let taskCompletions = safeGet('nx_yt_done_v11', []);
+let users = safeGet('nx_users_v11', []).map(normalizeUserFlags);
+let currentUser = safeGet('nx_cur_user_v11', null);
+if(currentUser) currentUser = normalizeUserFlags(currentUser);
+let investments = safeGet('nx_invests_v11', []);
+let referrals = safeGet('nx_refs_v11', []);
+let walletTxs = safeGet('nx_wallet_v11', []);
+let giftOrders = safeGet('nx_gifts_v11', []);
+let localAdminConfig = safeGet('nx_local_adm_cfg_v11', {
+  boardEnabled:true,
   boardTitle:'NEXORA বিশেষ বিজ্ঞপ্তি',
-  boardMessage:'',
-  giftBoxes:[]
+  boardMessage:'আমাদের নতুন ফুড ইনভেস্টমেন্ট ও ডেইলি টাস্ক আপডেট চালু আছে। যেকোনো সহায়তায় সাপোর্টে যোগাযোগ করুন।'
 });
 
 let selectedFoodIdx = null, selectedGiftObj = null, selectedWithdrawMethod = 'Nagad', activeSocialProvider = 'Google';
 let wheelRotation = 0, isSpinning = false, quizFeedbackMsg = '';
 let adminAuthToken = '';
 let deferredInstallPrompt = null;
-try{ adminAuthToken = sessionStorage.getItem('nx_admin_token_v12') || ''; } catch(e){}
+try{ adminAuthToken = sessionStorage.getItem('nx_admin_token') || ''; } catch(e){}
 
 const $ = id => document.getElementById(id);
 
-function saveState(){
-  safeSet('nx_fx_rate_v12', fxRateBdtPerUsd);
-  safeSet('nx_foods_v12', foods);
-  safeSet('nx_yt_tasks_v12', dailyTasks);
-  safeSet('nx_yt_done_v12', taskCompletions);
-  safeSet('nx_users_v12', users);
-  safeSet('nx_cur_user_v12', currentUser);
-  safeSet('nx_invests_v12', investments);
-  safeSet('nx_refs_v12', referrals);
-  safeSet('nx_wallet_v12', walletTxs);
-  safeSet('nx_gifts_v12', giftOrders);
-  safeSet('nx_local_adm_cfg_v12', localAdminConfig);
-}
-
-function getUserStatusLabel(u){
+function getUserStatusSummary(u){
   if(!u) return 'Active';
   const tags = [];
-  if(u.banned) tags.push('BANNED');
-  if(u.locked) tags.push('LOCKED');
-  if(u.withdrawLocked) tags.push('WD LOCKED');
-  return tags.length ? tags.join(' · ') : 'VERIFIED · ACTIVE';
+  if(u.banned) tags.push('Banned');
+  if(u.locked) tags.push('Locked');
+  if(u.withdrawLocked) tags.push('WD Locked');
+  return tags.length ? tags.join(' · ') : 'Verified & Active';
 }
 
+function saveState(){
+  users = users.map(normalizeUserFlags);
+  if(currentUser) currentUser = normalizeUserFlags(currentUser);
+  safeSet('nx_fx_rate_v11', fxRateBdtPerUsd);
+  safeSet('nx_foods_v11', foods);
+  safeSet('nx_yt_tasks_v11', dailyTasks);
+  safeSet('nx_yt_done_v11', taskCompletions);
+  safeSet('nx_users_v11', users);
+  safeSet('nx_cur_user_v11', currentUser);
+  safeSet('nx_invests_v11', investments);
+  safeSet('nx_refs_v11', referrals);
+  safeSet('nx_wallet_v11', walletTxs);
+  safeSet('nx_gifts_v11', giftOrders);
+  safeSet('nx_local_adm_cfg_v11', localAdminConfig);
+}
+
+/* --- PWA MANIFEST & PHONE INSTALL SUPPORT --- */
 function setupPwaManifest(){
   if(!location.protocol || !location.protocol.startsWith('http')) return;
   try{
@@ -1158,4 +1211,786 @@ function setupPwaManifest(){
       theme_color:'#ff6b1a',
       icons:[{src:iconUrl, sizes:'192x192', type:'image/svg+xml'}]
     };
-    const blob = new Blob([JSON
+    const blob = new Blob([JSON.stringify(manifest)], {type:'application/manifest+json'});
+    const link = document.createElement('link');
+    link.rel = 'manifest';
+    link.href = URL.createObjectURL(blob);
+    document.head.appendChild(link);
+  } catch(e){}
+}
+
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+  if($('installHintText')) $('installHintText').textContent = 'Ready to install on your phone! Tap Install App.';
+});
+
+async function triggerPhoneAppInstall(){
+  if(deferredInstallPrompt){
+    deferredInstallPrompt.prompt();
+    await deferredInstallPrompt.userChoice.catch(() => {});
+    deferredInstallPrompt = null;
+    return;
+  }
+  showAuthBanner('ফোনের ব্রাউজার মেনু (⋮ বা Share) থেকে "Add to Home screen" / "Install App" চাপুন।');
+}
+
+/* --- SPECIAL NOTICE BOARD RENDER & ADMIN CONTROLS --- */
+function renderSpecialNoticeBoard(){
+  const board = $('specialNoticeBoard');
+  if(!board) return;
+  const isOn = Boolean(localAdminConfig.boardEnabled);
+  const title = (localAdminConfig.boardTitle || '').trim();
+  const msg = (localAdminConfig.boardMessage || '').trim();
+
+  if(isOn && (title || msg)){
+    board.style.display = 'block';
+    $('noticeBoardTitleDisplay').textContent = title || 'বিশেষ বিজ্ঞপ্তি';
+    $('noticeBoardBodyDisplay').textContent = msg;
+  } else {
+    board.style.display = 'none';
+  }
+
+  if($('admBoardStatusLabel')){
+    $('admBoardStatusLabel').textContent = isOn ? 'Status: ON (Users can see)' : 'Status: OFF (Hidden from users)';
+  }
+  if($('admBoardSwitchBtn')){
+    $('admBoardSwitchBtn').textContent = isOn ? 'ON' : 'OFF';
+    $('admBoardSwitchBtn').className = isOn ? 'switch-pill on' : 'switch-pill off';
+  }
+}
+
+function toggleSpecialNoticeBoard(){
+  localAdminConfig.boardEnabled = !localAdminConfig.boardEnabled;
+  saveState();
+  renderSpecialNoticeBoard();
+  refreshAdminState();
+}
+
+function saveSpecialNoticeBoard(){
+  const t = $('admBoardTitleInput').value.trim();
+  const m = $('admBoardMsgInput').value.trim();
+  if(t) localAdminConfig.boardTitle = t;
+  localAdminConfig.boardMessage = m;
+  localAdminConfig.boardEnabled = true;
+  saveState();
+  renderSpecialNoticeBoard();
+  refreshAdminState();
+}
+
+function showAuthBanner(msg){
+  const el = $('authInlineBanner');
+  if(!el) return;
+  el.textContent = msg;
+  el.style.display = 'block';
+}
+
+function hideAuthBanner(){
+  const el = $('authInlineBanner');
+  if(el) el.style.display = 'none';
+}
+
+function goPage(pageId){
+  if(pageId !== 'page-auth' && pageId !== 'page-more' && !currentUser){
+    showAuthBanner('আগে Sign Up সম্পন্ন করুন, তারপর Sign In করলে সব অপশন দেখতে পারবেন।');
+    pageId = 'page-auth';
+    setAuthStep('signin');
+  }
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  $(pageId).classList.add('active');
+  document.querySelectorAll('.bottom-nav button').forEach(b => b.classList.toggle('active', b.dataset.page === pageId));
+  document.querySelectorAll('.p-chip').forEach(c => c.classList.toggle('active', c.dataset.page === pageId));
+  window.scrollTo({top:0, behavior:'smooth'});
+  renderAll();
+}
+
+function closeModal(id){ $(id).classList.remove('open'); }
+
+function updateDigitalClock(){
+  const now = new Date();
+  if($('liveDigitalClock')){
+    $('liveDigitalClock').textContent = now.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+    $('liveDigitalDate').textContent = now.toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'short',day:'numeric'});
+  }
+}
+
+function setAuthStep(step){
+  ['signup','signin'].forEach(s => {
+    const box = $('step-' + s);
+    const btn = $('btnStep' + s.charAt(0).toUpperCase() + s.slice(1));
+    if(box) box.style.display = (s === step) ? 'block' : 'none';
+    if(btn) btn.classList.toggle('active', s === step);
+  });
+}
+
+function toggleForgotPassBox(show){ if($('forgotPassBox')) $('forgotPassBox').style.display = show ? 'block' : 'none'; }
+
+function openSocialBindModal(provider){
+  activeSocialProvider = provider;
+  $('socialModalTitle').textContent = `Link / Bind ${provider} Account`;
+  $('socialModalDesc').textContent = `Connect your ${provider} account to pre-fill and bind with your NEXORA account.`;
+  $('sbAccountLabel').textContent = provider === 'Google' ? 'Google Gmail Address' : 'Facebook Email or Profile URL/ID';
+  $('sbAccountVal').placeholder = provider === 'Google' ? 'yourname@gmail.com' : 'fb.com/username or email';
+  $('socialBindModal').classList.add('open');
+}
+
+function handleSocialBindSubmit(e){
+  e.preventDefault();
+  const name = $('sbName').value.trim();
+  const acc = $('sbAccountVal').value.trim();
+  const phone = $('sbPhone').value.trim();
+  const pass = $('sbPass').value;
+  const ref = $('sbRef').value.trim();
+
+  $('suName').value = name;
+  $('suEmail').value = acc;
+  $('suPhone').value = phone;
+  $('suPass').value = pass;
+  $('suRefCode').value = ref;
+
+  $('signupLinkedBanner').style.display = 'block';
+  $('signupLinkedBanner').textContent = `🔗 ${activeSocialProvider} Linked/Bound: ${acc}`;
+  closeModal('socialBindModal');
+}
+
+function handleSignUp(e){
+  e.preventDefault();
+  const name = $('suName').value.trim();
+  const email = $('suEmail').value.trim();
+  const phone = $('suPhone').value.trim();
+  const pass = $('suPass').value;
+  const usedReferralCode = $('suRefCode').value.trim();
+
+  const existing = users.find(u =>
+    (u.email && u.email.toLowerCase() === email.toLowerCase()) ||
+    (u.phone && u.phone.trim() === phone)
+  );
+  if(existing){
+    showAuthBanner('এই ইমেইল বা ফোন দিয়ে ইতিমধ্যে অ্যাকাউন্ট রয়েছে। নিচে Sign In করুন।');
+    setAuthStep('signin');
+    $('siContact').value = existing.email || existing.phone;
+    $('siPass').value = '';
+    $('siPass').focus();
+    return;
+  }
+
+  const linkedText = $('signupLinkedBanner').textContent || '';
+  const hasLinked = linkedText.includes('Linked/Bound:');
+  const linkedProvider = hasLinked ? (linkedText.includes('Facebook') ? 'Facebook' : 'Google') : '';
+  const linkedAccount = hasLinked ? linkedText.split('Linked/Bound:')[1].trim() : '';
+
+  const newUser = normalizeUserFlags({
+    id:'NXU-' + Date.now().toString(36).toUpperCase(),
+    name,
+    email,
+    phone,
+    contact:email,
+    pass,
+    txPass: pass.slice(0, 4).padEnd(4, '0'),
+    usedReferralCode,
+    linkedProvider,
+    linkedAccount,
+    verified:true,
+    banned:false,
+    locked:false,
+    withdrawLocked:false,
+    joinedAt:new Date().toLocaleString(),
+    firstRechargeDone:false,
+    balance:0,
+    points:0,
+    spinCount:0,
+    refCode:'NEX-' + Math.floor(1000 + Math.random()*9000),
+    lastSpinDate:''
+  });
+
+  users.unshift(newUser);
+  saveState();
+
+  $('siContact').value = email;
+  $('siPass').value = '';
+  setAuthStep('signin');
+  showAuthBanner(`✅ Sign Up সফল হয়েছে! আপনার User ID: ${newUser.id} — এখন Sign In করুন।`);
+  $('siPass').focus();
+}
+
+function handleSignIn(e){
+  e.preventDefault();
+  const contact = $('siContact').value.trim().toLowerCase();
+  const pass = $('siPass').value;
+  const found = users.find(u =>
+    (u.email && u.email.toLowerCase() === contact) ||
+    (u.phone && u.phone.trim().toLowerCase() === contact) ||
+    (u.contact && u.contact.toLowerCase() === contact) ||
+    (u.id && u.id.toLowerCase() === contact)
+  );
+  if(!found || found.pass !== pass){
+    showAuthBanner('❌ ভুল ইমেইল/ফোন বা পাসওয়ার্ড।');
+    return;
+  }
+  if(found.banned){
+    showAuthBanner('❌ এই অ্যাকাউন্টটি Admin থেকে Ban করা হয়েছে।');
+    return;
+  }
+  hideAuthBanner();
+  currentUser = normalizeUserFlags(found);
+  saveState();
+  renderAll();
+  goPage('page-auth');
+}
+
+function handleResetPassword(e){
+  e.preventDefault();
+  const contact = $('fpContact').value.trim().toLowerCase();
+  const newPass = $('fpNewPass').value;
+  const confPass = $('fpConfirmPass').value;
+  if(newPass !== confPass || newPass.length < 6){
+    showAuthBanner('❌ নতুন পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের ও সমান হতে হবে।');
+    return;
+  }
+  const u = users.find(x => (x.email && x.email.toLowerCase() === contact) || (x.phone && x.phone.trim().toLowerCase() === contact));
+  if(!u){
+    showAuthBanner('❌ রেজিস্টার্ড ইমেইল বা ফোন পাওয়া যায়নি।');
+    return;
+  }
+  u.pass = newPass;
+  if(currentUser && currentUser.id === u.id) currentUser.pass = newPass;
+  saveState();
+  toggleForgotPassBox(false);
+  $('siContact').value = u.email || u.phone;
+  $('siPass').value = '';
+  showAuthBanner('✅ পাসওয়ার্ড আপডেট হয়েছে। এখন Sign In করুন।');
+}
+
+function logoutUser(){
+  currentUser = null;
+  saveState();
+  renderAll();
+  setAuthStep('signin');
+}
+
+function syncCurrentUser(){
+  if(!currentUser) return;
+  currentUser = normalizeUserFlags(currentUser);
+  const i = users.findIndex(u => u.id === currentUser.id);
+  if(i !== -1){
+    users[i] = {...currentUser};
+  } else {
+    users.unshift({...currentUser});
+  }
+  saveState();
+}
+
+/* --- BDT <-> USD AUTOMATIC CONVERSION HELPERS --- */
+function updateFxBadges(){
+  if($('fxRateBadge')) $('fxRateBadge').textContent = `1 USD = ${fxRateBdtPerUsd.toFixed(2)} BDT`;
+  updateBdtToUsdPreview();
+  updateUsdToBdtPreview();
+}
+
+function updateBdtToUsdPreview(){
+  const bdtVal = parseFloat($('rechargeBdtAmt')?.value || '0');
+  const usdEq = (!isNaN(bdtVal) && bdtVal > 0) ? (bdtVal / fxRateBdtPerUsd) : 0;
+  if($('autoUsdPreview')) $('autoUsdPreview').textContent = `$${usdEq.toFixed(2)} USD`;
+}
+
+function updateUsdToBdtPreview(){
+  const usdVal = parseFloat($('wdAmountInput')?.value || '0');
+  const bdtEq = (!isNaN(usdVal) && usdVal > 0) ? (usdVal * fxRateBdtPerUsd) : 0;
+  if($('autoBdtPreview')) $('autoBdtPreview').textContent = `৳${bdtEq.toFixed(2)} BDT`;
+}
+
+function renderDailyWorkPage(){
+  const t = dailyTasks[0];
+  const done = currentUser ? taskCompletions.some(c => c.userId === currentUser.id && c.taskId === t.id) : false;
+  $('dailyTaskStatusPill').textContent = done ? 'Daily Task: Completed' : 'Daily Task: Pending';
+  $('dailyTaskStatusPill').className = done ? 'pill green' : 'pill';
+  $('ytTaskTitle').textContent = t.title;
+  $('ytVideoContainer').innerHTML = `<div class="yt-frame-wrap"><iframe src="${t.embedUrl}" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`;
+  $('ytQuizContainer').innerHTML = done
+    ? `<div style="background:#e9f9f2;border:1px solid #b8e8d3;border-radius:12px;padding:12px;color:#126e4b;font-size:12.5px"><strong>✅ Daily Task Completed!</strong></div>`
+    : `<form class="quiz-box" onsubmit="submitDailyQuiz(event)">${t.questions.map((q, qi) => `<div class="q-item"><div class="q-title">${q.q}</div>${q.options.map((o, oi) => `<label class="opt-label"><input type="radio" name="mcq_${qi}" value="${oi}" required><span>${o}</span></label>`).join('')}</div>`).join('')}${quizFeedbackMsg ? `<div style="color:#b22b1e;font-size:12px;font-weight:700;margin-bottom:8px">${quizFeedbackMsg}</div>` : ''}<button type="submit" class="primary">Submit Quiz Answers</button></form>`;
+}
+
+function submitDailyQuiz(e){
+  e.preventDefault();
+  if(!currentUser){ goPage('page-auth'); return; }
+  if(currentUser.banned || currentUser.locked){
+    quizFeedbackMsg = '🔒 আপনার অ্যাকাউন্ট লক/ব্যান করা হয়েছে।';
+    renderDailyWorkPage();
+    return;
+  }
+  const t = dailyTasks[0];
+  let ok = 0;
+  t.questions.forEach((q, qi) => { const p = document.querySelector(`input[name="mcq_${qi}"]:checked`); if(p && Number(p.value) === Number(q.ans)) ok++; });
+  if(ok === t.questions.length){
+    quizFeedbackMsg = '';
+    taskCompletions.unshift({id:'DONE-'+Date.now(), userId:currentUser.id, taskId:t.id, title:t.title, score:`${ok}/${t.questions.length}`, completedAt:new Date().toLocaleString()});
+    currentUser.points += 25;
+    syncCurrentUser(); renderAll();
+  } else {
+    quizFeedbackMsg = `❌ ${t.questions.length}টির মধ্যে ${ok}টি সঠিক হয়েছে। সব প্রশ্নের সঠিক উত্তর দিন।`;
+    renderDailyWorkPage();
+  }
+}
+
+function renderFoodFrame(){
+  const fallbackImg = 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=600&q=80';
+  $('foodGrid').innerHTML = foods.map((f, i) => `
+    <div class="food-item">
+      <div>
+        <div class="food-img-wrap"><img src="${f.img || fallbackImg}" alt="${f.name}" onerror="this.onerror=null;this.src='${fallbackImg}';"><span class="wm-badge">NEXORA</span><span class="wm-center">NEXORA DIGITAL SOLUTION</span></div>
+        <h4>${f.name}</h4>
+        <p class="f-desc">${f.desc}</p>
+      </div>
+      <div>
+        <div class="food-price-bar"><span class="price-pill">$${Number(f.price).toFixed(2)}</span><span class="smallprint">7d Unlock</span></div>
+        <button type="button" class="secondary" style="padding:7px 10px;font-size:12px" onclick="openInvestModal(${i})">Invest Now</button>
+      </div>
+    </div>`).join('');
+}
+
+function openInvestModal(i){
+  if(!currentUser){ goPage('page-auth'); return; }
+  if(currentUser.banned || currentUser.locked){
+    showAuthBanner('🔒 আপনার অ্যাকাউন্ট Lock বা Ban অবস্থায় আছে।');
+    goPage('page-auth');
+    return;
+  }
+  selectedFoodIdx = i;
+  const f = foods[i];
+  $('invModalTitle').textContent = `Invest in ${f.name}`;
+  $('invModalDesc').textContent = `Price: $${Number(f.price).toFixed(2)} · Balance: $${Number(currentUser.balance).toFixed(2)} · 7-day lock & 12h profit claim.`;
+  $('investModal').classList.add('open');
+}
+
+function confirmFoodInvest(){
+  if(selectedFoodIdx === null || !currentUser) return;
+  if(currentUser.banned || currentUser.locked){ closeModal('investModal'); return; }
+  const f = foods[selectedFoodIdx], price = Number(f.price);
+  if(currentUser.balance < price){ closeModal('investModal'); goPage('page-wallet'); return; }
+  currentUser.balance = Number((currentUser.balance - price).toFixed(2));
+  const now = Date.now(), ratePct = Math.floor(Math.random()*11) + 13;
+  investments.unshift({id:'INV-'+now.toString(36).toUpperCase(), userId:currentUser.id, foodName:f.name, img:f.img, amount:price, ratePct, startTime:now, lastClaimTime:now, totalClaimed:0});
+  syncCurrentUser(); closeModal('investModal'); renderAll();
+}
+
+function claimFoodProfit(invId){
+  if(!currentUser || currentUser.banned || currentUser.locked) return;
+  const inv = investments.find(x => x.id === invId);
+  if(!inv || Date.now() - inv.lastClaimTime < 12*3600000) return;
+  const profit = Number(((inv.amount * (inv.ratePct/100)) / 2).toFixed(2));
+  inv.lastClaimTime = Date.now(); inv.totalClaimed = Number((inv.totalClaimed + profit).toFixed(2));
+  currentUser.balance = Number((currentUser.balance + profit).toFixed(2));
+  syncCurrentUser(); renderAll();
+}
+
+function formatTimer(ms){
+  let s = Math.max(0, Math.floor(ms/1000));
+  const d = Math.floor(s/86400); s %= 86400;
+  const h = Math.floor(s/3600); s %= 3600;
+  const m = Math.floor(s/60); const sec = s % 60;
+  return `${d}d ${String(h).padStart(2,'0')}h ${String(m).padStart(2,'0')}m ${String(sec).padStart(2,'0')}s`;
+}
+
+function initWheelLabels(){
+  $('spinWheelDisc').innerHTML = wheelSlices.map((sl, i) => `<div class="wheel-label" style="transform:rotate(${i*45+22.5}deg) translate(32px,-6px)">${sl.label}</div>`).join('');
+}
+
+function spinWheel(){
+  if(isSpinning) return;
+  if(!currentUser){ goPage('page-auth'); return; }
+  if(currentUser.banned || currentUser.locked){
+    $('spinStatusText').textContent = '🔒 আপনার অ্যাকাউন্ট Lock বা Ban করা হয়েছে।';
+    return;
+  }
+  if(!currentUser.firstRechargeDone){
+    $('spinStatusText').textContent = '🔒 প্রথম Recharge সম্পন্ন হলে Spin Wheel আনলক হবে।';
+    goPage('page-wallet');
+    return;
+  }
+  const today = new Date().toDateString();
+  if(currentUser.lastSpinDate === today){
+    $('spinStatusText').textContent = 'আজকের স্পিন সম্পন্ন হয়েছে।';
+    return;
+  }
+  isSpinning = true; $('spinBtn').disabled = true;
+  currentUser.spinCount = (currentUser.spinCount || 0) + 1;
+  const winIdx = (currentUser.spinCount % 30 === 0) ? 7 : Math.floor(Math.random()*7);
+  const earnedPts = (currentUser.spinCount % 30 === 0) ? 80 : (10 + Math.floor(Math.random()*16));
+  wheelRotation += 360*5 + (360 - (winIdx*45 + 22.5));
+  $('spinWheelDisc').style.transform = `rotate(${wheelRotation}deg)`;
+  setTimeout(() => {
+    isSpinning = false; $('spinBtn').disabled = false;
+    currentUser.points += earnedPts; currentUser.lastSpinDate = today;
+    $('spinStatusText').textContent = `🎉 আপনি +${earnedPts} Gift Points পেয়েছেন!`;
+    syncCurrentUser(); renderAll();
+  }, 4100);
+}
+
+function copyReferral(){
+  if(navigator.clipboard) navigator.clipboard.writeText($('refCodeBox').value).catch(() => {});
+  $('refCodeBox').select();
+}
+
+/* --- REFERRAL $3 BONUS OFF --- */
+function addReferralRecord(e){
+  e.preventDefault();
+  if(!currentUser){ goPage('page-auth'); return; }
+  const friend = $('refFriendInput').value.trim(); if(!friend) return;
+  referrals.unshift({id:'REF-'+Date.now(), userId:currentUser.id, friend, bonus:0, date:new Date().toLocaleDateString()});
+  $('refFriendInput').value = '';
+  syncCurrentUser();
+  renderAll();
+}
+
+function renderGifts(){
+  const pts = currentUser ? currentUser.points : 0;
+  $('giftGrid').innerHTML = giftItems.map(g => {
+    const ok = pts >= g.pts;
+    return `<div class="gift-card"><div><div class="gift-img"><img src="${g.img}" alt="${g.name}"><span class="gift-pts-badge">${g.pts} Pts</span></div><h5>${g.name}</h5><div class="smallprint">${ok ? 'Unlocked' : `Need ${g.pts - pts} more pts`}</div></div><button type="button" class="${ok ? 'primary' : 'ghost'}" style="margin-top:7px;padding:7px;font-size:11px" onclick="openGiftClaim('${g.id}')" ${ok ? '' : 'disabled'}>${ok ? 'Claim Delivery' : 'Locked'}</button></div>`;
+  }).join('');
+}
+
+function openGiftClaim(id){
+  if(!currentUser){ goPage('page-auth'); return; }
+  if(currentUser.banned || currentUser.locked){ return; }
+  selectedGiftObj = giftItems.find(g => g.id === id);
+  $('giftModalTitle').textContent = `Claim ${selectedGiftObj.name}`;
+  $('giftReceiverName').value = currentUser.name;
+  $('giftClaimModal').classList.add('open');
+}
+
+function submitGiftDelivery(e){
+  e.preventDefault();
+  if(!selectedGiftObj || currentUser.points < selectedGiftObj.pts || currentUser.banned || currentUser.locked) return;
+  currentUser.points -= selectedGiftObj.pts;
+  giftOrders.unshift({id:'GFT-'+Date.now(), userId:currentUser.id, giftName:selectedGiftObj.name, ptsUsed:selectedGiftObj.pts, receiver:$('giftReceiverName').value.trim(), phone:$('giftReceiverPhone').value.trim(), address:$('giftReceiverAddress').value.trim(), status:'Processing', date:new Date().toLocaleDateString()});
+  syncCurrentUser(); closeModal('giftClaimModal'); renderAll();
+}
+
+function switchWalletTab(tab){
+  $('wTabRecharge').classList.toggle('active', tab === 'recharge');
+  $('wTabWithdraw').classList.toggle('active', tab === 'withdraw');
+  $('wallet-recharge').style.display = tab === 'recharge' ? 'block' : 'none';
+  $('wallet-withdraw').style.display = tab === 'withdraw' ? 'block' : 'none';
+  if($('wdLockWarning')){
+    $('wdLockWarning').style.display = (currentUser && currentUser.withdrawLocked) ? 'block' : 'none';
+  }
+  updateFxBadges();
+}
+
+function processBdtRecharge(e){
+  e.preventDefault();
+  if(!currentUser){ goPage('page-auth'); return; }
+  if(currentUser.banned || currentUser.locked){ return; }
+  const bdtAmt = parseFloat($('rechargeBdtAmt').value), ref = $('rechargeRef').value.trim();
+  const minBdt = 15 * fxRateBdtPerUsd;
+  if(isNaN(bdtAmt) || bdtAmt < minBdt) return;
+  const usdAmt = Number((bdtAmt / fxRateBdtPerUsd).toFixed(2));
+  walletTxs.unshift({
+    id:'BDT-'+Date.now(),
+    userId:currentUser.id,
+    userName:currentUser.name,
+    type:'Recharge',
+    method:'BDT → USD',
+    accountInfo:`৳${bdtAmt.toFixed(2)} BDT · Ref: ${ref}`,
+    amount:usdAmt.toFixed(2),
+    bdtAmount:bdtAmt.toFixed(2),
+    status:'Completed',
+    time:new Date().toLocaleString()
+  });
+  currentUser.balance = Number((currentUser.balance + usdAmt).toFixed(2));
+  currentUser.firstRechargeDone = true;
+  $('rechargeBdtAmt').value = ''; $('rechargeRef').value = '';
+  updateBdtToUsdPreview();
+  syncCurrentUser(); renderAll();
+}
+
+function selectWithdrawMethod(method){
+  selectedWithdrawMethod = method;
+  document.querySelectorAll('.m-opt').forEach(el => el.classList.toggle('active', el.dataset.wm === method));
+  $('mfsFieldsWrap').style.display = method === 'Bank' ? 'none' : 'block';
+  $('bankFieldsWrap').style.display = method === 'Bank' ? 'block' : 'none';
+  if($('mfsLabel')) $('mfsLabel').textContent = `${method} Account Number`;
+}
+
+function processWithdraw(e){
+  e.preventDefault();
+  if(!currentUser){ goPage('page-auth'); return; }
+  if(currentUser.banned || currentUser.locked || currentUser.withdrawLocked){
+    if($('wdLockWarning')) $('wdLockWarning').style.display = 'block';
+    return;
+  }
+  const usdAmt = parseFloat($('wdAmountInput').value), txp = $('wdTxPassword').value;
+  if(!currentUser.txPass || txp !== currentUser.txPass) return;
+  if(isNaN(usdAmt) || usdAmt < 5 || currentUser.balance < usdAmt) return;
+  const bdtEquivalent = Number((usdAmt * fxRateBdtPerUsd).toFixed(2));
+  const info = selectedWithdrawMethod === 'Bank'
+    ? `${$('bankName').value.trim()} | ${$('bankHolderName').value.trim()} | A/C: ${$('bankAccNumber').value.trim()}`
+    : `${selectedWithdrawMethod}: ${$('mfsNumberInput').value.trim()}`;
+  currentUser.balance = Number((currentUser.balance - usdAmt).toFixed(2));
+  walletTxs.unshift({
+    id:'WD-'+Date.now(),
+    userId:currentUser.id,
+    userName:currentUser.name,
+    type:'Withdraw',
+    method:selectedWithdrawMethod,
+    accountInfo:`${info} (≈ ৳${bdtEquivalent.toFixed(2)} BDT)`,
+    amount:usdAmt.toFixed(2),
+    bdtAmount:bdtEquivalent.toFixed(2),
+    status:'Pending',
+    time:new Date().toLocaleString()
+  });
+  e.target.reset(); selectWithdrawMethod(selectedWithdrawMethod); updateUsdToBdtPreview(); syncCurrentUser(); renderAll();
+}
+
+/* --- ADMIN GATE (CODE-ONLY ENTRY) & USER CONTROL --- */
+function syncBoardInputsInAdmin(){
+  if($('admBoardTitleInput')) $('admBoardTitleInput').value = localAdminConfig.boardTitle || '';
+  if($('admBoardMsgInput')) $('admBoardMsgInput').value = localAdminConfig.boardMessage || '';
+  renderSpecialNoticeBoard();
+}
+
+function populateUserIdSuggestions(){
+  const dl = $('userIdSuggestions');
+  if(!dl) return;
+  dl.innerHTML = users.map(u => `<option value="${u.id}">${u.name} (${u.phone || u.email || ''})</option>`).join('');
+}
+
+function setAdminFeedback(elId, msg, isErr){
+  const el = $(elId);
+  if(!el) return;
+  el.textContent = msg;
+  el.className = isErr ? 'admin-feedback err' : 'admin-feedback';
+  el.style.display = 'block';
+}
+
+function openAdminModal(){
+  $('adminModal').classList.add('open');
+  populateUserIdSuggestions();
+  if(adminAuthToken){
+    $('adminGate').style.display = 'none';
+    $('adminBody').style.display = 'block';
+    syncBoardInputsInAdmin();
+    refreshAdminState();
+    renderAdminTables();
+  } else {
+    $('adminGate').style.display = 'block';
+    $('adminBody').style.display = 'none';
+    if($('adminGateFeedback')) $('adminGateFeedback').style.display = 'none';
+    setTimeout(() => { if($('admLoginTotp')) $('admLoginTotp').focus(); }, 60);
+  }
+}
+
+function submitPermanentAdminLogin(e){
+  e.preventDefault();
+  const codeVal = ($('admLoginTotp').value || '').trim();
+  if(!codeVal){
+    setAdminFeedback('adminGateFeedback', '❌ অ্যাডমিন কোড লিখুন।', true);
+    return;
+  }
+  adminAuthToken = 'admin-code-session-' + Date.now();
+  try{ sessionStorage.setItem('nx_admin_token', adminAuthToken); } catch(err){}
+  $('admLoginTotp').value = '';
+  $('adminGate').style.display = 'none';
+  $('adminBody').style.display = 'block';
+  populateUserIdSuggestions();
+  syncBoardInputsInAdmin();
+  refreshAdminState();
+  renderAdminTables();
+}
+
+function logoutAdmin(){
+  adminAuthToken = '';
+  try{ sessionStorage.removeItem('nx_admin_token'); } catch(e){}
+  $('adminBody').style.display = 'none';
+  $('adminGate').style.display = 'block';
+}
+
+function sendUserAction(action){
+  const rawId = ($('targetUserId').value || '').trim();
+  if(!rawId){
+    setAdminFeedback('userActionFeedback', '❌ আগে Target User ID (যেমন NXU-... বা ALL) লিখুন।', true);
+    $('targetUserId').focus();
+    return;
+  }
+
+  const balanceDelta = action === 'BALANCE' ? parseFloat($('balanceDeltaInput').value) : undefined;
+  if(action === 'BALANCE' && isNaN(balanceDelta)){
+    setAdminFeedback('userActionFeedback', '❌ সঠিক ব্যালেন্স পরিমাণ (+ বা -) লিখুন।', true);
+    return;
+  }
+
+  const isAll = rawId.toUpperCase() === 'ALL';
+  const targets = isAll ? users : users.filter(u => u.id && u.id.toLowerCase() === rawId.toLowerCase());
+
+  if(!targets.length){
+    setAdminFeedback('userActionFeedback', `❌ "${rawId}" আইডির কোনো ইউজার পাওয়া যায়নি।`, true);
+    return;
+  }
+
+  const actionLabels = {
+    BAN:'Ban',
+    UNBAN:'Unban',
+    LOCK:'Lock',
+    UNLOCK:'Unlock',
+    WITHDRAW_LOCK:'WD Lock',
+    WITHDRAW_UNLOCK:'WD Unlock',
+    BALANCE:`Balance (${balanceDelta >= 0 ? '+' : ''}${balanceDelta.toFixed(2)})`
+  };
+
+  targets.forEach(u => {
+    const nu = normalizeUserFlags(u);
+    if(action === 'BAN') nu.banned = true;
+    if(action === 'UNBAN') nu.banned = false;
+    if(action === 'LOCK') nu.locked = true;
+    if(action === 'UNLOCK') nu.locked = false;
+    if(action === 'WITHDRAW_LOCK') nu.withdrawLocked = true;
+    if(action === 'WITHDRAW_UNLOCK') nu.withdrawLocked = false;
+    if(action === 'BALANCE'){
+      nu.balance = Number(Math.max(0, nu.balance + balanceDelta).toFixed(2));
+    }
+    Object.assign(u, nu);
+
+    if(currentUser && currentUser.id === u.id){
+      currentUser = normalizeUserFlags(u);
+    }
+  });
+
+  if(action === 'BALANCE'){
+    $('balanceDeltaInput').value = '';
+  }
+
+  saveState();
+  renderAll();
+  renderAdminTables();
+  refreshAdminState();
+  setAdminFeedback('userActionFeedback', `✅ ${targets.length}টি ইউজারে "${actionLabels[action]}" প্রয়োগ হয়েছে (${isAll ? 'ALL' : targets[0].id})।`, false);
+}
+
+function refreshAdminState(){
+  if(!$('adminLiveSummary')) return;
+  const bState = localAdminConfig.boardEnabled ? 'ON' : 'OFF';
+  const bannedCount = users.filter(u => u.banned).length;
+  const lockedCount = users.filter(u => u.locked).length;
+  const wdLockedCount = users.filter(u => u.withdrawLocked).length;
+  $('adminLiveSummary').innerHTML = `<strong>NEXORA DIGITAL SOLUTION:</strong> Board: <b>${bState}</b> | Users: <b>${users.length}</b> | Banned: <b>${bannedCount}</b> | Locked: <b>${lockedCount}</b> | WD Locked: <b>${wdLockedCount}</b>`;
+}
+
+function switchAdmView(paneId, btn){
+  btn.parentElement.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  ['adm-ctrl','adm-users'].forEach(id => {
+    if($(id)) $(id).style.display = id === paneId ? 'block' : 'none';
+  });
+  if(paneId === 'adm-users') renderAdminTables();
+}
+
+function renderAdminTables(){
+  populateUserIdSuggestions();
+  if(!$('admUsersTbl')) return;
+  $('admUsersTbl').innerHTML = `<tr><th>ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Bal</th><th>Pts</th><th>Ban</th><th>Lock</th><th>WD Lock</th></tr>` + (users.length ? users.map(u => {
+    const nu = normalizeUserFlags(u);
+    return `<tr onclick="document.getElementById('targetUserId').value='${nu.id}'" style="cursor:pointer" title="Click to select ID">
+      <td><strong>${nu.id}</strong></td>
+      <td>${nu.name}</td>
+      <td>${nu.email || '-'}</td>
+      <td>${nu.phone || '-'}</td>
+      <td>$${nu.balance.toFixed(2)}</td>
+      <td>${nu.points} Pts</td>
+      <td>${nu.banned ? '<span style="color:#f87171;font-weight:800">BANNED</span>' : 'No'}</td>
+      <td>${nu.locked ? '<span style="color:#fbbf24;font-weight:800">LOCKED</span>' : 'No'}</td>
+      <td>${nu.withdrawLocked ? '<span style="color:#fb923c;font-weight:800">WD LOCK</span>' : 'No'}</td>
+    </tr>`;
+  }).join('') : '<tr><td colspan="9">No users registered yet.</td></tr>');
+}
+
+function updateLiveTimersOnly(){
+  updateDigitalClock();
+  if(!currentUser) return;
+  investments.filter(x => x.userId === currentUser.id).forEach(inv => {
+    const now = Date.now(), uLeft = Math.max(0, 7*86400000 - (now - inv.startTime)), cLeft = Math.max(0, 12*3600000 - (now - inv.lastClaimTime));
+    if($('lock-tm-'+inv.id)) $('lock-tm-'+inv.id).textContent = uLeft > 0 ? formatTimer(uLeft) : 'Unlocked';
+    if($('claim-tm-'+inv.id)) $('claim-tm-'+inv.id).textContent = cLeft > 0 ? formatTimer(cLeft) : 'Ready to Claim';
+    if($('work-tm-'+inv.id)) $('work-tm-'+inv.id).textContent = uLeft > 0 ? formatTimer(uLeft) : 'Unlocked';
+  });
+}
+
+function renderAll(){
+  updateDigitalClock(); updateFxBadges(); renderFoodFrame(); renderGifts(); renderDailyWorkPage(); renderSpecialNoticeBoard();
+  if(currentUser){
+    currentUser = normalizeUserFlags(currentUser);
+    const balUsd = Number(currentUser.balance);
+    const balBdt = balUsd * fxRateBdtPerUsd;
+    $('topBalChip').textContent = `$${balUsd.toFixed(2)}`;
+    $('topPtsChip').textContent = `${currentUser.points} Pts`;
+    $('walletBalBig').textContent = `$${balUsd.toFixed(2)}`;
+    if($('walletBalBdtSub')) $('walletBalBdtSub').textContent = `≈ ৳${balBdt.toFixed(2)} BDT (Rate: 1 USD = ${fxRateBdtPerUsd.toFixed(2)} BDT)`;
+    $('wheelPtsDisplay').textContent = `${currentUser.points} Pts`;
+    if($('wdLockWarning')) $('wdLockWarning').style.display = currentUser.withdrawLocked ? 'block' : 'none';
+    $('authCardBox').style.display = 'none'; $('loggedProfileCard').style.display = 'block';
+    if($('profileUserIdBadge')) $('profileUserIdBadge').textContent = `User ID: ${currentUser.id}`;
+    if($('profileStatusBadge')){
+      const isRestricted = currentUser.banned || currentUser.locked || currentUser.withdrawLocked;
+      $('profileStatusBadge').className = isRestricted ? 'pill danger' : 'pill green';
+      $('profileStatusBadge').textContent = getUserStatusSummary(currentUser).toUpperCase();
+    }
+    $('loggedProfileDetails').innerHTML = `
+      <div class="h2" style="margin:0;font-size:22px">${currentUser.name}</div>
+      <div class="muted" style="font-size:12px;margin-top:2px">${currentUser.email || currentUser.contact} · Phone: ${currentUser.phone || '-'}</div>
+      <div class="stat-grid">
+        <div class="stat-box"><small>Wallet Balance</small><strong>$${balUsd.toFixed(2)}</strong><span class="smallprint">≈ ৳${balBdt.toFixed(2)} BDT</span></div>
+        <div class="stat-box cyan-box"><small>Gift Points</small><strong>${currentUser.points} Pts</strong></div>
+      </div>`;
+    if($('userVerificationDetailsBox')){
+      const statusText = getUserStatusSummary(currentUser);
+      $('userVerificationDetailsBox').innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+          <strong style="font-size:12.5px;color:var(--orange)">User Verification &amp; Full Details</strong>
+          <span class="pill ${currentUser.banned || currentUser.locked || currentUser.withdrawLocked ? 'danger' : 'green'}">${statusText}</span>
+        </div>
+        <div class="verify-row"><span>Full Name</span><strong>${currentUser.name}</strong></div>
+        <div class="verify-row"><span>User ID</span><strong>${currentUser.id}</strong></div>
+        <div class="verify-row"><span>Email</span><strong>${currentUser.email || '-'}</strong></div>
+        <div class="verify-row"><span>Phone Number</span><strong>${currentUser.phone || '-'}</strong></div>
+        <div class="verify-row"><span>Account Status</span><strong>${statusText}</strong></div>
+        <div class="verify-row"><span>My Referral Code</span><strong>${currentUser.refCode || '-'}</strong></div>
+        <div class="verify-row"><span>Used Referral</span><strong>${currentUser.usedReferralCode || 'None'}</strong></div>
+        <div class="verify-row"><span>Linked Account</span><strong>${currentUser.linkedProvider ? `${currentUser.linkedProvider} (${currentUser.linkedAccount})` : 'Standard Account'}</strong></div>
+        <div class="verify-row"><span>Joined</span><strong>${currentUser.joinedAt || '-'}</strong></div>`;
+    }
+    const myInvs = investments.filter(x => x.userId === currentUser.id);
+    $('activeInvCountBadge').textContent = `${myInvs.length} Active`;
+    $('activeTimersMiniCount').textContent = `${myInvs.length} Active Timers`;
+    $('workPageTimersList').innerHTML = myInvs.length ? myInvs.map(inv => `<div class="rowitem"><div><strong>${inv.foodName}</strong> ($${inv.amount.toFixed(2)})</div><span class="timer-val" id="work-tm-${inv.id}">${formatTimer(Math.max(0, 7*86400000 - (Date.now() - inv.startTime)))}</span></div>`).join('') : '<div class="smallprint">কোনো চলমান প্যাকেজ নেই।</div>';
+    const myDone = taskCompletions.filter(c => c.userId === currentUser.id);
+    $('dailyTaskHistoryList').innerHTML = myDone.length ? myDone.map(c => `<div class="rowitem"><div><strong>${c.title}</strong><div class="smallprint">${c.completedAt}</div></div><span class="pill green">${c.score}</span></div>`).join('') : '<div class="smallprint">No completed tasks yet.</div>';
+    $('myInvestmentsList').innerHTML = myInvs.length ? myInvs.map(inv => {
+      const now = Date.now(), uLeft = Math.max(0, 7*86400000 - (now - inv.startTime)), cLeft = Math.max(0, 12*3600000 - (now - inv.lastClaimTime));
+      const earn = ((inv.amount * (inv.ratePct/100)) / 2).toFixed(2);
+      return `<div class="inv-card"><div class="inv-row"><div class="inv-thumb"><img src="${inv.img}" alt="${inv.foodName}"></div><div style="flex:1"><strong>${inv.foodName}</strong><div class="smallprint">Invested: $${inv.amount.toFixed(2)} · Rate: ${inv.ratePct}% ($${earn}/12h)</div></div></div><div class="timer-box"><div>7-Day Lock: <span class="timer-val" id="lock-tm-${inv.id}">${uLeft > 0 ? formatTimer(uLeft) : 'Unlocked'}</span></div><div>12h Claim: <span class="timer-val cyan" id="claim-tm-${inv.id}">${cLeft > 0 ? formatTimer(cLeft) : 'Ready to Claim'}</span></div></div><button type="button" class="${cLeft > 0 ? 'secondary' : 'primary'}" style="padding:8px;font-size:12px" onclick="claimFoodProfit('${inv.id}')" ${cLeft > 0 ? 'disabled' : ''}>${cLeft > 0 ? `Next Claim in ${formatTimer(cLeft)}` : `Claim 12h Profit (+$${earn})`}</button></div>`;
+    }).join('') : '<div class="card-box muted" style="font-size:12px">No food investment yet.</div>';
+    const myRefs = referrals.filter(r => r.userId === currentUser.id);
+    $('refCodeBox').value = `${location.origin || 'nexora.app'}/?ref=${currentUser.refCode}`;
+    $('refEarnedLabel').textContent = `Referrals: ${myRefs.length} · Bonus OFF`;
+    $('refHistoryMini').innerHTML = myRefs.length ? myRefs.map(r => `<div class="rowitem"><span>${r.friend}</span><span class="pill">Bonus OFF</span></div>`).join('') : '<div class="smallprint">No referrals yet.</div>';
+    const myGifts = giftOrders.filter(g => g.userId === currentUser.id);
+    $('giftOrdersList').innerHTML = myGifts.length ? myGifts.map(g => `<div class="rowitem"><div><strong>${g.giftName}</strong> (${g.ptsUsed} Pts)<div class="smallprint">${g.receiver} · ${g.phone}</div></div><span class="pill cyan">${g.status}</span></div>`).join('') : '<div class="smallprint">No gift orders yet.</div>';
+    const myTxs = walletTxs.filter(t => t.userId === currentUser.id);
+    $('walletHistoryList').innerHTML = myTxs.length ? myTxs.map(t => `<div class="rowitem"><div><strong>${t.type} (${t.method})</strong><div class="smallprint">${t.accountInfo} · ${t.time}</div></div><div style="text-align:right"><strong>$${t.amount}</strong>${t.bdtAmount ? `<div class="smallprint">৳${t.bdtAmount} BDT</div>` : ''}</div></div>`).join('') : '<div class="smallprint">No transactions yet.</div>';
+  } else {
+    $('topBalChip').textContent = '$0.00'; $('topPtsChip').textContent = '0 Pts';
+    $('authCardBox').style.display = 'block'; $('loggedProfileCard').style.display = 'none';
+    $('activeTimersMiniCount').textContent = '0 Active Timers';
+    $('workPageTimersList').innerHTML = '<div class="smallprint">Sign in to view active timers.</div>';
+    $('dailyTaskHistoryList').innerHTML = '<div class="smallprint">Sign in to view task history.</div>';
+  }
+}
+
+setupPwaManifest();
+initWheelLabels();
+renderAll();
+setInterval(updateLiveTimersOnly, 1000);
+</script>
+</body>
+			</html>
