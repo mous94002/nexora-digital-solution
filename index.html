@@ -103,11 +103,27 @@ button{cursor:pointer}
 .muted{color:var(--muted)}
 .smallprint{font-size:11px;color:var(--muted);line-height:1.45}
 
-.primary,.secondary,.cyan-btn,.ghost{
+.primary,.secondary,.cyan-btn,.ghost,.purchase-btn{
   border-radius:11px;padding:11px 14px;font-weight:800;border:0;transition:.16s;
 }
 .primary{background:linear-gradient(100deg,var(--orange),var(--orange2));color:#fff;width:100%;box-shadow:0 6px 15px rgba(255,123,27,.26)}
 .secondary{background:#fff5e9;border:1px solid #ffd4b1;color:#c6540d;width:100%}
+.purchase-btn{
+  background:linear-gradient(100deg,var(--orange),var(--orange2));
+  color:#ffffff;
+  width:100%;
+  box-shadow:0 5px 13px rgba(255,107,26,.28);
+  transition:transform .12s cubic-bezier(.34,1.56,.64,1),box-shadow .14s ease,filter .14s ease;
+}
+.purchase-btn:hover{
+  filter:brightness(1.04);
+  box-shadow:0 7px 16px rgba(255,107,26,.35);
+}
+.purchase-btn:active{
+  transform:scale(.94) translateY(1px);
+  box-shadow:0 2px 6px rgba(255,107,26,.22);
+  filter:brightness(.95);
+}
 .cyan-btn{background:linear-gradient(100deg,#18a6bc,var(--cyan));color:#fff;box-shadow:0 5px 14px rgba(32,185,208,.24)}
 .ghost{background:#fff;border:1px solid var(--line);color:#5a5047}
 input,select,textarea{
@@ -578,6 +594,32 @@ th{background:#fff8ef}
   border-color:rgba(248,113,113,.45);
   color:#fca5a5;
 }
+
+.npay-card{background:#fff;border:1.5px solid #f0d9bc;border-radius:18px;padding:14px;box-shadow:0 10px 26px rgba(138,83,24,.10)}
+.npay-head{display:flex;justify-content:space-between;align-items:center;gap:8px;background:linear-gradient(120deg,#ff6b1a,#ff8a00);color:#fff;border-radius:13px;padding:12px}
+.npay-head strong{display:block;font-size:16px;font-weight:950}.npay-head small{display:block;font-size:9.5px;margin-top:3px;opacity:.95}
+.npay-status{font-size:9px;font-weight:900;border:1px solid rgba(255,255,255,.65);border-radius:99px;padding:5px 7px;white-space:nowrap}
+.npay-help{font-size:11.5px;line-height:1.55;color:#6d6258;margin:11px 2px}
+.npay-methods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+.npay-method-btn{border:1.5px solid #f0d9bc;background:#fffaf3;border-radius:11px;padding:10px 6px;font-weight:900;color:#3f352c;font-size:12px}
+.npay-method-btn.active{border-color:#ff6b1a;background:#fff1e3;color:#b84e0d;box-shadow:0 3px 10px rgba(255,107,26,.14)}
+.npay-receiver{background:#fff7ed;border:1px dashed #f4bc7c;border-radius:12px;padding:10px;margin:8px 0;font-size:12px;color:#4a3f35}
+.npay-receiver-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #f0d9bc}
+.npay-receiver-row:last-child{border-bottom:0}.npay-receiver-row strong{font-size:13px;overflow-wrap:anywhere}
+.npay-copy{border:0;border-radius:7px;background:#1f1b16;color:#fff;padding:6px 9px;font-size:10px;font-weight:850}
+.npay-form label{display:block;font-size:11.5px;font-weight:850;color:#4a3f35;margin:9px 0 5px}
+.npay-form input{width:100%;padding:11px;border:1.5px solid #f0d9bc;border-radius:10px;background:#fffdf9;font-size:13px}
+.npay-submit{width:100%;border:0;border-radius:11px;padding:12px;background:linear-gradient(100deg,#ff6b1a,#ff8a00);color:#fff;font-size:13px;font-weight:900;margin-top:12px}
+.npay-feedback{margin-top:10px;padding:10px;border-radius:10px;font-size:11.5px;font-weight:850}
+.npay-feedback.ok{display:block;background:#e9f9f2;color:#16875d;border:1px solid #b8e8d3}.npay-feedback.err{display:block;background:#fee2e2;color:#d93829;border:1px solid #fca5a5}
+.npay-footnote{font-size:10.5px;color:#786b5f;line-height:1.5;margin-top:10px}
+.npay-admin-provider{background:#111827;border:1px solid #334155;border-radius:12px;padding:10px;margin:9px 0}
+.npay-admin-provider h4{margin:0 0 8px;color:#fbbf24;font-size:13px}
+.npay-admin-provider label{display:block;color:#cbd5e1;font-size:10.5px;margin:7px 0 4px}
+.npay-admin-provider input{width:100%;padding:9px;border-radius:8px;border:1px solid #475569;background:#0f172a;color:#fff;font-size:12px}
+.npay-admin-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.npay-toggle{border:1px solid #64748b;border-radius:99px;padding:6px 13px;font-size:10px;font-weight:900;color:#fff}
+.npay-toggle.on{background:#15803d;border-color:#4ade80}.npay-toggle.off{background:#475569}
 </style>
 </head>
 <body>
@@ -804,7 +846,10 @@ th{background:#fff8ef}
         <div class="eyebrow">PAGE 3 · 12 PREMIUM FOOD CATEGORIES</div>
         <div class="h2" style="margin:0">Food Investment Frame</div>
       </div>
-      <span class="pill cyan">Min $15</span>
+      <span class="pill cyan">Min $3</span>
+    </div>
+    <div class="smallprint" style="background:#fff7ed;border:1px solid #ffd8b8;border-radius:11px;padding:8px 11px;margin-bottom:10px;color:#7c2d12">
+      <strong>বিশেষ তথ্য:</strong> 12-hour profit return <strong>3% থেকে 8%</strong>-এর মধ্যে পরিবর্তনশীল (সর্বোচ্চ 8%) এবং <strong>নিশ্চিত বা গ্যারান্টিযুক্ত নয়</strong>। বেশি ইনভেস্টমেন্টে তুলনামূলক বেশি percentage পাওয়ার সম্ভাবনা থাকে।
     </div>
 
     <div class="food-frame">
@@ -897,37 +942,28 @@ th{background:#fff8ef}
         <button type="button" id="wTabWithdraw" onclick="switchWalletTab('withdraw')">Withdraw (USD → BDT)</button>
       </div>
 
-      <!-- AUTOMATED BDT TO USD RECHARGE FRAME -->
+      <!-- NEXPAY GATEWAY -->
       <div id="wallet-recharge">
-        <div class="gateway-link-card">
-          <div class="gateway-header">
-            <span class="gateway-title">✦ Automated Recharge Gateway</span>
-            <span class="pill green" id="gatewayModeBadge">Recharge Only</span>
+        <div class="npay-card">
+          <div class="npay-head">
+            <div><strong>NexPay Gateway</strong><small>NEXORA DIGITAL SOLUTION · BDT Recharge</small></div>
+            <span class="npay-status">SECURE PAYMENT</span>
           </div>
-          <div class="premium-rules-list">
-            <strong>১. নিচে BDT পরিমাণ লিখে Pay &amp; Automate Recharge চাপুন — সার্ভার সংযুক্ত থাকলে সরাসরি চেকআউট লিংকে যাবে, নাহলে ডিরেক্ট লিংক খুলে Ref/TrxID দিয়ে সাবমিট করতে পারবেন।</strong><br>
-            <strong>২. পেমেন্ট সম্পন্ন হলে Verify Pending Trx চাপলে স্ট্যাটাস যাচাই হয়ে USD ব্যালেন্স স্বয়ংক্রিয়ভাবে যুক্ত হবে (Withdraw অপরিবর্তিত)।</strong>
-          </div>
-          <div class="premium-btn-row">
-            <button type="button" class="btn-premium-direct" onclick="openNagorikPayGateway()">✦ Direct Payment Link</button>
-            <button type="button" class="btn-premium-verify" onclick="verifyPendingNagorikRecharge()">◈ Verify Pending Trx</button>
-          </div>
+          <p class="npay-help">পেমেন্ট মাধ্যম নির্বাচন করুন। Admin Panel-এ চালু করা মাধ্যম ও নম্বরগুলো এখানে দেখা যাবে।</p>
+          <div id="nexPayMethods" class="npay-methods"></div>
+          <div id="nexPayReceiver" class="npay-receiver"></div>
+          <form onsubmit="processNexPayRecharge(event)" class="npay-form">
+            <label>Payment Amount (BDT)</label>
+            <input type="number" id="nexPayAmount" min="600" step="0.01" placeholder="সর্বনিম্ন $5 (600 টাকা)" required>
+            <label>যে নম্বর থেকে পেমেন্ট করেছেন</label>
+            <input type="tel" id="nexPaySender" placeholder="01XXXXXXXXX" required>
+            <label>Transaction ID (TrxID)</label>
+            <input type="text" id="nexPayTrxId" placeholder="পেমেন্টের TrxID লিখুন" required>
+            <button type="submit" class="npay-submit">পেমেন্ট তথ্য জমা দিন</button>
+          </form>
+          <div id="nexPayFeedback" class="npay-feedback" style="display:none"></div>
+          <div class="npay-footnote">পেমেন্ট তথ্য জমা দিলে রিচার্জটি Pending থাকবে। TrxID যাচাই করে Admin অনুমোদন দিলে ব্যালেন্স যোগ হবে।</div>
         </div>
-
-        <form onsubmit="processBdtRecharge(event)">
-          <label>Payment Amount in BD Currency (BDT)</label>
-          <input type="number" id="rechargeBdtAmt" min="1800" step="1" placeholder="e.g. 1800 BDT (Min $15 = 1800 BDT)" oninput="updateBdtToUsdPreview()" required>
-
-          <div class="convert-preview">
-            <span>Auto Converted Dollar (USD):</span>
-            <strong id="autoUsdPreview">$0.00 USD</strong>
-          </div>
-
-          <label>Sender Mobile / Transaction ID or Ref (Optional for Auto Checkout)</label>
-          <input type="text" id="rechargeRef" placeholder="Leave blank for Auto Checkout or enter TrxID / 01XXXXXXXXX">
-          <button type="submit" id="autoRechargeSubmitBtn" class="cyan-btn" style="width:100%">⚡ Pay &amp; Automate Recharge (BDT → USD)</button>
-          <div id="rechargeFeedbackMsg" style="display:none;padding:9px 11px;border-radius:10px;border:1px solid transparent;font-size:12px;font-weight:800;margin-top:8px"></div>
-        </form>
       </div>
 
       <!-- AUTO USD TO BDT WITHDRAW -->
@@ -1058,7 +1094,7 @@ th{background:#fff8ef}
       <div class="eyebrow">PLATFORM GUIDELINES</div>
       <div class="h2" style="font-size:16px">How NEXORA Works</div>
       <div class="smallprint">
-        • <strong>Food Frame:</strong> Minimum investment $15, 7-day lock period, profit claim available every 12 hours.<br>
+        • <strong>Food Frame:</strong> Minimum purchase $3, 7-day lock period, profit claim available every 12 hours with variable 3%–8% return (not guaranteed).<br>
         • <strong>Daily Work:</strong> Watch the daily video and pass all MCQ questions to collect Gift Points.<br>
         • <strong>Spin &amp; Gifts:</strong> Unlock daily spin after first recharge and redeem points for home delivery gifts.
       </div>
@@ -1136,11 +1172,11 @@ th{background:#fff8ef}
 
 <div class="modal" id="investModal">
   <div class="dialog">
-    <h3 style="margin-top:0" id="invModalTitle">Invest in Food Package</h3>
+    <h3 style="margin-top:0" id="invModalTitle">Purchase Food Package</h3>
     <p class="muted" style="font-size:12.5px" id="invModalDesc"></p>
     <div style="display:flex;gap:8px">
       <button type="button" class="ghost" style="flex:1" onclick="closeModal('investModal')">Cancel</button>
-      <button type="button" class="primary" style="flex:1" onclick="confirmFoodInvest()">Confirm Invest</button>
+      <button type="button" class="purchase-btn" style="flex:1" onclick="confirmFoodInvest()">Confirm Purchase</button>
     </div>
   </div>
 </div>
@@ -1222,6 +1258,7 @@ th{background:#fff8ef}
         <button type="button" onclick="switchAdmView('adm-tx',this)">Wallet &amp; Gifts</button>
         <button type="button" onclick="switchAdmView('adm-users',this)">Customers</button>
         <button type="button" onclick="switchAdmView('adm-foods',this)">Food Editor</button>
+        <button type="button" onclick="switchAdmView('adm-nexpay',this)">NexPay Gateway</button>
       </div>
 
       <div id="adm-ctrl">
@@ -1371,8 +1408,18 @@ th{background:#fff8ef}
       <div id="adm-foods" style="display:none">
         <div class="admin-box">
           <h4 style="margin:0 0 4px;color:#fbbf24">Edit Food Name, Upload Picture &amp; Price</h4>
-          <div class="smallprint" style="margin-bottom:8px">ফোন থেকে ছবি আপলোড (Upload Pic) বা URL দিন, নাম ও দাম ($) লিখে Save চাপুন।</div>
+          <div class="smallprint" style="margin-bottom:8px">ফোন থেকে ছবি আপলোড (Upload Pic) বা URL দিন, নাম ও দাম ($) লিখে Save চাপুন (Min $3)।</div>
           <div id="admFoodsEditorList"></div>
+        </div>
+      </div>
+
+      <div id="adm-nexpay" style="display:none">
+        <div class="admin-box">
+          <h4 style="margin:0 0 5px;color:#fbbf24">NexPay Gateway · Payment Settings</h4>
+          <div class="smallprint" style="margin-bottom:10px">প্রতিটি মাধ্যম ON করলে Wallet-এর Payment Section-এ Available দেখাবে। OFF করলে মাধ্যমটি আর দেখা যাবে না। Personal ও Merchant নম্বর আলাদাভাবে পরিবর্তন করুন।</div>
+          <div id="nexPayAdminProviders"></div>
+          <button type="button" class="admin-btn-gold" style="width:100%;padding:10px;border:0;border-radius:10px;margin-top:8px" onclick="saveNexPayAdminSettings()">Save NexPay Settings</button>
+          <div id="nexPayAdminFeedback" class="admin-feedback"></div>
         </div>
       </div>
     </div>
@@ -1381,10 +1428,11 @@ th{background:#fff8ef}
 
 <script>
 const PRIVATE_ADMIN_TOTP_SECRET = 'O6ZMIBPFU7VRNKXG7C33YJVMLOAVB4HC';
-const NAGORIK_PAY_LINK = 'https://nagorikpay.com/paymentlink/eyJ1aWQiOjcyOTYsImJyYW5kX2lkIjo0MjExfQ';
-const NAGORIKPAY_BACKEND_URL = 'https://nexora-digital-solution.onrender.com';
+const NEXORA_BACKEND_URL = 'https://nexora-digital-solution.onrender.com';
 
-const defaultFoods = [
+/* BACKUP SNAPSHOT OF ORIGINAL DEFAULT FOODS BEFORE MODIFICATION:
+   Gourmet Burger: $15 -> set to $3; other $15 packages kept at $15; min purchase $3. */
+const backupOriginalDefaultFoods = [
   {name:'Gourmet Burger',price:15,desc:'Juicy layered burger with melted cheese.',img:'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80'},
   {name:'Premium Meat Box',price:22,desc:'Loaded meat, sides & signature sauces.',img:'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80'},
   {name:'Sub Sandwich',price:18,desc:'Fresh bread, crisp veggies & tender filling.',img:'https://images.unsplash.com/photo-1509722747041-616f39b57569?auto=format&fit=crop&w=600&q=80'},
@@ -1398,6 +1446,10 @@ const defaultFoods = [
   {name:'Desserts',price:15,desc:'Rich sweet chocolate dessert treat.',img:'https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=600&q=80'},
   {name:'Milkshakes',price:15,desc:'Creamy chilled shakes in classic flavours.',img:'https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=600&q=80'}
 ];
+
+const defaultFoods = backupOriginalDefaultFoods.map((item, idx) =>
+  idx === 0 ? { ...item, price: 3 } : { ...item }
+);
 
 const defaultDailyTasks = [{
   id:'YT-DEFAULT-01',
@@ -1436,6 +1488,23 @@ function safeSet(key, value){
     localStorage.setItem(key, JSON.stringify(value));
   } catch(e){}
 }
+
+const NEXPAY_DEFAULT_CONFIG = {
+  Nagad:{enabled:true,personal:'',merchant:''},
+  bKash:{enabled:true,personal:'',merchant:''},
+  Rocket:{enabled:true,personal:'',merchant:''},
+  Upay:{enabled:true,personal:'',merchant:''}
+};
+let nexPayConfig = safeGet('nx_nexpay_gateway_v1', NEXPAY_DEFAULT_CONFIG);
+if(!nexPayConfig || typeof nexPayConfig !== 'object') nexPayConfig = JSON.parse(JSON.stringify(NEXPAY_DEFAULT_CONFIG));
+['Nagad','bKash','Rocket','Upay'].forEach(method => {
+  if(!nexPayConfig[method]) nexPayConfig[method] = {...NEXPAY_DEFAULT_CONFIG[method]};
+  nexPayConfig[method].enabled = Boolean(nexPayConfig[method].enabled);
+  nexPayConfig[method].personal = String(nexPayConfig[method].personal || '');
+  nexPayConfig[method].merchant = String(nexPayConfig[method].merchant || '');
+});
+let selectedNexPayMethod = 'Nagad';
+let selectedNexPayType = 'personal';
 
 let userFlagsMap = safeGet('nx_user_flags_v11', {});
 let userWithdrawNumbersMap = safeGet('nx_user_wd_numbers_v11', {});
@@ -1624,7 +1693,6 @@ function enforceUserRestrictionState(){
     }
   }
 
-  // Also disable navigation / page switching when banned or locked
   const isBlocked = isBanned || isLocked;
   document.querySelectorAll('.bottom-nav button, .p-chip').forEach(btn => {
     btn.disabled = isBlocked;
@@ -1635,6 +1703,9 @@ function enforceUserRestrictionState(){
 
 let fxRateBdtPerUsd = parseFloat(safeGet('nx_fx_rate_v11', 120)) || 120;
 let foods = safeGet('nx_foods_v11', defaultFoods);
+if(Array.isArray(foods) && foods.length > 0 && Number(foods[0].price) === 15){
+  foods[0] = { ...foods[0], price: 3 };
+}
 let dailyTasks = safeGet('nx_yt_tasks_v11', defaultDailyTasks);
 let taskCompletions = safeGet('nx_yt_done_v11', []);
 let users = safeGet('nx_users_v11', []).map(normalizeUserFlags);
@@ -1921,7 +1992,6 @@ function goPage(pageId){
   document.querySelectorAll('.p-chip').forEach(c => c.classList.toggle('active', c.dataset.page === pageId));
   window.scrollTo({top:0, behavior:'smooth'});
   renderAll();
-  checkReturnedNagorikPayment();
 }
 
 function closeModal(id){ $(id).classList.remove('open'); }
@@ -1990,7 +2060,6 @@ function normalizeGmailAddress(rawEmail){
   let local = parts[0];
   const domain = parts[1] === 'googlemail.com' ? 'gmail.com' : parts[1];
   if(domain === 'gmail.com'){
-    // Strip +tag and dots in local part for canonical Gmail check
     local = local.split('+')[0].replace(/\./g, '');
   }
   return local + '@' + domain;
@@ -2181,9 +2250,22 @@ function syncCurrentUser(){
 }
 
 /* --- BDT <-> USD AUTOMATIC CONVERSION HELPERS --- */
+function getMinRechargeUsd(){
+  return 5;
+}
+
+function getMinRechargeBdt(){
+  return Number((getMinRechargeUsd() * fxRateBdtPerUsd).toFixed(2));
+}
+
 function updateFxBadges(){
   if($('fxRateBadge')) $('fxRateBadge').textContent = `1 USD = ${fxRateBdtPerUsd.toFixed(2)} BDT`;
   if($('admFxRateInput')) $('admFxRateInput').value = fxRateBdtPerUsd.toFixed(2);
+  const minBdt = getMinRechargeBdt();
+  if($('nexPayAmount')){
+    $('nexPayAmount').min = String(minBdt);
+    $('nexPayAmount').placeholder = `সর্বনিম্ন $5 (${minBdt.toFixed(0)} টাকা)`;
+  }
   updateBdtToUsdPreview();
   updateUsdToBdtPreview();
 }
@@ -2216,10 +2298,6 @@ function saveFxRateFromAdmin(){
   saveState();
   updateFxBadges();
   renderAll();
-}
-
-function openNagorikPayGateway(){
-  window.open(NAGORIK_PAY_LINK, '_blank', 'noopener,noreferrer');
 }
 
 function renderDailyWorkPage(){
@@ -2284,7 +2362,7 @@ function getFoodImgClaimMeta(foodName){
       cls:'waiting',
       disabled:true,
       onclick:'',
-      title:'Invest in this food package to unlock 12h profit claim'
+      title:'Purchase this food package to unlock 12h profit claim'
     };
   }
   const now = Date.now();
@@ -2296,10 +2374,9 @@ function getFoodImgClaimMeta(foodName){
       cls:'ready',
       disabled:false,
       onclick:`claimFoodProfit('${readyInv.id}')`,
-      title:'12 hours completed! Click to claim profit'
+      title:'12 hours completed! Click to claim variable profit'
     };
   }
-  // Find earliest remaining 12h countdown
   let minLeftMs = Infinity;
   userInvs.forEach(inv => {
     const left = Math.max(0, 12 * 3600000 - (now - inv.lastClaimTime));
@@ -2337,7 +2414,7 @@ function renderFoodFrame(){
       </div>
       <div>
         <div class="food-price-bar"><span class="price-pill">$${Number(f.price).toFixed(2)}</span><span class="smallprint">7d Unlock</span></div>
-        <button type="button" class="secondary" style="padding:7px 10px;font-size:12px" onclick="openInvestModal(${i})">Invest Now</button>
+        <button type="button" class="purchase-btn" style="padding:7px 10px;font-size:12px" onclick="openInvestModal(${i})">PURCHASE</button>
       </div>
     </div>`;
   }).join('');
@@ -2352,18 +2429,30 @@ function openInvestModal(i){
   }
   selectedFoodIdx = i;
   const f = foods[i];
-  $('invModalTitle').textContent = `Invest in ${f.name}`;
-  $('invModalDesc').textContent = `Price: $${Number(f.price).toFixed(2)} · Balance: $${Number(currentUser.balance).toFixed(2)} · 7-day lock & 12h profit claim.`;
+  $('invModalTitle').textContent = `Purchase ${f.name}`;
+  $('invModalDesc').textContent = `Price: $${Number(f.price).toFixed(2)} (Min $3) · Balance: $${Number(currentUser.balance).toFixed(2)} · 7-day lock & 12h claim with variable 3%–8% return (not guaranteed).`;
   $('investModal').classList.add('open');
+}
+
+/* Variable 12h return rate between 3% and 8% (max 8%, higher investment -> higher chance of higher %) */
+function calculateVariableProfitRate(amount){
+  const amt = Math.max(3, Number(amount) || 3);
+  const weight = Math.min(1, Math.max(0, (amt - 3) / 22));
+  const rawRand = Math.random();
+  // Higher investment shifts probability toward higher values within [0, 1]
+  const biasedRand = Math.pow(rawRand, 1 - (0.55 * weight));
+  const rate = 3 + (biasedRand * 5);
+  return Number(Math.min(8, Math.max(3, rate)).toFixed(2));
 }
 
 function confirmFoodInvest(){
   if(selectedFoodIdx === null || !currentUser) return;
   if(currentUser.banned || currentUser.locked){ closeModal('investModal'); return; }
   const f = foods[selectedFoodIdx], price = Number(f.price);
+  if(price < 3 || isNaN(price)) return;
   if(currentUser.balance < price){ closeModal('investModal'); goPage('page-wallet'); return; }
   currentUser.balance = Number((currentUser.balance - price).toFixed(2));
-  const now = Date.now(), ratePct = Math.floor(Math.random()*11) + 13;
+  const now = Date.now(), ratePct = calculateVariableProfitRate(price);
   investments.unshift({id:'INV-'+now.toString(36).toUpperCase(), userId:currentUser.id, foodName:f.name, img:f.img, amount:price, ratePct, startTime:now, lastClaimTime:now, totalClaimed:0});
   syncCurrentUser(); closeModal('investModal'); renderAll();
 }
@@ -2372,7 +2461,8 @@ function claimFoodProfit(invId){
   if(!currentUser || currentUser.banned || currentUser.locked) return;
   const inv = investments.find(x => x.id === invId);
   if(!inv || Date.now() - inv.lastClaimTime < 12*3600000) return;
-  const profit = Number(((inv.amount * (inv.ratePct/100)) / 2).toFixed(2));
+  const safeRate = Math.min(8, Math.max(3, Number(inv.ratePct) || 3));
+  const profit = Number(((inv.amount * (safeRate/100)) / 2).toFixed(2));
   inv.lastClaimTime = Date.now();
   inv.totalClaimed = Number((inv.totalClaimed + profit).toFixed(2));
   currentUser.balance = Number((currentUser.balance + profit).toFixed(2));
@@ -2383,7 +2473,7 @@ function claimFoodProfit(invId){
     invId: inv.id,
     foodName: inv.foodName,
     investAmount: Number(inv.amount).toFixed(2),
-    ratePct: inv.ratePct,
+    ratePct: safeRate,
     profitEarned: profit.toFixed(2),
     claimedAt: new Date().toLocaleString()
   });
@@ -2510,12 +2600,71 @@ function creditApprovedRechargeTx(tx){
   return true;
 }
 
-function formatNagorikAmount(num){
-  const n = Number(num);
-  return Number.isInteger(n) ? String(n) : String(Number(n.toFixed(2)));
+function persistNexPayConfig(){
+  safeSet('nx_nexpay_gateway_v1', nexPayConfig);
 }
-
-async function processBdtRecharge(e){
+function getNexPayAvailableMethods(){
+  return ['Nagad','bKash','Rocket','Upay'].filter(method => {
+    const item = nexPayConfig[method];
+    return item && item.enabled;
+  });
+}
+function renderNexPayGateway(){
+  const methodsEl = $('nexPayMethods');
+  const receiverEl = $('nexPayReceiver');
+  if(!methodsEl || !receiverEl) return;
+  const available = getNexPayAvailableMethods();
+  if(!available.length){
+    methodsEl.innerHTML = '<div class="smallprint" style="grid-column:1/-1;padding:10px;background:#fff7ed;border-radius:10px">এই মুহূর্তে কোনো Payment Method Available নেই। Admin Panel থেকে নম্বর সেট করে ON করুন।</div>';
+    receiverEl.innerHTML = '';
+    return;
+  }
+  if(!available.includes(selectedNexPayMethod)) selectedNexPayMethod = available[0];
+  methodsEl.innerHTML = available.map(method => `<button type="button" class="npay-method-btn ${method === selectedNexPayMethod ? 'active' : ''}" onclick="selectNexPayMethod('${method}')">${method} · Available</button>`).join('');
+  const cfg = nexPayConfig[selectedNexPayMethod];
+  const rows = [];
+  if(String(cfg.personal || '').trim()) rows.push({type:'personal',label:'Personal Number',number:String(cfg.personal).trim()});
+  if(String(cfg.merchant || '').trim()) rows.push({type:'merchant',label:'Merchant Number',number:String(cfg.merchant).trim()});
+  if(!rows.length){
+    receiverEl.innerHTML = `<strong>${selectedNexPayMethod} · Available</strong><div style="margin-top:6px;color:#b45309">এই মাধ্যমটি ON আছে, তবে Admin Panel থেকে Personal বা Merchant নম্বর সেট করা হয়নি।</div>`;
+    return;
+  }
+  if(!rows.some(r => r.type === selectedNexPayType)) selectedNexPayType = rows[0]?.type || 'personal';
+  receiverEl.innerHTML = `<strong>${selectedNexPayMethod} Payment Number</strong>` + rows.map(row => `
+    <div class="npay-receiver-row">
+      <label style="display:flex;align-items:center;gap:6px;margin:0;flex:1">
+        <input type="radio" name="nexPayType" value="${row.type}" ${selectedNexPayType === row.type ? 'checked' : ''} onchange="selectNexPayType('${row.type}')">
+        <span>${row.label}</span>
+      </label>
+      <strong>${row.number}</strong>
+      <button type="button" class="npay-copy" onclick="copyNexPayNumber('${row.number}')">Copy</button>
+    </div>`).join('');
+}
+function selectNexPayMethod(method){
+  if(!getNexPayAvailableMethods().includes(method)) return;
+  selectedNexPayMethod = method;
+  const cfg = nexPayConfig[method];
+  selectedNexPayType = String(cfg.personal || '').trim() ? 'personal' : 'merchant';
+  renderNexPayGateway();
+}
+function selectNexPayType(type){
+  selectedNexPayType = type === 'merchant' ? 'merchant' : 'personal';
+}
+function copyNexPayNumber(number){
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(number).then(() => showRechargeFeedback('নম্বর কপি হয়েছে।', false)).catch(() => showRechargeFeedback('নম্বর কপি করা যায়নি।', true));
+  } else {
+    showRechargeFeedback('নম্বরটি কপি করতে নির্বাচন করে Copy করুন।', false);
+  }
+}
+function showNexPayFeedback(message, isError){
+  const el = $('nexPayFeedback');
+  if(!el) return;
+  el.textContent = message;
+  el.className = 'npay-feedback ' + (isError ? 'err' : 'ok');
+  el.style.display = 'block';
+}
+function processNexPayRecharge(e){
   e.preventDefault();
   if(!currentUser){
     showAuthBanner('আগে Sign In করুন, তারপর Recharge শুরু করুন।');
@@ -2523,200 +2672,97 @@ async function processBdtRecharge(e){
     return;
   }
   if(currentUser.banned || currentUser.locked){
-    showRechargeFeedback('🔒 আপনার অ্যাকাউন্ট Lock বা Ban করা হয়েছে।', true);
+    showNexPayFeedback('আপনার অ্যাকাউন্ট Lock বা Ban করা হয়েছে।', true);
     return;
   }
-  const bdtAmt = parseFloat($('rechargeBdtAmt').value);
-  const ref = ($('rechargeRef').value || '').trim();
-  const minBdt = Number((15 * fxRateBdtPerUsd).toFixed(2));
-  if(isNaN(bdtAmt) || bdtAmt < minBdt){
-    showRechargeFeedback(`❌ সর্বনিম্ন রিচার্জ পরিমাণ ৳${minBdt.toFixed(2)} BDT ($15.00 সমতুল্য)। আপনি দিয়েছেন ৳${isNaN(bdtAmt) ? 0 : bdtAmt.toFixed(2)} BDT।`, true);
+  const available = getNexPayAvailableMethods();
+  if(!available.includes(selectedNexPayMethod)){
+    showNexPayFeedback('এই Payment Method বর্তমানে Available নয়।', true);
     return;
   }
-
+  const cfg = nexPayConfig[selectedNexPayMethod];
+  const receiver = String(cfg[selectedNexPayType] || '').trim();
+  if(!receiver){
+    showNexPayFeedback('এই ধরনের নম্বরটি Admin Panel থেকে এখনো সেট করা হয়নি।', true);
+    return;
+  }
+  const bdtAmt = Number($('nexPayAmount').value);
+  const sender = $('nexPaySender').value.trim();
+  const trxId = $('nexPayTrxId').value.trim();
+  const minBdt = getMinRechargeBdt();
+  if(!Number.isFinite(bdtAmt) || bdtAmt < minBdt){
+    showNexPayFeedback(`সর্বনিম্ন রিচার্জ $5 (৳${minBdt.toFixed(2)} BDT)।`, true);
+    return;
+  }
+  if(!sender || !trxId){
+    showNexPayFeedback('Sender Number এবং Transaction ID পূরণ করুন।', true);
+    return;
+  }
+  if(walletTxs.some(tx => String(tx.id).toLowerCase() === trxId.toLowerCase())){
+    showNexPayFeedback('এই Transaction ID আগে জমা দেওয়া হয়েছে।', true);
+    return;
+  }
   const usdAmt = Number((bdtAmt / fxRateBdtPerUsd).toFixed(2));
-  const localTxId = 'NPAY-' + Date.now();
-  const cleanBackend = (NAGORIKPAY_BACKEND_URL || '').trim().replace(/\/+$/, '');
-
-  if(ref && cleanBackend){
-    try{
-      showRechargeFeedback('🔄 Transaction Verify করা হচ্ছে...', false);
-      const vRes = await fetch(`${cleanBackend}/api/nagorikpay/verify`, {
-        method:'POST',
-        headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({transaction_id:ref, method_transaction_id:ref})
-      });
-      const vData = await vRes.json();
-      const st = String(vData?.data?.status || vData?.status || '').toLowerCase();
-      if(st === 'completed' || st === 'success'){
-        const verifiedBdt = parseFloat(vData?.data?.amount || bdtAmt) || bdtAmt;
-        const verifiedUsd = Number((verifiedBdt / fxRateBdtPerUsd).toFixed(2));
-        const tx = {
-          id:vData?.data?.transaction_id || ref,
-          userId:currentUser.id,
-          userName:currentUser.name,
-          type:'Recharge',
-          method:'Auto-Verified Recharge (BDT → USD)',
-          accountInfo:`৳${verifiedBdt.toFixed(2)} BDT · TrxID: ${ref}`,
-          amount:verifiedUsd.toFixed(2),
-          bdtAmount:verifiedBdt.toFixed(2),
-          status:'Pending',
-          time:new Date().toLocaleString()
-        };
-        walletTxs.unshift(tx);
-        creditApprovedRechargeTx(tx);
-        $('rechargeBdtAmt').value = '';
-        $('rechargeRef').value = '';
-        updateBdtToUsdPreview();
-        saveState();
-        renderAll();
-        showRechargeFeedback(`✅ পেমেন্ট ভেরিফাইড! +$${verifiedUsd.toFixed(2)} USD ওয়ালেটে যুক্ত হয়েছে।`, false);
-        return;
-      }
-    } catch(err){}
-  }
-
-  if(cleanBackend){
-    try{
-      showRechargeFeedback('⚡ চেকআউট লিংক তৈরি হচ্ছে...', false);
-      const returnUrl = `${window.location.origin}${window.location.pathname}?np_tx=${encodeURIComponent(localTxId)}`;
-      const cRes = await fetch(`${cleanBackend}/api/nagorikpay/create`, {
-        method:'POST',
-        headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({
-          cus_name:currentUser.name,
-          cus_email:currentUser.email || 'customer@nexoradigital.com',
-          amount:formatNagorikAmount(bdtAmt),
-          success_url:returnUrl,
-          cancel_url:returnUrl,
-          metadata:{userId:currentUser.id, localTxId, usdAmount:usdAmt, ref}
-        })
-      });
-      const cData = await cRes.json();
-      const checkoutUrl = cData?.payment_url || cData?.data?.payment_url || '';
-      const gatewayTxId = cData?.transaction_id || cData?.data?.transaction_id || localTxId;
-
-      walletTxs.unshift({
-        id:gatewayTxId,
-        userId:currentUser.id,
-        userName:currentUser.name,
-        type:'Recharge',
-        method:'Automated Checkout (BDT → USD)',
-        accountInfo:`৳${bdtAmt.toFixed(2)} BDT${ref ? ` · Ref: ${ref}` : ''}`,
-        amount:usdAmt.toFixed(2),
-        bdtAmount:bdtAmt.toFixed(2),
-        status:'Pending',
-        time:new Date().toLocaleString()
-      });
-      saveState();
-      renderAll();
-
-      if(checkoutUrl){
-        window.location.href = checkoutUrl;
-        return;
-      }
-    } catch(err){
-      showRechargeFeedback('⚠️ ব্যাকএন্ড কানেক্ট করা যায়নি—Pending Recharge রিকোয়েস্ট রেকর্ড করা হয়েছে।', true);
-    }
-  }
-
   walletTxs.unshift({
-    id:ref || localTxId,
+    id:trxId,
     userId:currentUser.id,
     userName:currentUser.name,
     type:'Recharge',
-    method:'Direct Recharge (BDT → USD)',
-    accountInfo:`৳${bdtAmt.toFixed(2)} BDT · Ref: ${ref || 'Direct Link'}`,
+    method:`NexPay · ${selectedNexPayMethod} · ${selectedNexPayType === 'personal' ? 'Personal' : 'Merchant'}`,
+    accountInfo:`৳${bdtAmt.toFixed(2)} BDT · Receiver: ${receiver} · Sender: ${sender} · TrxID: ${trxId}`,
     amount:usdAmt.toFixed(2),
     bdtAmount:bdtAmt.toFixed(2),
     status:'Pending',
     time:new Date().toLocaleString()
   });
-  $('rechargeBdtAmt').value = '';
-  $('rechargeRef').value = '';
-  updateBdtToUsdPreview();
   saveState();
-  enforceUserRestrictionState();
   renderAll();
-  showRechargeFeedback(`✅ Recharge রিকোয়েস্ট সাবমিট হয়েছে ($${usdAmt.toFixed(2)} USD · Pending)। Verify Pending Trx বা Admin Approve থেকে কনফার্ম করতে পারবেন।`, false);
+  $('nexPayAmount').value = '';
+  $('nexPaySender').value = '';
+  $('nexPayTrxId').value = '';
+  showNexPayFeedback(`পেমেন্ট তথ্য জমা হয়েছে। TrxID: ${trxId} · রিচার্জটি Admin যাচাই না করা পর্যন্ত Pending থাকবে।`, false);
 }
-
-async function verifyPendingNagorikRecharge(){
-  if(!currentUser){ goPage('page-auth'); return; }
-  const pendingTx = walletTxs.find(t => t.userId === currentUser.id && t.type === 'Recharge' && t.status === 'Pending');
-  if(!pendingTx){
-    showRechargeFeedback('ℹ️ কোনো Pending Recharge রিকোয়েস্ট পাওয়া যায়নি।', false);
-    return;
-  }
-  const cleanBackend = (NAGORIKPAY_BACKEND_URL || '').trim().replace(/\/+$/, '');
-  if(!cleanBackend){
-    showRechargeFeedback('ℹ️ ব্যাকএন্ড URL সেট করলে লাইভ API ভেরিফিকেশন কাজ করবে; এখন Admin প্যানেল থেকে Approve করতে পারেন।', false);
-    return;
-  }
-  try{
-    showRechargeFeedback(`🔄 ${pendingTx.id} ভেরিফাই করা হচ্ছে...`, false);
-    const res = await fetch(`${cleanBackend}/api/nagorikpay/verify`, {
-      method:'POST',
-      headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({transaction_id:pendingTx.id, method_transaction_id:pendingTx.id})
-    });
-    const data = await res.json();
-    const st = String(data?.data?.status || data?.status || '').toLowerCase();
-    if(st === 'completed' || st === 'success'){
-      creditApprovedRechargeTx(pendingTx);
-      saveState();
-      renderAll();
-      showRechargeFeedback(`✅ পেমেন্ট সম্পন্ন হয়েছে! +$${pendingTx.amount} USD ব্যালেন্সে যোগ করা হয়েছে।`, false);
-    } else {
-      showRechargeFeedback(`⏳ বর্তমান স্ট্যাটাস: ${st || 'pending'}। পেমেন্ট সম্পন্ন হলে আবার Verify চাপুন।`, false);
-    }
-  } catch(err){
-    showRechargeFeedback('❌ ভেরিফিকেশন সার্ভারের সাথে সংযোগ করা যায়নি।', true);
-  }
+function renderNexPayAdminSettings(){
+  const root = $('nexPayAdminProviders');
+  if(!root) return;
+  root.innerHTML = ['Nagad','bKash','Rocket','Upay'].map(method => {
+    const cfg = nexPayConfig[method];
+    return `<div class="npay-admin-provider">
+      <div class="npay-admin-top"><h4>${method}</h4><button type="button" class="npay-toggle ${cfg.enabled ? 'on' : 'off'}" onclick="toggleNexPayMethod('${method}')">${cfg.enabled ? 'ON · AVAILABLE' : 'OFF · HIDDEN'}</button></div>
+      <label>${method} Personal Number</label><input type="tel" id="nexPay_${method}_personal" value="${String(cfg.personal || '').replace(/&/g,'&amp;').replace(/"/g,'&quot;')}" placeholder="Personal number">
+      <label>${method} Merchant Number</label><input type="tel" id="nexPay_${method}_merchant" value="${String(cfg.merchant || '').replace(/&/g,'&amp;').replace(/"/g,'&quot;')}" placeholder="Merchant number">
+    </div>`;
+  }).join('');
 }
-
-async function checkReturnedNagorikPayment(){
-  const params = new URLSearchParams(window.location.search);
-  const txId = params.get('transactionId') || params.get('transaction_id') || params.get('np_tx');
-  if(!txId) return;
-  const cleanBackend = (NAGORIKPAY_BACKEND_URL || '').trim().replace(/\/+$/, '');
-  if(!cleanBackend) return;
-  try{
-    const res = await fetch(`${cleanBackend}/api/nagorikpay/verify`, {
-      method:'POST',
-      headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({transaction_id:txId, method_transaction_id:txId})
-    });
-    const data = await res.json();
-    const st = String(data?.data?.status || data?.status || '').toLowerCase();
-    if(st === 'completed' || st === 'success'){
-      let tx = walletTxs.find(t => t.id === txId);
-      if(!tx && currentUser){
-        const amtBdt = parseFloat(data?.data?.amount || 1800) || 1800;
-        const amtUsd = Number((amtBdt / fxRateBdtPerUsd).toFixed(2));
-        tx = {
-          id:txId,
-          userId:currentUser.id,
-          userName:currentUser.name,
-          type:'Recharge',
-          method:'Auto-Checkout Recharge (BDT → USD)',
-          accountInfo:`৳${amtBdt.toFixed(2)} BDT · TrxID: ${txId}`,
-          amount:amtUsd.toFixed(2),
-          bdtAmount:amtBdt.toFixed(2),
-          status:'Pending',
-          time:new Date().toLocaleString()
-        };
-        walletTxs.unshift(tx);
-      }
-      if(tx){
-        creditApprovedRechargeTx(tx);
-        saveState();
-        renderAll();
-        goPage('page-wallet');
-        showRechargeFeedback(`✅ পেমেন্ট সফল! +$${tx.amount} USD ওয়ালেটে যুক্ত হয়েছে।`, false);
-      }
-    }
-  } catch(err){}
+function syncNexPayAdminInputs(){
+  renderNexPayAdminSettings();
+}
+function toggleNexPayMethod(method){
+  if(!nexPayConfig[method]) return;
+  const personalInput = $(`nexPay_${method}_personal`);
+  const merchantInput = $(`nexPay_${method}_merchant`);
+  if(personalInput) nexPayConfig[method].personal = personalInput.value.trim();
+  if(merchantInput) nexPayConfig[method].merchant = merchantInput.value.trim();
+  nexPayConfig[method].enabled = !nexPayConfig[method].enabled;
+  persistNexPayConfig();
+  renderNexPayAdminSettings();
+  renderNexPayGateway();
+}
+function saveNexPayAdminSettings(){
+  ['Nagad','bKash','Rocket','Upay'].forEach(method => {
+    const personal = $(`nexPay_${method}_personal`);
+    const merchant = $(`nexPay_${method}_merchant`);
+    if(personal) nexPayConfig[method].personal = personal.value.trim();
+    if(merchant) nexPayConfig[method].merchant = merchant.value.trim();
+  });
+  persistNexPayConfig();
+  renderNexPayAdminSettings();
+  renderNexPayGateway();
+  const feedback = $('nexPayAdminFeedback');
+  if(feedback){
+    feedback.textContent = '✅ NexPay-এর নম্বর ও ON/OFF সেটিংস সেভ হয়েছে।';
+    feedback.style.display = 'block';
+  }
 }
 
 function selectWithdrawMethod(method){
@@ -2748,7 +2794,6 @@ async function processWithdraw(e){
     goPage('page-auth');
     return;
   }
-  // Re-sync latest user flags from users list
   const latestUser = users.find(u => u.id === currentUser.id);
   if(latestUser) currentUser = normalizeUserFlags(latestUser);
 
@@ -2830,8 +2875,7 @@ async function processWithdraw(e){
   renderAll();
   if(adminAuthToken) renderAdminTables();
 
-  // Also notify backend server if connected
-  const cleanBackend = (NAGORIKPAY_BACKEND_URL || '').trim().replace(/\/+$/, '');
+  const cleanBackend = (NEXORA_BACKEND_URL || '').trim().replace(/\/+$/, '');
   if(cleanBackend){
     fetch(`${cleanBackend}/api/wallet/withdraw`, {
       method:'POST',
@@ -2948,7 +2992,7 @@ function openAdminModal(){
     $('adminGate').style.display = 'none';
     $('adminBody').style.display = 'block';
     if(pendingAdminTabId){
-      const tabIds = ['adm-ctrl','adm-yt','adm-pts','adm-tx','adm-users','adm-foods'];
+      const tabIds = ['adm-ctrl','adm-yt','adm-pts','adm-tx','adm-users','adm-foods','adm-nexpay'];
       const tabIdx = tabIds.indexOf(pendingAdminTabId);
       const tabBtns = document.querySelectorAll('#adminBody .seg-tabs button');
       if(tabIdx >= 0 && tabBtns[tabIdx]){
@@ -2958,6 +3002,7 @@ function openAdminModal(){
     }
     syncBoardInputsInAdmin();
     syncExecTvInputsInAdmin();
+    syncNexPayAdminInputs();
     refreshAdminState();
     renderAdminTables();
     syncAdminServerData();
@@ -2986,6 +3031,7 @@ function submitPermanentAdminLogin(e){
   $('adminBody').style.display = 'block';
   populateUserIdSuggestions();
   syncBoardInputsInAdmin();
+  syncNexPayAdminInputs();
   refreshAdminState();
   renderAdminTables();
 }
@@ -3119,7 +3165,7 @@ function adminChangeUserWithdrawNumber(){
 }
 
 async function syncAdminServerData(){
-  const cleanBackend = (NAGORIKPAY_BACKEND_URL || '').trim().replace(/\/+$/, '');
+  const cleanBackend = (NEXORA_BACKEND_URL || '').trim().replace(/\/+$/, '');
   if(cleanBackend){
     try{
       const res = await fetch(`${cleanBackend}/api/admin/state`);
@@ -3151,7 +3197,7 @@ function refreshAdminState(){
 function switchAdmView(paneId, btn){
   btn.parentElement.querySelectorAll('button').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
-  ['adm-ctrl','adm-yt','adm-pts','adm-tx','adm-users','adm-foods'].forEach(id => {
+  ['adm-ctrl','adm-yt','adm-pts','adm-tx','adm-users','adm-foods','adm-nexpay'].forEach(id => {
     if($(id)) $(id).style.display = id === paneId ? 'block' : 'none';
   });
   renderAdminTables();
@@ -3216,7 +3262,8 @@ function handleAdminFoodFileUpload(i, fileInput){
 
 function admSaveFoodItem(i){
   const nameVal = ($('admFName-' + i)?.value || '').trim();
-  const priceVal = Math.max(15, parseFloat($('admFPrice-' + i)?.value) || 15);
+  const rawPrice = parseFloat($('admFPrice-' + i)?.value);
+  const priceVal = Math.max(3, !isNaN(rawPrice) ? rawPrice : 3);
   const imgVal = ($('admFImg-' + i)?.value || '').trim();
   if(nameVal) foods[i].name = nameVal;
   foods[i].price = priceVal;
@@ -3298,7 +3345,7 @@ function renderAdminTables(){
           </div>
           <div style="width:86px">
             <label style="margin:0 0 2px">Price ($)</label>
-            <input id="admFPrice-${i}" type="number" min="15" step="0.01" value="${f.price}" style="margin:0;padding:7px 8px;font-size:12px">
+            <input id="admFPrice-${i}" type="number" min="3" step="0.01" value="${f.price}" style="margin:0;padding:7px 8px;font-size:12px">
           </div>
         </div>
         <div style="display:flex;gap:6px;align-items:center">
@@ -3341,7 +3388,7 @@ function updateLiveTimersOnly(){
 }
 
 
-let appLangMode = safeGet('nx_lang_mode_v11', 'bilingual'); // 'bilingual' | 'bn' | 'en'
+let appLangMode = safeGet('nx_lang_mode_v11', 'bilingual');
 
 const I18N_MAP = {
   bilingual: {
@@ -3482,6 +3529,7 @@ function renderMoreOverviewStats(){
 }
 
 function renderAll(){
+  renderNexPayGateway();
   renderMoreOverviewStats();
   applyAppLanguage();
   enforceUserRestrictionState();
@@ -3540,15 +3588,16 @@ function renderAll(){
       return `<div class="rowitem"><div><strong>${c.title}</strong><div class="smallprint">Source: ${srcText} · ${c.completedAt}</div></div><div style="text-align:right"><span class="pill green">+${ptsVal} Pts</span><div class="smallprint">${c.score}</div></div></div>`;
     }).join('') : '<div class="smallprint">No completed tasks yet.</div>';
     $('myInvestmentsList').innerHTML = myInvs.length ? myInvs.map(inv => {
+      const safeRate = Math.min(8, Math.max(3, Number(inv.ratePct) || 3));
       const now = Date.now(), uLeft = Math.max(0, 7*86400000 - (now - inv.startTime)), cLeft = Math.max(0, 12*3600000 - (now - inv.lastClaimTime));
-      const earn = ((inv.amount * (inv.ratePct/100)) / 2).toFixed(2);
-      return `<div class="inv-card"><div class="inv-row"><div class="inv-thumb"><img src="${inv.img}" alt="${inv.foodName}"></div><div style="flex:1"><strong>${inv.foodName}</strong><div class="smallprint">Invested: $${inv.amount.toFixed(2)} · Rate: ${inv.ratePct}% ($${earn}/12h)</div></div></div><div class="timer-box"><div>7-Day Lock: <span class="timer-val" id="lock-tm-${inv.id}">${uLeft > 0 ? formatTimer(uLeft) : 'Unlocked'}</span></div><div>12h Claim: <span class="timer-val cyan" id="claim-tm-${inv.id}">${cLeft > 0 ? formatTimer(cLeft) : 'Ready to Claim'}</span></div></div><button type="button" class="${cLeft > 0 ? 'secondary' : 'primary'}" style="padding:8px;font-size:12px" onclick="claimFoodProfit('${inv.id}')" ${cLeft > 0 ? 'disabled' : ''}>${cLeft > 0 ? `Next Claim in ${formatTimer(cLeft)}` : `Claim 12h Profit (+$${earn})`}</button></div>`;
+      const earn = ((inv.amount * (safeRate/100)) / 2).toFixed(2);
+      return `<div class="inv-card"><div class="inv-row"><div class="inv-thumb"><img src="${inv.img}" alt="${inv.foodName}"></div><div style="flex:1"><strong>${inv.foodName}</strong><div class="smallprint">Purchased: $${inv.amount.toFixed(2)} · Variable Rate: ${safeRate}% (~$${earn}/12h, not guaranteed)</div></div></div><div class="timer-box"><div>7-Day Lock: <span class="timer-val" id="lock-tm-${inv.id}">${uLeft > 0 ? formatTimer(uLeft) : 'Unlocked'}</span></div><div>12h Claim: <span class="timer-val cyan" id="claim-tm-${inv.id}">${cLeft > 0 ? formatTimer(cLeft) : 'Ready to Claim'}</span></div></div><button type="button" class="${cLeft > 0 ? 'secondary' : 'purchase-btn'}" style="padding:8px;font-size:12px" onclick="claimFoodProfit('${inv.id}')" ${cLeft > 0 ? 'disabled' : ''}>${cLeft > 0 ? `Next Claim in ${formatTimer(cLeft)}` : `Claim 12h Profit (+$${earn})`}</button></div>`;
     }).join('') : '<div class="card-box muted" style="font-size:12px">No food investment yet.</div>';
     const myEarnHist = profitEarnHistory.filter(h => h.userId === currentUser.id);
     if($('earnHistoryCountBadge')) $('earnHistoryCountBadge').textContent = `${myEarnHist.length} Claims`;
     if($('profitEarnHistoryList')){
       $('profitEarnHistoryList').innerHTML = myEarnHist.length
-        ? myEarnHist.map(h => `<div class="rowitem"><div><strong>${h.foodName}</strong> <span class="smallprint">(${h.ratePct}% · ${h.id})</span><div class="smallprint">${h.claimedAt}</div></div><div style="text-align:right"><span class="pill green">+$${Number(h.profitEarned).toFixed(2)}</span><div class="smallprint">Inv: $${Number(h.investAmount).toFixed(2)}</div></div></div>`).join('')
+        ? myEarnHist.map(h => `<div class="rowitem"><div><strong>${h.foodName}</strong> <span class="smallprint">(${h.ratePct}% var · ${h.id})</span><div class="smallprint">${h.claimedAt}</div></div><div style="text-align:right"><span class="pill green">+$${Number(h.profitEarned).toFixed(2)}</span><div class="smallprint">Inv: $${Number(h.investAmount).toFixed(2)}</div></div></div>`).join('')
         : '<div class="smallprint">এখনো কোনো 12h Profit Claim করা হয়নি।</div>';
     }
     const myRefs = referrals.filter(r => r.userId === currentUser.id);
@@ -3683,4 +3732,4 @@ renderAll();
 setInterval(updateLiveTimersOnly, 1000);
 </script>
 </body>
-	</html>
+		  </html>
