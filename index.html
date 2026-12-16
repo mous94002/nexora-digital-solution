@@ -4154,8 +4154,9 @@ function applyAppLanguage(){
     'page-wallet': pack.pWallet,
     'page-more': pack.pMore
   };
-  document.querySelectorAll('.p-chip').forEach(c => {
-    if(chipMap[c.dataset.page]) c.textContent = chipMap[c.dataset.page];
+  document.querySelectorAll('.p-chip').forEach(btn => {
+    const pg = btn.dataset.page;
+    if(chipMap[pg]) btn.textContent = chipMap[pg];
   });
 
   const navMap = {
@@ -4167,317 +4168,42 @@ function applyAppLanguage(){
     'page-more': pack.navMore
   };
   document.querySelectorAll('.bottom-nav button').forEach(btn => {
-    const lbl = navMap[btn.dataset.page];
-    if(!lbl) return;
-    const textNode = Array.from(btn.childNodes).find(n => n.nodeType === Node.TEXT_NODE && n.nodeValue.trim().length > 0);
-    if(textNode) textNode.nodeValue = '\n    ' + lbl + '\n  ';
+    const pg = btn.dataset.page;
+    if(navMap[pg]){
+      const svg = btn.querySelector('svg');
+      btn.textContent = '';
+      if(svg) btn.appendChild(svg);
+      btn.appendChild(document.createTextNode('\n    ' + navMap[pg] + '\n  '));
+    }
   });
 
   translateTextNodesByLang(appLangMode);
 }
 
-
-function renderAll(){
-  settleExpiredMainBalanceHolds(Date.now());
-  enforceUserRestrictionState();
-  const isLoggedIn = Boolean(currentUser);
-  syncTopHeaderChipsVisibility(isLoggedIn);
-  updateDigitalClock();
-  updateFxBadges();
-  renderSpecialNoticeBoard();
-  renderNexPayGateway();
-
-  const balUsd = isLoggedIn ? Number(currentUser.balance || 0) : 0;
-  const profitUsd = isLoggedIn ? Number(currentUser.profitableBalance || 0) : 0;
-  const pts = isLoggedIn ? Number(currentUser.points || 0) : 0;
-  const balBdt = balUsd * fxRateBdtPerUsd;
-
-  if($('topBalChip')) $('topBalChip').textContent = `$${balUsd.toFixed(2)}`;
-  if($('topProfitChip')) $('topProfitChip').textContent = `Profit: $${profitUsd.toFixed(2)}`;
-  if($('topPtsChip')) $('topPtsChip').textContent = `${pts} Pts`;
-  if($('walletBalBig')) $('walletBalBig').textContent = `$${balUsd.toFixed(2)}`;
-  if($('walletBalBdtSub')) $('walletBalBdtSub').textContent = `≈ ৳${balBdt.toFixed(2)} BDT (Rate: 1 USD = ${fxRateBdtPerUsd.toFixed(2)} BDT)`;
-  if($('walletProfitBalBadge')) $('walletProfitBalBadge').textContent = `Profitable Balance: $${profitUsd.toFixed(2)}`;
-  if($('foodProfitBalPill')) $('foodProfitBalPill').textContent = `Profitable: $${profitUsd.toFixed(2)}`;
-  if($('wdAvailBalHint')){
-    const src = getActiveWithdrawSource();
-    $('wdAvailBalHint').textContent = `$${(src === 'profit' ? profitUsd : balUsd).toFixed(2)}`;
-  }
-  if($('wheelPtsDisplay')) $('wheelPtsDisplay').textContent = `${pts} Pts`;
-
-  if($('moreStatUsers')) $('moreStatUsers').textContent = String(users.length);
-  if($('moreStatInvs')) $('moreStatInvs').textContent = String(investments.length);
-  if($('moreStatPending')) $('moreStatPending').textContent = String(walletTxs.filter(t => t.status === 'Pending').length);
-  if($('moreStatFx')) $('moreStatFx').textContent = `৳${fxRateBdtPerUsd.toFixed(2)}`;
-
-  if($('authCardBox')) $('authCardBox').style.display = isLoggedIn ? 'none' : 'block';
-  if($('loggedProfileCard')) $('loggedProfileCard').style.display = isLoggedIn ? 'block' : 'none';
-
-  if(isLoggedIn){
-    if($('profileUserIdBadge')) $('profileUserIdBadge').textContent = `User ID: ${currentUser.id}`;
-    if($('loggedProfileDetails')){
-      $('loggedProfileDetails').innerHTML = `
-        <div style="font-size:17px;font-weight:900">${currentUser.name}</div>
-        <div class="smallprint">${currentUser.email || currentUser.contact || ''} ${currentUser.phone ? '· ' + currentUser.phone : ''}</div>
-        <div class="stat-grid-3">
-          <div class="stat-box"><small>Wallet USD</small><strong>$${balUsd.toFixed(2)}</strong></div>
-          <div class="stat-box green-box"><small>Profitable USD</small><strong>$${profitUsd.toFixed(2)}</strong></div>
-          <div class="stat-box cyan-box"><small>Gift Points</small><strong>${pts} Pts</strong></div>
-        </div>`;
-    }
-    if($('userVerificationDetailsBox')){
-      const statusText = getUserStatusSummary(currentUser);
-      const linkedDisplay = currentUser.linkedAccount
-        ? `${currentUser.linkedProvider || 'Account'}: ${currentUser.linkedAccount}`
-        : 'Direct Registered';
-      $('userVerificationDetailsBox').innerHTML = `
-        <div style="font-size:11px;font-weight:900;letter-spacing:.8px;text-transform:uppercase;color:var(--orange);margin-bottom:4px">Verified User Details</div>
-        <div class="verify-row"><span>Full Name</span><strong>${currentUser.name || '-'}</strong></div>
-        <div class="verify-row"><span>User ID</span><strong>${currentUser.id || '-'}</strong></div>
-        <div class="verify-row"><span>Email</span><strong>${currentUser.email || '-'}</strong></div>
-        <div class="verify-row"><span>Phone Number</span><strong>${currentUser.phone || '-'}</strong></div>
-        <div class="verify-row"><span>Linked Account</span><strong>${linkedDisplay}</strong></div>
-        <div class="verify-row"><span>Account Status</span><strong>${statusText}</strong></div>
-        <div class="verify-row"><span>Registered Date</span><strong>${currentUser.joinedAt || '-'}</strong></div>`;
-    }
-  }
-
-  renderDailyWorkPage();
-  renderFoodFrame();
-  renderGifts();
-  syncUserWithdrawNumberField();
-
-  if($('refCodeBox')) $('refCodeBox').value = isLoggedIn ? currentUser.refCode : 'NEX-LOGIN';
-  if($('refEarnedLabel')) $('refEarnedLabel').textContent = 'Referral Bonus: OFF';
-  if($('refHistoryMini')){
-    const myRefs = isLoggedIn ? referrals.filter(r => r.userId === currentUser.id) : [];
-    $('refHistoryMini').innerHTML = myRefs.length
-      ? myRefs.map(r => `<div class="rowitem"><span><strong>${r.friend}</strong> <small class="muted">(${r.date})</small></span><span class="pill">Referral</span></div>`).join('')
-      : '<div class="smallprint">No referrals added yet.</div>';
-  }
-
-  const myInvs = isLoggedIn ? investments.filter(x => x.userId === currentUser.id) : [];
-  if($('activeInvCountBadge')) $('activeInvCountBadge').textContent = `${myInvs.length} Active`;
-  if($('activeTimersMiniCount')) $('activeTimersMiniCount').textContent = `${myInvs.length} Active Timers`;
-
-  if($('myInvestmentsList')){
-    $('myInvestmentsList').innerHTML = myInvs.length ? myInvs.map(inv => {
-      const canClaim = (Date.now() - inv.lastClaimTime) >= TWELVE_HOURS_MS;
-      const isMainReturned = Boolean(inv.mainHoldReturned || (Date.now() >= (Number(inv.startTime || 0) + SEVEN_DAYS_MS)));
-      const perClaim = ((inv.amount * (inv.ratePct / 100)) / 2).toFixed(2);
-      return `<div class="inv-card"><div class="inv-row"><div class="inv-thumb"><img src="${inv.img}" alt="${inv.foodName}"></div><div style="flex:1"><div style="display:flex;justify-content:space-between;align-items:center"><strong>${inv.foodName}</strong><span class="pill green">${inv.ratePct}% / 24h</span></div><div class="smallprint">Capital: <b>$${Number(inv.amount).toFixed(2)}</b> · Claimed: <b>$${Number(inv.totalClaimed||0).toFixed(2)}</b></div><div class="smallprint">${isMainReturned ? '<span style="color:#126e4b;font-weight:800">✅ Main Capital Returned to Wallet</span>' : '<span style="color:#b45309;font-weight:800">🔒 Main Capital Held for 7 Days</span>'}</div></div></div><div class="timer-box"><div>7-Day Capital Return: <span class="timer-val" id="lock-tm-${inv.id}">${isMainReturned ? 'Unlocked (Returned to Main)' : formatTimer(SEVEN_DAYS_MS - (Date.now() - inv.startTime))}</span></div><div>Next 12h Profit Claim: <span class="timer-val cyan" id="claim-tm-${inv.id}">${canClaim ? 'Ready to Claim' : formatTimer(TWELVE_HOURS_MS - (Date.now() - inv.lastClaimTime))}</span></div></div><button type="button" class="${canClaim ? 'primary' : 'ghost'}" style="padding:9px;font-size:12px" ${canClaim ? '' : 'disabled'} onclick="claimFoodProfit('${inv.id}')">${canClaim ? `Claim 12h Profit (+$${perClaim})` : '12-Hour Profit Timer Running'}</button></div>`;
-    }).join('') : '<div class="card-box smallprint">No active food packages yet.</div>';
-  }
-
-  if($('workPageTimersList')){
-    $('workPageTimersList').innerHTML = myInvs.length ? myInvs.map(inv => `<div class="rowitem"><div><strong>${inv.foodName}</strong><div class="smallprint">$${Number(inv.amount).toFixed(2)} · ${inv.ratePct}% / 24h</div></div><span class="timer-val" id="work-tm-${inv.id}">${formatTimer(SEVEN_DAYS_MS - (Date.now() - inv.startTime))}</span></div>`).join('') : '<div class="smallprint">No running investment timers.</div>';
-  }
-
-  if($('profitEarnHistoryList')){
-    const myEarns = isLoggedIn ? profitEarnHistory.filter(h => h.userId === currentUser.id) : [];
-    if($('earnHistoryCountBadge')) $('earnHistoryCountBadge').textContent = `${myEarns.length} Claims`;
-    $('profitEarnHistoryList').innerHTML = myEarns.length
-      ? myEarns.slice(0, 20).map(h => `<div class="rowitem"><div><strong>${h.foodName}</strong> <span class="smallprint">(${h.ratePct}% / 24h · Capital $${h.investAmount})</span><div class="smallprint">${h.claimedAt}</div></div><span class="pill green">+$${h.profitEarned}</span></div>`).join('')
-      : '<div class="smallprint">No 12-hour profit claims recorded yet.</div>';
-  }
-
-  if($('dailyTaskHistoryList')){
-    const myDone = isLoggedIn ? taskCompletions.filter(c => c.userId === currentUser.id) : [];
-    $('dailyTaskHistoryList').innerHTML = myDone.length ? myDone.map(c => `<div class="rowitem"><div><strong>${c.title}</strong><div class="smallprint">${c.completedAt} · Score: ${c.score}</div></div><span class="pill green">+${c.bonusPts ?? 25} Pts</span></div>`).join('') : '<div class="smallprint">No completed daily tasks yet.</div>';
-  }
-
-  if($('giftOrdersList')){
-    const myGifts = isLoggedIn ? giftOrders.filter(g => g.userId === currentUser.id) : [];
-    $('giftOrdersList').innerHTML = myGifts.length ? myGifts.map(g => `<div class="rowitem"><div><strong>${g.giftName}</strong><div class="smallprint">To: ${g.receiver} (${g.phone}) · ${g.address}</div></div><span class="pill">${g.status}</span></div>`).join('') : '<div class="smallprint">No gift delivery orders yet.</div>';
-  }
-
-  if($('walletHistoryList')){
-    const myTxs = isLoggedIn ? walletTxs.filter(t => t.userId === currentUser.id) : [];
-    $('walletHistoryList').innerHTML = myTxs.length ? myTxs.map(t => `<div class="rowitem"><div><strong>${t.type} · $${t.amount}</strong>${t.bdtAmount ? ` <span class="pill cyan">৳${t.bdtAmount}</span>` : ''}<div class="smallprint">${t.method} · ${t.accountInfo || ''} · ${t.time}</div></div><span class="pill ${t.status === 'Approved' || t.status === 'Completed' ? 'green' : (t.status === 'Rejected' ? 'danger' : '')}">${t.status}</span></div>`).join('') : '<div class="smallprint">No wallet transactions yet.</div>';
-  }
-
-  if(adminAuthToken && $('adminBody') && $('adminBody').style.display !== 'none'){
-    refreshAdminState();
-    renderAdminTables();
-  }
-  updateLiveTimersOnly();
-  applyAppLanguage();
-}
-
-
-let execLiveChannels = safeGet('nx_exec_live_channels_v11', {
+/* --- EXECUTIVE LIVE BROADCAST & CH 2 MULTI-VIDEO PLAYLIST (MAX 5 PHONE VIDEOS) --- */
+const CH2_PLAYLIST_STORAGE_KEY = 'nx_exec_ch2_playlist_v1';
+let execLiveChannels = safeGet('nx_exec_live_channels_v1', {
   ch1: 'https://www.youtube.com/embed/aqz-KE-bpKQ?rel=0',
-  ch2: ''
+  ch2: 'https://www.youtube.com/embed/jfKfPfyJRdk?rel=0'
 });
-let execCh2Playlist = safeGet('nx_exec_ch2_playlist_v11', []);
+let execLiveEnabled = Boolean(safeGet('nx_exec_live_power_v1', true));
+let execActiveChannel = Number(safeGet('nx_exec_active_ch_v1', 1)) === 2 ? 2 : 1;
+let execCh2Playlist = safeGet(CH2_PLAYLIST_STORAGE_KEY, []);
 if(!Array.isArray(execCh2Playlist)) execCh2Playlist = [];
-let activeExecChannel = 1;
-let activeCh2Index = 0;
-let execLivePowerOn = safeGet('nx_exec_live_power_v11', true);
+let execCh2CurrentIndex = 0;
 
-function renderCh2AdminPlaylist(){
-  const listEl = $('admCh2PlaylistList');
-  const badgeEl = $('ch2CountBadge');
-  if(badgeEl){
-    badgeEl.textContent = `${execCh2Playlist.length} / 5 Videos`;
+function normalizeLiveStreamUrl(rawUrl){
+  const u = (rawUrl || '').trim();
+  if(!u) return '';
+  if(u.includes('youtube.com/watch') || u.includes('youtu.be/')){
+    return toYouTubeEmbed(u);
   }
-  if(!listEl) return;
-  if(!execCh2Playlist.length){
-    listEl.innerHTML = `<div class="smallprint" style="padding:6px 8px;background:rgba(15,23,42,.5);border-radius:8px">কোনো ভিডিও আপলোড করা নেই। সর্বোচ্চ ৫টি ভিডিও আপলোড করতে পারবেন।</div>`;
-    return;
-  }
-  listEl.innerHTML = execCh2Playlist.map((vid, idx) => `
-    <div class="ch2-vid-item">
-      <div style="display:flex;align-items:center;gap:8px;min-width:0;flex:1">
-        <span class="ch2-vid-badge">VID ${idx + 1}</span>
-        <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700">${vid.name || ('Video ' + (idx + 1))}</span>
-      </div>
-      <button type="button" class="admin-btn-reject" style="padding:4px 8px;font-size:10.5px;flex-shrink:0" onclick="removeCh2VideoItem(${idx})">Remove</button>
-    </div>
-  `).join('');
+  return u;
 }
 
-function handleAdminCh2VideoFilesSelect(inputEl){
-  const files = Array.from(inputEl?.files || []);
-  if(!files.length) return;
-  const remainingSlots = 5 - execCh2Playlist.length;
-  if(remainingSlots <= 0){
-    setAdminFeedback('execTvSaveFeedback', '❌ সর্বোচ্চ ৫টি ভিডিও যুক্ত করা যায়। নতুন ভিডিও দিতে আগে কোনোটি Remove করুন।', true);
-    inputEl.value = '';
-    return;
-  }
-  const accepted = files.slice(0, remainingSlots);
-  if(files.length > remainingSlots){
-    setAdminFeedback('execTvSaveFeedback', `⚠️ সর্বোচ্চ ৫টি ভিডিও রাখা যাবে। প্রথম ${remainingSlots}টি ভিডিও যুক্ত করা হচ্ছে।`, false);
-  }
-
-  let processed = 0;
-  accepted.forEach(file => {
-    const reader = new FileReader();
-    reader.onload = ev => {
-      execCh2Playlist.push({
-        id: 'CH2V-' + Date.now().toString(36) + '-' + Math.floor(Math.random() * 999),
-        name: file.name || 'Uploaded Video',
-        src: ev.target.result
-      });
-      processed++;
-      if(processed === accepted.length){
-        renderCh2AdminPlaylist();
-        inputEl.value = '';
-      }
-    };
-    reader.readAsDataURL(file);
-  });
-}
-
-function removeCh2VideoItem(idx){
-  if(idx < 0 || idx >= execCh2Playlist.length) return;
-  execCh2Playlist.splice(idx, 1);
-  if(activeCh2Index >= execCh2Playlist.length) activeCh2Index = 0;
-  renderCh2AdminPlaylist();
-}
-
-function clearAllCh2Videos(){
-  execCh2Playlist = [];
-  activeCh2Index = 0;
-  renderCh2AdminPlaylist();
-  setAdminFeedback('execTvSaveFeedback', '✅ CH 2-এর সব ভিডিও মুছে ফেলা হয়েছে।', false);
-}
-
-function saveCh2VideoPlaylist(){
-  try{
-    safeSet('nx_exec_ch2_playlist_v11', execCh2Playlist);
-    activeCh2Index = 0;
-    activeExecChannel = 2;
-    execLivePowerOn = true;
-    safeSet('nx_exec_live_power_v11', true);
-    renderCh2AdminPlaylist();
-    renderExecLivePlayer(2);
-    setAdminFeedback('execTvSaveFeedback', `✅ CH 2 প্লেলিস্ট (${execCh2Playlist.length}/5 ভিডিও) সেভ ও প্লে শুরু হয়েছে!`, false);
-  } catch(err){
-    setAdminFeedback('execTvSaveFeedback', '⚠️ ভিডিও সাইজ বড় হলে কিছু ব্রাউজারে লোকাল স্টোরেজে জায়গা কম হতে পারে, ছোট ভিডিও দিয়ে চেষ্টা করুন।', true);
-  }
-}
-
-function playNextCh2Video(){
-  if(!execCh2Playlist.length) return;
-  activeCh2Index = (activeCh2Index + 1) % execCh2Playlist.length;
-  if(activeExecChannel === 2){
-    renderExecLivePlayer(2);
-  }
-}
-
-function renderExecLivePlayer(chNum){
-  const mediaBody = $('execLiveMediaBody');
-  const labelEl = $('execLiveTvLabel');
-  const dotEl = $('execBroadcastDot');
-  const powerBtn = $('livePowerToggleBtn');
-  if(!mediaBody) return;
-
-  if(powerBtn){
-    powerBtn.textContent = execLivePowerOn ? 'LIVE: ON' : 'LIVE: OFF';
-    powerBtn.style.background = execLivePowerOn ? '#16a34a' : '#475569';
-    powerBtn.style.borderColor = execLivePowerOn ? '#4ade80' : '#94a3b8';
-  }
-  if(dotEl){
-    dotEl.style.background = execLivePowerOn ? '#ef4444' : '#64748b';
-    dotEl.style.boxShadow = execLivePowerOn ? '0 0 8px #ef4444' : 'none';
-  }
-
-  if(!execLivePowerOn){
-    if(labelEl) labelEl.textContent = 'LIVE BROADCAST · Stream Paused (OFF)';
-    mediaBody.innerHTML = `<div class="yt-frame-wrap" style="margin:0;border-color:#334155;background:#020617;display:grid;place-items:center"><div style="text-align:center;padding:12px"><div style="font-size:13px;font-weight:900;color:#fbbf24">⏸ Live Broadcast is OFF</div><div style="font-size:11px;color:#94a3b8;margin-top:4px">Turn LIVE ON to resume broadcast</div></div></div>`;
-    return;
-  }
-
-  if(chNum === 2){
-    if(labelEl){
-      labelEl.textContent = execCh2Playlist.length
-        ? `LIVE BROADCAST · CH 2 (${activeCh2Index + 1}/${execCh2Playlist.length})`
-        : 'LIVE BROADCAST · CH 2';
-    }
-    if(execCh2Playlist.length > 0){
-      const currentVid = execCh2Playlist[activeCh2Index] || execCh2Playlist[0];
-      mediaBody.innerHTML = `<div class="yt-frame-wrap" style="margin:0;border-color:#334155;background:#020617"><video id="execCh2VideoEl" src="${currentVid.src}" controls autoplay playsinline onended="playNextCh2Video()" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#020617"></video></div>`;
-    } else if(execLiveChannels.ch2){
-      const rawCh2 = execLiveChannels.ch2.trim();
-      if(rawCh2.startsWith('data:video') || /\.(mp4|webm|ogg)(\?.*)?$/i.test(rawCh2)){
-        mediaBody.innerHTML = `<div class="yt-frame-wrap" style="margin:0;border-color:#334155;background:#020617"><video src="${rawCh2}" controls autoplay playsinline style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#020617"></video></div>`;
-      } else {
-        mediaBody.innerHTML = `<div class="yt-frame-wrap" style="margin:0;border-color:#334155;background:#020617"><iframe id="execLiveTvFrame" src="${toYouTubeEmbed(rawCh2)}" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`;
-      }
-    } else {
-      mediaBody.innerHTML = `<div class="yt-frame-wrap" style="margin:0;border-color:#334155;background:#020617;display:grid;place-items:center"><div style="text-align:center;padding:12px"><div style="font-size:13px;font-weight:900;color:#38bdf8">CH 2 Playlist Empty</div><div style="font-size:11px;color:#94a3b8;margin-top:4px">Admin Panel → Notice & User থেকে ফোন থেকে সর্বোচ্চ ৫টি ভিডিও আপলোড করুন</div></div></div>`;
-    }
-  } else {
-    if(labelEl) labelEl.textContent = 'LIVE BROADCAST · CH 1 (YouTube Live)';
-    mediaBody.innerHTML = `<div class="yt-frame-wrap" style="margin:0;border-color:#334155;background:#020617"><iframe id="execLiveTvFrame" src="${toYouTubeEmbed(execLiveChannels.ch1 || 'https://www.youtube.com/embed/aqz-KE-bpKQ?rel=0')}" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`;
-  }
-}
-
-function toggleExecLivePower(){
-  execLivePowerOn = !execLivePowerOn;
-  safeSet('nx_exec_live_power_v11', execLivePowerOn);
-  renderExecLivePlayer(activeExecChannel);
-}
-
-function switchExecLiveTv(chNum, btnEl){
-  activeExecChannel = chNum === 2 ? 2 : 1;
-  execLivePowerOn = true;
-  safeSet('nx_exec_live_power_v11', true);
-  [$('tvBtnCh1'), $('tvBtnCh2')].forEach(b => {
-    if(!b) return;
-    b.style.background = '#1e293b';
-    b.style.borderColor = '#475569';
-    b.style.color = '#e2e8f0';
-  });
-  const activeBtn = btnEl || (activeExecChannel === 2 ? $('tvBtnCh2') : $('tvBtnCh1'));
-  if(activeBtn){
-    activeBtn.style.background = '#0284c7';
-    activeBtn.style.borderColor = '#38bdf8';
-    activeBtn.style.color = '#fff';
-  }
-  renderExecLivePlayer(activeExecChannel);
+function getCh2VideoLabel(item, idx){
+  if(item && item.title) return item.title;
+  return `Video #${idx + 1}`;
 }
 
 function syncExecTvInputsInAdmin(){
@@ -4485,19 +4211,529 @@ function syncExecTvInputsInAdmin(){
   renderCh2AdminPlaylist();
 }
 
-function saveExecLiveChannelsFromAdmin(){
-  const c1 = ($('admCh1UrlInput')?.value || '').trim();
-  if(c1) execLiveChannels.ch1 = c1;
-  safeSet('nx_exec_live_channels_v11', execLiveChannels);
-  switchExecLiveTv(1, $('tvBtnCh1'));
-  setAdminFeedback('execTvSaveFeedback', '✅ CH 1 Live Stream লিংক সেভ হয়েছে!', false);
+function renderCh2AdminPlaylist(){
+  const badge = $('ch2CountBadge');
+  const listEl = $('admCh2PlaylistList');
+  if(badge) badge.textContent = `${execCh2Playlist.length} / 5 Videos`;
+  if(!listEl) return;
+  if(!execCh2Playlist.length){
+    listEl.innerHTML = `<div class="smallprint" style="padding:7px 9px;border:1px dashed #475569;border-radius:8px;color:#94a3b8">এখনও CH 2-এর জন্য কোনো ভিডিও যুক্ত করা হয়নি। উপর থেকে সর্বোচ্চ ৫টি ভিডিও সিলেক্ট করুন।</div>`;
+    return;
+  }
+  listEl.innerHTML = execCh2Playlist.map((vid, idx) => `
+    <div class="ch2-vid-item">
+      <div style="display:flex;align-items:center;gap:7px;min-width:0;flex:1">
+        <span class="ch2-vid-badge">#${idx + 1}</span>
+        <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:750">${getCh2VideoLabel(vid, idx)}</span>
+      </div>
+      <div style="display:flex;gap:4px;flex-shrink:0">
+        ${idx > 0 ? `<button type="button" onclick="moveCh2Video(${idx}, -1)" style="background:#334155;color:#fff;border:0;border-radius:6px;padding:4px 7px;font-size:10px;font-weight:800" title="Move Up">↑</button>` : ''}
+        ${idx < execCh2Playlist.length - 1 ? `<button type="button" onclick="moveCh2Video(${idx}, 1)" style="background:#334155;color:#fff;border:0;border-radius:6px;padding:4px 7px;font-size:10px;font-weight:800" title="Move Down">↓</button>` : ''}
+        <button type="button" class="admin-btn-reject" style="padding:4px 8px;font-size:10px" onclick="removeCh2VideoItem(${idx})">Remove</button>
+      </div>
+    </div>
+  `).join('');
 }
 
-initWheelLabels();
+function handleAdminCh2VideoFilesSelect(inputEl){
+  const files = Array.from(inputEl.files || []);
+  if(!files.length) return;
+  const remainingSlots = 5 - execCh2Playlist.length;
+  if(remainingSlots <= 0){
+    setAdminFeedback('execTvSaveFeedback', '⚠️ সর্বোচ্চ ৫টি ভিডিও যুক্ত করা যাবে! নতুন ভিডিও দিতে আগে পুরনো ভিডিও Remove করুন।', true);
+    inputEl.value = '';
+    return;
+  }
+  const filesToLoad = files.slice(0, remainingSlots);
+  let loadedCount = 0;
+
+  filesToLoad.forEach(file => {
+    const reader = new FileReader();
+    reader.onload = ev => {
+      execCh2Playlist.push({
+        id: 'CH2V-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
+        title: file.name,
+        src: ev.target.result,
+        addedAt: new Date().toLocaleTimeString()
+      });
+      loadedCount++;
+      if(loadedCount === filesToLoad.length){
+        renderCh2AdminPlaylist();
+        const extraNote = files.length > remainingSlots ? ` (সর্বোচ্চ ৫টির সীমার কারণে প্রথম ${remainingSlots}টি নেওয়া হয়েছে)` : '';
+        setAdminFeedback('execTvSaveFeedback', `✅ ${loadedCount}টি ভিডিও লোড হয়েছে${extraNote}। এখন "Save & Play on CH 2" চাপুন।`, false);
+      }
+    };
+    reader.readAsDataURL(file);
+  });
+  inputEl.value = '';
+}
+
+function moveCh2Video(idx, dir){
+  const target = idx + dir;
+  if(target < 0 || target >= execCh2Playlist.length) return;
+  const temp = execCh2Playlist[idx];
+  execCh2Playlist[idx] = execCh2Playlist[target];
+  execCh2Playlist[target] = temp;
+  renderCh2AdminPlaylist();
+}
+
+function removeCh2VideoItem(idx){
+  execCh2Playlist.splice(idx, 1);
+  if(execCh2CurrentIndex >= execCh2Playlist.length) execCh2CurrentIndex = 0;
+  safeSet(CH2_PLAYLIST_STORAGE_KEY, execCh2Playlist);
+  renderCh2AdminPlaylist();
+  if(execActiveChannel === 2) applyExecLiveTvState();
+  setAdminFeedback('execTvSaveFeedback', '🗑️ ভিডিওটি রিমুভ করা হয়েছে।', false);
+}
+
+function clearAllCh2Videos(){
+  execCh2Playlist = [];
+  execCh2CurrentIndex = 0;
+  safeSet(CH2_PLAYLIST_STORAGE_KEY, execCh2Playlist);
+  renderCh2AdminPlaylist();
+  if(execActiveChannel === 2) applyExecLiveTvState();
+  setAdminFeedback('execTvSaveFeedback', '🗑️ CH 2-এর সব ভিডিও মুছে ফেলা হয়েছে।', false);
+}
+
+function saveCh2VideoPlaylist(){
+  safeSet(CH2_PLAYLIST_STORAGE_KEY, execCh2Playlist);
+  execCh2CurrentIndex = 0;
+  execActiveChannel = 2;
+  execLiveEnabled = true;
+  safeSet('nx_exec_active_ch_v1', 2);
+  safeSet('nx_exec_live_power_v1', true);
+  renderCh2AdminPlaylist();
+  applyExecLiveTvState();
+  setAdminFeedback('execTvSaveFeedback', `✅ CH 2 প্লেলিস্ট (${execCh2Playlist.length}টি ভিডিও) সেভ হয়েছে এবং ১-এর পর ১ চালু হয়েছে!`, false);
+}
+
+function saveExecLiveChannelsFromAdmin(){
+  const raw1 = $('admCh1UrlInput')?.value || '';
+  const norm1 = normalizeLiveStreamUrl(raw1);
+  if(norm1) execLiveChannels.ch1 = norm1;
+  safeSet('nx_exec_live_channels_v1', execLiveChannels);
+  applyExecLiveTvState();
+  setAdminFeedback('execTvSaveFeedback', '✅ CH 1 Live Stream লিংক সেভ হয়েছে।', false);
+}
+
+function toggleExecLivePower(){
+  execLiveEnabled = !execLiveEnabled;
+  safeSet('nx_exec_live_power_v1', execLiveEnabled);
+  applyExecLiveTvState();
+}
+
+function playNextCh2Video(){
+  if(!execCh2Playlist.length) return;
+  execCh2CurrentIndex = (execCh2CurrentIndex + 1) % execCh2Playlist.length;
+  renderCh2PlayerInsideExecutiveBox();
+}
+
+function selectSpecificCh2Index(idx){
+  if(idx < 0 || idx >= execCh2Playlist.length) return;
+  execCh2CurrentIndex = idx;
+  renderCh2PlayerInsideExecutiveBox();
+}
+
+function renderCh2PlayerInsideExecutiveBox(){
+  const mediaBody = $('execLiveMediaBody');
+  const label = $('execLiveTvLabel');
+  if(!mediaBody) return;
+
+  if(!execCh2Playlist.length){
+    if(label) label.textContent = 'LIVE BROADCAST · CH 2 (No Videos Uploaded)';
+    mediaBody.innerHTML = `
+      <div class="yt-frame-wrap" style="margin:0;border-color:#334155;background:#020617;display:grid;place-items:center;text-align:center;padding:16px">
+        <div>
+          <div style="font-size:24px;margin-bottom:4px">🎬</div>
+          <div style="font-size:12.5px;font-weight:850;color:#e2e8f0">CH 2 Playlist Empty</div>
+          <div style="font-size:11px;color:#94a3b8;margin-top:3px">Admin Panel → Notice &amp; User থেকে ফোন থেকে সর্বোচ্চ ৫টি ভিডিও আপলোড করুন।</div>
+        </div>
+      </div>`;
+    return;
+  }
+
+  if(execCh2CurrentIndex >= execCh2Playlist.length) execCh2CurrentIndex = 0;
+  const currentVid = execCh2Playlist[execCh2CurrentIndex];
+  const totalCount = execCh2Playlist.length;
+  if(label) label.textContent = `CH 2 PLAYLIST · Video ${execCh2CurrentIndex + 1} of ${totalCount}`;
+
+  mediaBody.innerHTML = `
+    <div class="yt-frame-wrap" style="margin:0;border-color:#334155;background:#020617">
+      <video id="execCh2HtmlVideo" src="${currentVid.src}" controls autoplay playsinline onended="playNextCh2Video()"></video>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-top:8px">
+      <div style="font-size:11px;color:#cbd5e1;font-weight:750;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:220px">
+        ▶ ${execCh2CurrentIndex + 1}/${totalCount}: ${getCh2VideoLabel(currentVid, execCh2CurrentIndex)}
+      </div>
+      <div style="display:flex;gap:4px;align-items:center">
+        ${execCh2Playlist.map((v, idx) => `
+          <button type="button" onclick="selectSpecificCh2Index(${idx})" style="padding:3px 8px;border-radius:6px;border:1px solid ${idx === execCh2CurrentIndex ? '#38bdf8' : '#475569'};background:${idx === execCh2CurrentIndex ? '#0284c7' : '#1e293b'};color:#fff;font-size:10px;font-weight:850">${idx + 1}</button>
+        `).join('')}
+        ${totalCount > 1 ? `<button type="button" onclick="playNextCh2Video()" style="padding:3px 8px;border-radius:6px;border:1px solid #fbbf24;background:#b45309;color:#fff;font-size:10px;font-weight:850">Next ⏭</button>` : ''}
+      </div>
+    </div>
+  `;
+}
+
+function applyExecLiveTvState(){
+  const mediaBody = $('execLiveMediaBody');
+  const label = $('execLiveTvLabel');
+  const powerBtn = $('livePowerToggleBtn');
+  const dot = $('execBroadcastDot');
+  const b1 = $('tvBtnCh1');
+  const b2 = $('tvBtnCh2');
+
+  if(powerBtn){
+    powerBtn.textContent = execLiveEnabled ? 'LIVE: ON' : 'LIVE: OFF';
+    powerBtn.style.background = execLiveEnabled ? '#16a34a' : '#475569';
+    powerBtn.style.borderColor = execLiveEnabled ? '#4ade80' : '#64748b';
+  }
+  if(dot){
+    dot.style.background = execLiveEnabled ? '#ef4444' : '#64748b';
+    dot.style.boxShadow = execLiveEnabled ? '0 0 8px #ef4444' : 'none';
+  }
+
+  if(b1){
+    b1.style.background = (execLiveEnabled && execActiveChannel === 1) ? '#0284c7' : '#1e293b';
+    b1.style.borderColor = (execLiveEnabled && execActiveChannel === 1) ? '#38bdf8' : '#475569';
+  }
+  if(b2){
+    b2.style.background = (execLiveEnabled && execActiveChannel === 2) ? '#0284c7' : '#1e293b';
+    b2.style.borderColor = (execLiveEnabled && execActiveChannel === 2) ? '#38bdf8' : '#475569';
+  }
+
+  if(!execLiveEnabled){
+    if(label) label.textContent = 'LIVE BROADCAST · OFF';
+    if(mediaBody){
+      mediaBody.innerHTML = `
+        <div class="yt-frame-wrap" style="margin:0;border-color:#334155;background:#020617;display:grid;place-items:center;text-align:center;padding:16px">
+          <div>
+            <div style="font-size:22px;margin-bottom:4px">📴</div>
+            <div style="font-size:12px;font-weight:850;color:#94a3b8">Live Broadcast is currently turned OFF</div>
+          </div>
+        </div>`;
+    }
+    return;
+  }
+
+  if(execActiveChannel === 2){
+    renderCh2PlayerInsideExecutiveBox();
+    return;
+  }
+
+  const targetSrc = execLiveChannels.ch1 || 'https://www.youtube.com/embed/aqz-KE-bpKQ?rel=0';
+  if(label) label.textContent = 'LIVE BROADCAST · YouTube Live (CH 1)';
+  if(mediaBody){
+    mediaBody.innerHTML = `
+      <div class="yt-frame-wrap" style="margin:0;border-color:#334155;background:#020617">
+        <iframe id="execLiveTvFrame" src="${targetSrc}" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>`;
+  }
+}
+
+function switchExecLiveTv(ch, btn){
+  execActiveChannel = ch === 2 ? 2 : 1;
+  execLiveEnabled = true;
+  safeSet('nx_exec_active_ch_v1', execActiveChannel);
+  safeSet('nx_exec_live_power_v1', true);
+  applyExecLiveTvState();
+}
+
+function renderAll(){
+  settleExpiredMainBalanceHolds(Date.now());
+  if(currentUser){
+    const latestFromUsers = users.find(u => u.id === currentUser.id);
+    if(latestFromUsers){
+      currentUser = normalizeUserFlags(latestFromUsers);
+    } else {
+      currentUser = normalizeUserFlags(currentUser);
+    }
+  }
+  enforceUserRestrictionState();
+  updateFxBadges();
+  applyExecLiveTvState();
+  renderSpecialNoticeBoard();
+
+  const balUsd = Number(currentUser?.balance || 0);
+  const profitUsd = Number(currentUser?.profitableBalance || 0);
+  const pts = Number(currentUser?.points || 0);
+  const balBdt = balUsd * fxRateBdtPerUsd;
+
+  syncTopHeaderChipsVisibility(Boolean(currentUser));
+
+  $('topBalChip').textContent = `$${balUsd.toFixed(2)}`;
+  if($('topProfitChip')) $('topProfitChip').textContent = `Profit: $${profitUsd.toFixed(2)}`;
+  if($('foodProfitBalPill')) $('foodProfitBalPill').textContent = `Profitable: $${profitUsd.toFixed(2)}`;
+  if($('walletProfitBalBadge')) $('walletProfitBalBadge').textContent = `Profitable Balance: $${profitUsd.toFixed(2)}`;
+  $('topPtsChip').textContent = `${pts} Pts`;
+  $('walletBalBig').textContent = `$${balUsd.toFixed(2)}`;
+  $('walletBalBdtSub').textContent = `≈ ৳${balBdt.toFixed(2)} BDT`;
+  updateWithdrawSourceHint();
+  if($('wheelPtsDisplay')) $('wheelPtsDisplay').textContent = `${pts} Pts`;
+  if($('refCodeBox')) $('refCodeBox').value = currentUser ? currentUser.refCode : 'Sign in to get Referral Code';
+
+  if($('moreStatUsers')) $('moreStatUsers').textContent = users.length;
+  if($('moreStatInvs')) $('moreStatInvs').textContent = investments.length;
+  if($('moreStatPending')) $('moreStatPending').textContent = walletTxs.filter(t => t.status === 'Pending').length + giftOrders.filter(g => g.status === 'Processing').length;
+  if($('moreStatFx')) $('moreStatFx').textContent = `৳${fxRateBdtPerUsd.toFixed(2)}`;
+
+  if(currentUser){
+    $('authCardBox').style.display = 'none';
+    $('loggedProfileCard').style.display = 'block';
+    const statusText = getUserStatusSummary(currentUser);
+    if($('profileStatusBadge')){
+      $('profileStatusBadge').textContent = (currentUser.banned || currentUser.locked || currentUser.withdrawLocked) ? statusText.toUpperCase() : 'VERIFIED · SIGNED IN';
+      $('profileStatusBadge').className = (currentUser.banned || currentUser.locked || currentUser.withdrawLocked) ? 'pill danger' : 'pill green';
+    }
+    $('profileUserIdBadge').textContent = `User ID: ${currentUser.id}`;
+
+    $('loggedProfileDetails').innerHTML = `
+      <div style="font-size:18px;font-weight:900">${currentUser.name}</div>
+      <div class="stat-grid-3">
+        <div class="stat-box"><small>Wallet (USD)</small><strong>$${balUsd.toFixed(2)}</strong></div>
+        <div class="stat-box green-box" onclick="openProfitBalanceWithdraw()" style="cursor:pointer" title="Click to Withdraw Profit Balance (Min $10)"><small>Profitable ↗</small><strong>$${profitUsd.toFixed(2)}</strong></div>
+        <div class="stat-box cyan-box"><small>Gift Points</small><strong>${pts} Pts</strong></div>
+      </div>`;
+
+    $('userVerificationDetailsBox').innerHTML = `
+      <div style="font-size:11px;font-weight:900;color:var(--orange);letter-spacing:.8px;margin-bottom:4px">USER VERIFICATION DETAILS</div>
+      <div class="verify-row"><span>User ID</span><strong>${currentUser.id}</strong></div>
+      <div class="verify-row"><span>Full Name</span><strong>${currentUser.name}</strong></div>
+      <div class="verify-row"><span>Email</span><strong>${currentUser.email || '-'}</strong></div>
+      <div class="verify-row"><span>Phone Number</span><strong>${currentUser.phone || '-'}</strong></div>
+      <div class="verify-row"><span>Account Status</span><strong>${statusText}</strong></div>
+      <div class="verify-row"><span>Linked Account</span><strong>${currentUser.linkedProvider ? `${currentUser.linkedProvider} (${currentUser.linkedAccount})` : 'Direct Registration'}</strong></div>
+      <div class="verify-row"><span>Personal Referral Code</span><strong>${currentUser.refCode}</strong></div>
+      <div class="verify-row"><span>Registered Date</span><strong>${currentUser.joinedAt || '-'}</strong></div>
+    `;
+  } else {
+    $('authCardBox').style.display = 'block';
+    $('loggedProfileCard').style.display = 'none';
+  }
+
+  renderDailyWorkPage(); renderFoodFrame(); renderGifts(); renderNexPayGateway(); syncUserWithdrawNumberField();
+
+  const myInvs = currentUser ? investments.filter(x => x.userId === currentUser.id) : [];
+  $('activeInvCountBadge').textContent = `${myInvs.length} Active`;
+  $('activeTimersMiniCount').textContent = `${myInvs.length} Active Timers`;
+
+  $('myInvestmentsList').innerHTML = myInvs.length ? myInvs.map(inv => {
+    const now = Date.now(), uLeft = Math.max(0, SEVEN_DAYS_MS - (now - inv.startTime)), cLeft = Math.max(0, TWELVE_HOURS_MS - (now - inv.lastClaimTime)), canClaim = cLeft === 0;
+    const rateDisplay = Math.min(8, Math.max(3, Number(inv.ratePct) || 3)).toFixed(2);
+    const claimAmt = ((inv.amount * (Number(rateDisplay)/100)) / 2).toFixed(2);
+    return `<div class="inv-card"><div class="inv-row"><div class="inv-thumb"><img src="${inv.img}"></div><div style="flex:1"><strong>${inv.foodName}</strong><div class="smallprint">Invested: $${inv.amount} (Held 7d) · Return: ${rateDisplay}%/24h</div></div><span class="pill green">+$${Number(inv.totalClaimed || 0).toFixed(2)}</span></div><div class="timer-box"><div style="display:flex;justify-content:space-between"><span>7d Capital Return:</span><span class="timer-val" id="lock-tm-${inv.id}">${uLeft > 0 ? formatTimer(uLeft) : 'Unlocked (Returned to Main)'}</span></div><div style="display:flex;justify-content:space-between"><span>12h Profit Claim:</span><span class="timer-val cyan" id="claim-tm-${inv.id}">${cLeft > 0 ? formatTimer(cLeft) : 'Ready to Claim'}</span></div></div><button type="button" class="${canClaim ? 'primary' : 'secondary'}" onclick="claimFoodProfit('${inv.id}')" ${canClaim ? '' : 'disabled'}>${canClaim ? `Claim +$${claimAmt} to Profitable` : '12h Timer Running'}</button></div>`;
+  }).join('') : '<div class="smallprint">No food investments yet.</div>';
+
+  const myProfitLogs = currentUser ? profitEarnHistory.filter(p => p.userId === currentUser.id) : [];
+  if($('earnHistoryCountBadge')) $('earnHistoryCountBadge').textContent = `${myProfitLogs.length} Claims`;
+  if($('profitEarnHistoryList')){
+    $('profitEarnHistoryList').innerHTML = myProfitLogs.length ? myProfitLogs.map(p => `
+      <div class="rowitem">
+        <div>
+          <strong>${p.foodName} <span style="color:#126e4b">(+$${p.profitEarned})</span></strong>
+          <div class="smallprint">Package: $${p.investAmount} · Rate: ${p.ratePct}%/24h · ${p.claimedAt}</div>
+        </div>
+        <span class="pill green">+$${p.profitEarned}</span>
+      </div>`).join('') : '<div class="smallprint">No profit claimed yet. Every 12h claim will be recorded here.</div>';
+  }
+
+  $('workPageTimersList').innerHTML = myInvs.length ? myInvs.map(inv => `<div class="rowitem"><div><strong>${inv.foodName} ($${inv.amount})</strong><div class="smallprint">7d Unlock Remaining</div></div><span class="timer-val" id="work-tm-${inv.id}">${formatTimer(Math.max(0, SEVEN_DAYS_MS - (Date.now()-inv.startTime)))}</span></div>`).join('') : '<div class="smallprint">No active timers.</div>';
+
+  const myDone = currentUser ? taskCompletions.filter(c => c.userId === currentUser.id) : [];
+  $('dailyTaskHistoryList').innerHTML = myDone.length ? myDone.map(c => `<div class="rowitem"><div><strong>${c.title}</strong><div class="smallprint">Score ${c.score} · ${c.completedAt}</div></div><span class="pill green">+${Number(c.bonusPts ?? 25)} Pts</span></div>`).join('') : '<div class="smallprint">No tasks completed yet.</div>';
+
+  const myRefs = currentUser ? referrals.filter(r => r.userId === currentUser.id) : [];
+  $('refHistoryMini').innerHTML = myRefs.length ? myRefs.map(r => `<div class="rowitem"><span>${r.friend}</span><span class="pill">Referred</span></div>`).join('') : '<div class="smallprint">No referrals recorded yet.</div>';
+
+  const myGifts = currentUser ? giftOrders.filter(g => g.userId === currentUser.id) : [];
+  $('giftOrdersList').innerHTML = myGifts.length ? myGifts.map(g => `<div class="rowitem"><div><strong>${g.giftName}</strong><div class="smallprint">${g.address}</div></div><span class="pill">${g.status}</span></div>`).join('') : '<div class="smallprint">No gift delivery orders yet.</div>';
+
+  const myTxs = currentUser ? walletTxs.filter(t => t.userId === currentUser.id) : [];
+  $('walletHistoryList').innerHTML = myTxs.length ? myTxs.map(t => `<div class="rowitem"><div><strong>${t.type} · $${t.amount}</strong><div class="smallprint">${t.accountInfo || t.method} · ${t.time}</div></div><span class="pill ${t.status==='Approved' || t.status==='Completed' ? 'green' : (t.status==='Rejected' ? 'danger' : '')}">${t.status}</span></div>`).join('') : '<div class="smallprint">No wallet history yet.</div>';
+
+  applyAppLanguage();
+}
+
 setupPwaManifest();
-renderAll();
-renderExecLivePlayer(1);
+initWheelLabels();
+updateDigitalClock();
 setInterval(updateLiveTimersOnly, 1000);
+renderAll();
+</script>
+
+<!-- PERMANENT STORAGE & AUTO-SYNC PATCH (WITHOUT CHANGING ANY SITE UI OR LOGIC) -->
+<script>
+(function(){
+  const DB_NAME = 'NEXORA_PERMANENT_DB_V1';
+  const STORE_NAME = 'state_store';
+  const SYNC_KEYS = [
+    'nx_user_flags_v11',
+    'nx_user_wd_numbers_v11',
+    'nx_fx_rate_v11',
+    'nx_foods_v11',
+    'nx_yt_tasks_v11',
+    'nx_yt_done_v11',
+    'nx_users_v11',
+    'nx_cur_user_v11',
+    'nx_invests_v11',
+    'nx_refs_v11',
+    'nx_wallet_v11',
+    'nx_gifts_v11',
+    'nx_profit_earn_history_v11',
+    'nx_local_adm_cfg_v11',
+    'nx_used_signup_v11',
+    'nx_nexpay_gateway_v1'
+  ];
+
+  function openPermDb(){
+    return new Promise((resolve, reject) => {
+      if(!('indexedDB' in window)) return reject(new Error('No IndexedDB'));
+      const req = indexedDB.open(DB_NAME, 1);
+      req.onupgradeneeded = () => {
+        const db = req.result;
+        if(!db.objectStoreNames.contains(STORE_NAME)){
+          db.createObjectStore(STORE_NAME, { keyPath: 'k' });
+        }
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+  }
+
+  async function idbPut(key, val){
+    try{
+      const db = await openPermDb();
+      const tx = db.transaction(STORE_NAME, 'readwrite');
+      tx.objectStore(STORE_NAME).put({ k: key, v: val, updatedAt: Date.now() });
+    } catch(e){}
+  }
+
+  async function idbGetAll(){
+    try{
+      const db = await openPermDb();
+      return await new Promise(resolve => {
+        const tx = db.transaction(STORE_NAME, 'readonly');
+        const req = tx.objectStore(STORE_NAME).getAll();
+        req.onsuccess = () => {
+          const map = {};
+          (req.result || []).forEach(row => { map[row.k] = row.v; });
+          resolve(map);
+        };
+        req.onerror = () => resolve({});
+      });
+    } catch(e){
+      return {};
+    }
+  }
+
+  function collectAllAppState(){
+    const payload = {};
+    SYNC_KEYS.forEach(k => {
+      try{
+        const raw = localStorage.getItem(k);
+        if(raw !== null) payload[k] = JSON.parse(raw);
+      } catch(e){}
+    });
+    return payload;
+  }
+
+  async function pushStateToBackend(){
+    const baseUrl = (typeof NEXORA_BACKEND_URL === 'string' ? NEXORA_BACKEND_URL : '').trim().replace(/\/+$/, '');
+    if(!baseUrl) return;
+    try{
+      await fetch(`${baseUrl}/api/nexora/perm-state`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ state: collectAllAppState(), sentAt: Date.now() }),
+        keepalive: true
+      });
+    } catch(e){}
+  }
+
+  let pushTimer = null;
+  function scheduleBackendPush(){
+    clearTimeout(pushTimer);
+    pushTimer = setTimeout(pushStateToBackend, 400);
+  }
+
+  if(typeof window.safeSet === 'function'){
+    const origSafeSet = window.safeSet;
+    window.safeSet = function(key, value){
+      origSafeSet(key, value);
+      if(SYNC_KEYS.includes(key)){
+        idbPut(key, value);
+        scheduleBackendPush();
+      }
+    };
+  }
+
+  // Backup existing local data immediately into IndexedDB on load
+  SYNC_KEYS.forEach(k => {
+    try{
+      const raw = localStorage.getItem(k);
+      if(raw !== null) idbPut(k, JSON.parse(raw));
+    } catch(e){}
+  });
+
+  async function hydratePermanentStateOnBoot(){
+    const idbMap = await idbGetAll();
+    let restoredAny = false;
+
+    SYNC_KEYS.forEach(k => {
+      const hasLocal = localStorage.getItem(k) !== null;
+      if(!hasLocal && Object.prototype.hasOwnProperty.call(idbMap, k) && idbMap[k] !== undefined){
+        try{
+          localStorage.setItem(k, JSON.stringify(idbMap[k]));
+          restoredAny = true;
+        } catch(e){}
+      }
+    });
+
+    const baseUrl = (typeof NEXORA_BACKEND_URL === 'string' ? NEXORA_BACKEND_URL : '').trim().replace(/\/+$/, '');
+    if(baseUrl){
+      try{
+        const res = await fetch(`${baseUrl}/api/nexora/perm-state`);
+        if(res.ok){
+          const data = await res.json();
+          const srvState = data && data.state;
+          if(srvState && typeof srvState === 'object'){
+            const srvUsers = Array.isArray(srvState.nx_users_v11) ? srvState.nx_users_v11 : [];
+            let localUsers = [];
+            try{ localUsers = JSON.parse(localStorage.getItem('nx_users_v11') || '[]'); } catch(e){}
+
+            if(srvUsers.length > localUsers.length || (srvUsers.length > 0 && localUsers.length === 0)){
+              SYNC_KEYS.forEach(k => {
+                if(Object.prototype.hasOwnProperty.call(srvState, k) && srvState[k] !== undefined){
+                  try{
+                    localStorage.setItem(k, JSON.stringify(srvState[k]));
+                    idbPut(k, srvState[k]);
+                    restoredAny = true;
+                  } catch(e){}
+                }
+              });
+            } else if(localUsers.length > srvUsers.length){
+              scheduleBackendPush();
+            }
+          }
+        }
+      } catch(e){}
+    }
+
+    if(restoredAny){
+      location.reload();
+    }
+  }
+
+  window.addEventListener('beforeunload', () => {
+    pushStateToBackend();
+  });
+
+  if(document.readyState === 'complete'){
+    hydratePermanentStateOnBoot();
+  } else {
+    window.addEventListener('load', hydratePermanentStateOnBoot);
+  }
+})();
 </script>
 </body>
 </html>
