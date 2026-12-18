@@ -433,7 +433,7 @@ label{font-size:11px;font-weight:800;color:#5a5047;display:block}
 }
 .gift-card h5{margin:7px 0 3px;font-size:12px;font-weight:900}
 
-/* Wallet Method Grid */
+/* Wallet Method Grid (Updated for PayPal & Payoneer) */
 .method-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:6px 0 12px}
 .m-opt{
   border:1.5px solid var(--line);border-radius:10px;padding:8px 6px;
@@ -573,8 +573,8 @@ th{background:#fff8ef}
 .npay-method-btn.active{border-color:#ff6b1a;background:#fff1e3;color:#b84e0d;box-shadow:0 3px 10px rgba(255,107,26,.14)}
 .npay-receiver{background:#fff7ed;border:1px dashed #f4bc7c;border-radius:12px;padding:10px;margin:8px 0;font-size:12px;color:#4a3f35}
 .npay-receiver-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #f0d9bc}
-.npay-receiver-row:last-child{border-bottom:0}.npay-receiver-row strong{font-size:13px;overflow-wrap:anywhere}
-.npay-copy{border:0;border-radius:7px;background:#1f1b16;color:#fff;padding:6px 9px;font-size:10px;font-weight:850}
+.npay-receiver-row:last-child{border-bottom:0}.npay-receiver-row strong{font-size:12.5px;overflow-wrap:anywhere}
+.npay-copy{border:0;border-radius:7px;background:#1f1b16;color:#fff;padding:6px 9px;font-size:10px;font-weight:850;flex-shrink:0}
 .npay-form label{display:block;font-size:11.5px;font-weight:850;color:#4a3f35;margin:9px 0 5px}
 .npay-form input{width:100%;padding:11px;border:1.5px solid #f0d9bc;border-radius:10px;background:#fffdf9;font-size:13px}
 .npay-submit{width:100%;border:0;border-radius:11px;padding:12px;background:linear-gradient(100deg,#ff6b1a,#ff8a00);color:#fff;font-size:13px;font-weight:900;margin-top:12px}
@@ -933,15 +933,15 @@ th{background:#fff8ef}
             <div><strong>NexPay Gateway</strong><small>NEXORA DIGITAL SOLUTION · Instant Automated Deposit</small></div>
             <span class="npay-status">INSTANT CREDIT</span>
           </div>
-          <p class="npay-help">আপনার পছন্দের পেমেন্ট মাধ্যম নির্বাচন করে নির্ধারিত নম্বরে অর্থ পাঠান এবং সঠিক তথ্য দিয়ে দ্রুত ও নিরাপদে রিচার্জ সম্পন্ন করুন।</p>
+          <p class="npay-help">আপনার পছন্দের পেমেন্ট মাধ্যম নির্বাচন করে নির্ধারিত নম্বরে বা অ্যাড্রেসে অর্থ পাঠান এবং সঠিক তথ্য দিয়ে দ্রুত ও নিরাপদে রিচার্জ সম্পন্ন করুন।</p>
           <div id="nexPayMethods" class="npay-methods"></div>
           <div id="nexPayReceiver" class="npay-receiver"></div>
           <form onsubmit="processNexPayRecharge(event)" class="npay-form">
             <label>Payment Amount (BDT)</label>
             <input type="number" id="nexPayAmount" min="600" step="0.01" placeholder="সর্বনিম্ন $5 (600 টাকা)" required>
-            <label>যে মোবাইল নম্বর থেকে পেমেন্ট করেছেন</label>
-            <input type="tel" id="nexPaySender" placeholder="01XXXXXXXXX" required>
-            <label>Transaction ID (TrxID)</label>
+            <label>যে মোবাইল নম্বর / ওয়ালেট থেকে পেমেন্ট করেছেন</label>
+            <input type="text" id="nexPaySender" placeholder="01XXXXXXXXX or Binance/Wallet ID" required>
+            <label>Transaction ID (TrxID / TxHash)</label>
             <input type="text" id="nexPayTrxId" placeholder="পেমেন্ট কনফার্মেশনের TrxID লিখুন" required>
             <button type="submit" class="npay-submit">পেমেন্ট সম্পন্ন করুন</button>
           </form>
@@ -950,7 +950,7 @@ th{background:#fff8ef}
         </div>
       </div>
 
-      <!-- AUTO USD TO BDT WITHDRAW -->
+      <!-- AUTO USD TO BDT & INTERNATIONAL WITHDRAW -->
       <div id="wallet-withdraw" style="display:none">
         <div id="wdLockWarning" style="display:none;background:#fee2e2;border:1px solid #fca5a5;color:#991b1b;padding:9px 11px;border-radius:10px;font-size:12px;font-weight:800;margin-bottom:10px">
           🔒 আপনার অ্যাকাউন্টে Withdraw Lock (WD Lock) চালু আছে।
@@ -970,13 +970,23 @@ th{background:#fff8ef}
             <div class="m-opt" data-wm="bKash" onclick="selectWithdrawMethod('bKash')">bKash</div>
             <div class="m-opt" data-wm="Rocket" onclick="selectWithdrawMethod('Rocket')">Rocket</div>
             <div class="m-opt" data-wm="Upay" onclick="selectWithdrawMethod('Upay')">Upay</div>
-            <div class="m-opt" data-wm="Bank" onclick="selectWithdrawMethod('Bank')" style="grid-column:span 2">Bank Transfer</div>
+            <div class="m-opt" data-wm="PayPal" onclick="selectWithdrawMethod('PayPal')">PayPal</div>
+            <div class="m-opt" data-wm="Payoneer" onclick="selectWithdrawMethod('Payoneer')">Payoneer</div>
+            <div class="m-opt" data-wm="Bank" onclick="selectWithdrawMethod('Bank')" style="grid-column:span 3">Bank Transfer</div>
           </div>
+
           <div id="mfsFieldsWrap">
             <label id="mfsLabel">Nagad Account Number</label>
             <input type="tel" id="mfsNumberInput" placeholder="01XXXXXXXXX">
             <div id="mfsPermanentNote" style="display:none;font-size:11px;font-weight:750;color:#b45309;background:#fffbeb;border:1px solid #fde68a;padding:7px 9px;border-radius:9px;margin:-4px 0 10px"></div>
           </div>
+
+          <div id="emailWdFieldsWrap" style="display:none">
+            <label id="emailWdLabel">PayPal Email Address</label>
+            <input type="email" id="emailWdInput" placeholder="yourname@example.com">
+            <div id="emailWdPermanentNote" style="display:none;font-size:11px;font-weight:750;color:#b45309;background:#fffbeb;border:1px solid #fde68a;padding:7px 9px;border-radius:9px;margin:-4px 0 10px"></div>
+          </div>
+
           <div id="bankFieldsWrap" style="display:none">
             <label>Account Holder Name</label>
             <input type="text" id="bankHolderName" placeholder="Full Name on Bank Account">
@@ -1201,7 +1211,6 @@ th{background:#fff8ef}
 
     <div id="socialBindError" style="display:none;background:#fee2e2;border:1px solid #fca5a5;color:#991b1b;padding:8px 10px;border-radius:9px;font-size:11.5px;font-weight:800;margin-bottom:10px"></div>
 
-    <!-- STEP A: GOOGLE EMAIL + PASSWORD + CONFIRM PASSWORD (OR FACEBOOK BIND) -->
     <form id="socialStep1Form" onsubmit="handleSocialBindSubmit(event)">
       <div id="sbNameWrap" style="display:none">
         <label>Full Name</label>
@@ -1228,7 +1237,6 @@ th{background:#fff8ef}
       </div>
     </form>
 
-    <!-- STEP B: OTP CONFIRMATION BOX (SHOWN AFTER CONFIRM PASSWORD FOR GOOGLE) -->
     <div id="socialOtpStepBox" class="otp-verify-card" style="display:none">
       <div style="font-size:11px;font-weight:900;color:#0e7490;letter-spacing:.6px;text-transform:uppercase">Gmail OTP Verification</div>
       <div style="font-size:12.5px;color:#1f1b16;margin:4px 0 8px;line-height:1.45" id="otpSentNoticeText">
@@ -1344,7 +1352,6 @@ th{background:#fff8ef}
           </div>
           <datalist id="userIdSuggestions"></datalist>
 
-          <!-- Live Tracked User Preview Box -->
           <div id="trackedUserPreviewBox" style="background:rgba(15,23,42,.75);border:1px solid #475569;border-radius:10px;padding:9px 11px;margin:8px 0 10px;font-size:11.5px;color:#e2e8f0">
             <span style="color:#94a3b8">নির্দিষ্ট ইউজার ট্র্যাক করতে উপরে ID/নাম লিখুন বা Pick User থেকে সিলেক্ট করুন।</span>
           </div>
@@ -1369,17 +1376,19 @@ th{background:#fff8ef}
             <button type="button" class="admin-btn-gold" style="width:100%;padding:10px 14px;border-radius:10px;border:0;font-size:12px" onclick="adminMoveUserProfitToMain()">Move Profit to Main Balance</button>
           </div>
 
-          <label style="margin-top:10px">Change User Permanent Withdraw Number (Admin Only)</label>
+          <label style="margin-top:10px">Change User Permanent Withdraw Number / Email (Admin Only)</label>
           <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
-            <select id="admWdMethodSelect" style="margin:0;width:110px;padding:10px 8px;font-size:12px">
+            <select id="admWdMethodSelect" style="margin:0;width:115px;padding:10px 8px;font-size:12px">
               <option value="Nagad">Nagad</option>
               <option value="bKash">bKash</option>
               <option value="Rocket">Rocket</option>
               <option value="Upay">Upay</option>
+              <option value="PayPal">PayPal</option>
+              <option value="Payoneer">Payoneer</option>
               <option value="Bank">Bank</option>
             </select>
-            <input type="tel" id="admWdNewNumberInput" placeholder="01XXXXXXXXX" style="margin:0;flex:1;min-width:130px">
-            <button type="button" class="admin-btn-indigo" style="padding:10px 12px;border-radius:10px;border:0;white-space:nowrap;font-size:11.5px" onclick="adminChangeUserWithdrawNumber()">Update Number</button>
+            <input type="text" id="admWdNewNumberInput" placeholder="01XXXXXXXXX or email@domain.com" style="margin:0;flex:1;min-width:130px">
+            <button type="button" class="admin-btn-indigo" style="padding:10px 12px;border-radius:10px;border:0;white-space:nowrap;font-size:11.5px" onclick="adminChangeUserWithdrawNumber()">Update</button>
           </div>
           <div id="userActionFeedback" class="admin-feedback"></div>
         </div>
@@ -1459,7 +1468,7 @@ th{background:#fff8ef}
       <div id="adm-nexpay" style="display:none">
         <div class="admin-box">
           <h4 style="margin:0 0 5px;color:#fbbf24">NexPay Gateway · Payment Settings</h4>
-          <div class="smallprint" style="margin-bottom:10px">প্রতিটি মাধ্যম ON করলে Wallet-এর Payment Section-এ Available দেখাবে। OFF করলে মাধ্যমটি আর দেখা যাবে না। Personal ও Merchant নম্বর আলাদাভাবে পরিবর্তন করুন।</div>
+          <div class="smallprint" style="margin-bottom:10px">প্রতিটি মাধ্যম (Nagad, bKash, Rocket, Upay, Binance ID &amp; TRC-20) ON/OFF করুন এবং নম্বর/ID/Address পরিবর্তন করে Save চাপুন।</div>
           <div id="nexPayAdminProviders"></div>
           <button type="button" class="admin-btn-gold" style="width:100%;padding:10px;border:0;border-radius:10px;margin-top:8px" onclick="saveNexPayAdminSettings()">Save NexPay Settings</button>
           <div id="nexPayAdminFeedback" class="admin-feedback"></div>
@@ -1477,8 +1486,8 @@ const TWELVE_HOURS_MS = 12 * 60 * 60 * 1000;
 const MIN_PROFIT_WITHDRAW_USD = 10.00;
 const MIN_WALLET_WITHDRAW_USD = 5.00;
 
-const backupOriginalDefaultFoods = [
-  {name:'Gourmet Burger',price:15,desc:'Juicy layered burger with melted cheese.',img:'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80'},
+const defaultFoods = [
+  {name:'Gourmet Burger',price:3,desc:'Juicy layered burger with melted cheese.',img:'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80'},
   {name:'Premium Meat Box',price:22,desc:'Loaded meat, sides & signature sauces.',img:'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80'},
   {name:'Sub Sandwich',price:18,desc:'Fresh bread, crisp veggies & tender filling.',img:'https://images.unsplash.com/photo-1509722747041-616f39b57569?auto=format&fit=crop&w=600&q=80'},
   {name:'Chicken Wings',price:20,desc:'Crispy wings coated in smoky rich glaze.',img:'https://images.unsplash.com/photo-1527477396000-e27163b481c2?auto=format&fit=crop&w=600&q=80'},
@@ -1491,10 +1500,6 @@ const backupOriginalDefaultFoods = [
   {name:'Desserts',price:15,desc:'Rich sweet chocolate dessert treat.',img:'https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=600&q=80'},
   {name:'Milkshakes',price:15,desc:'Creamy chilled shakes in classic flavours.',img:'https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=600&q=80'}
 ];
-
-const defaultFoods = backupOriginalDefaultFoods.map((item, idx) =>
-  idx === 0 ? { ...item, price: 3 } : { ...item }
-);
 
 const defaultDailyTasks = [{
   id:'YT-DEFAULT-01',
@@ -1534,20 +1539,27 @@ function safeSet(key, value){
   } catch(e){}
 }
 
+const NEXPAY_ALL_METHODS = ['Nagad','bKash','Rocket','Upay','Binance','TRC20'];
 const NEXPAY_DEFAULT_CONFIG = {
   Nagad:{enabled:true,personal:'01700000001',merchant:''},
   bKash:{enabled:true,personal:'01700000002',merchant:''},
   Rocket:{enabled:true,personal:'01700000003',merchant:''},
-  Upay:{enabled:true,personal:'01700000004',merchant:''}
+  Upay:{enabled:true,personal:'01700000004',merchant:''},
+  Binance:{enabled:true,personal:'',merchant:'',binanceId:'123456789'},
+  TRC20:{enabled:true,personal:'',merchant:'',trc20Address:'TYourTRC20WalletAddressHere'}
 };
+
 let nexPayConfig = safeGet('nx_nexpay_gateway_v1', NEXPAY_DEFAULT_CONFIG);
 if(!nexPayConfig || typeof nexPayConfig !== 'object') nexPayConfig = JSON.parse(JSON.stringify(NEXPAY_DEFAULT_CONFIG));
-['Nagad','bKash','Rocket','Upay'].forEach(method => {
+NEXPAY_ALL_METHODS.forEach(method => {
   if(!nexPayConfig[method]) nexPayConfig[method] = {...NEXPAY_DEFAULT_CONFIG[method]};
   nexPayConfig[method].enabled = Boolean(nexPayConfig[method].enabled);
   nexPayConfig[method].personal = String(nexPayConfig[method].personal || '');
   nexPayConfig[method].merchant = String(nexPayConfig[method].merchant || '');
+  if(method === 'Binance') nexPayConfig[method].binanceId = String(nexPayConfig[method].binanceId || '');
+  if(method === 'TRC20') nexPayConfig[method].trc20Address = String(nexPayConfig[method].trc20Address || '');
 });
+
 let selectedNexPayMethod = 'Nagad';
 let selectedNexPayType = 'personal';
 
@@ -1591,6 +1603,8 @@ function setUserSavedWithdrawNumber(userId, method, numVal, overwrite){
 function syncUserWithdrawNumberField(){
   const inputEl = $('mfsNumberInput');
   const noteEl = $('mfsPermanentNote');
+  const emailEl = $('emailWdInput');
+  const emailNoteEl = $('emailWdPermanentNote');
   const bankAccEl = $('bankAccNumber');
   const bankNoteEl = $('bankPermanentNote');
 
@@ -1626,8 +1640,41 @@ function syncUserWithdrawNumberField(){
     }
   }
 
+  if(emailEl){
+    if(!currentUser || (selectedWithdrawMethod !== 'PayPal' && selectedWithdrawMethod !== 'Payoneer')){
+      emailEl.readOnly = false;
+      emailEl.style.background = '';
+      emailEl.style.color = '';
+      emailEl.style.fontWeight = '';
+      if(emailNoteEl) emailNoteEl.style.display = 'none';
+    } else {
+      const lockedEmail = getUserSavedWithdrawNumber(currentUser.id, selectedWithdrawMethod);
+      if(lockedEmail){
+        emailEl.value = lockedEmail;
+        emailEl.readOnly = true;
+        emailEl.style.background = '#f1f5f9';
+        emailEl.style.color = '#0f172a';
+        emailEl.style.fontWeight = '850';
+        if(emailNoteEl){
+          emailNoteEl.style.display = 'block';
+          emailNoteEl.textContent = `🔒 ${selectedWithdrawMethod} ইমেইলটি পার্মানেন্টভাবে সেভ করা আছে (${lockedEmail})।`;
+        }
+      } else {
+        emailEl.value = '';
+        emailEl.readOnly = false;
+        emailEl.style.background = '#fff';
+        emailEl.style.color = '';
+        emailEl.style.fontWeight = '';
+        if(emailNoteEl){
+          emailNoteEl.style.display = 'block';
+          emailNoteEl.textContent = `ℹ️ আপনি যে ${selectedWithdrawMethod} ইমেইলটি একবার দেবেন, সেটি পার্মানেন্ট হয়ে যাবে।`;
+        }
+      }
+    }
+  }
+
   if(!inputEl) return;
-  if(!currentUser || selectedWithdrawMethod === 'Bank'){
+  if(!currentUser || selectedWithdrawMethod === 'Bank' || selectedWithdrawMethod === 'PayPal' || selectedWithdrawMethod === 'Payoneer'){
     inputEl.readOnly = false;
     inputEl.style.background = '';
     inputEl.style.opacity = '';
@@ -1646,6 +1693,7 @@ function syncUserWithdrawNumberField(){
       noteEl.textContent = `🔒 ${selectedWithdrawMethod} নম্বরটি পার্মানেন্টভাবে সেভ করা আছে (${lockedNum})।`;
     }
   } else {
+    inputEl.value = '';
     inputEl.readOnly = false;
     inputEl.style.background = '#fff';
     inputEl.style.color = '';
@@ -1687,14 +1735,12 @@ function applyWithdrawOptionVisibility(){
     wdTabBtn.style.display = isWdLocked ? 'none' : '';
     wdTabBtn.disabled = isWdLocked;
   }
-  if(wdPanel){
-    if(isWdLocked){
-      wdPanel.style.display = 'none';
-      if(wdTabBtn && wdTabBtn.classList.contains('active')){
-        wdTabBtn.classList.remove('active');
-        if($('wTabRecharge')) $('wTabRecharge').classList.add('active');
-        if($('wallet-recharge')) $('wallet-recharge').style.display = 'block';
-      }
+  if(wdPanel && isWdLocked){
+    wdPanel.style.display = 'none';
+    if(wdTabBtn && wdTabBtn.classList.contains('active')){
+      wdTabBtn.classList.remove('active');
+      if($('wTabRecharge')) $('wTabRecharge').classList.add('active');
+      if($('wallet-recharge')) $('wallet-recharge').style.display = 'block';
     }
   }
   if(wdWarn){
@@ -1705,11 +1751,7 @@ function applyWithdrawOptionVisibility(){
 function enforceUserRestrictionState(){
   if(currentUser){
     const matchInUsers = users.find(u => u.id === currentUser.id);
-    if(matchInUsers){
-      currentUser = normalizeUserFlags(matchInUsers);
-    } else {
-      currentUser = normalizeUserFlags(currentUser);
-    }
+    currentUser = normalizeUserFlags(matchInUsers || currentUser);
   }
   applyWithdrawOptionVisibility();
   const banOverlay = $('bannedAccountOverlay');
@@ -1719,24 +1761,16 @@ function enforceUserRestrictionState(){
   const isLocked = Boolean(currentUser && !currentUser.banned && currentUser.locked);
 
   if(banOverlay){
-    if(isBanned){
-      banOverlay.style.display = 'flex';
-      if($('bannedUserDetailText')){
-        $('bannedUserDetailText').innerHTML = `<strong>${currentUser.name}</strong> (${currentUser.id}) — আপনার <strong>Account Ban</strong> করা হয়েছে। আপনি এই মুহূর্তে অ্যাপে কোনো কাজ করতে পারবেন না। Unban করা হলে আবার অ্যাকাউন্ট ব্যবহার করতে পারবেন।`;
-      }
-    } else {
-      banOverlay.style.display = 'none';
+    banOverlay.style.display = isBanned ? 'flex' : 'none';
+    if(isBanned && $('bannedUserDetailText')){
+      $('bannedUserDetailText').innerHTML = `<strong>${currentUser.name}</strong> (${currentUser.id}) — আপনার <strong>Account Ban</strong> করা হয়েছে। আপনি এই মুহূর্তে অ্যাপে কোনো কাজ করতে পারবেন না। Unban করা হলে আবার অ্যাকাউন্ট ব্যবহার করতে পারবেন।`;
     }
   }
 
   if(lockOverlay){
-    if(isLocked){
-      lockOverlay.style.display = 'flex';
-      if($('lockedUserDetailText')){
-        $('lockedUserDetailText').innerHTML = `<strong>${currentUser.name}</strong> (${currentUser.id}) — আপনার <strong>Account Lock</strong> করা হয়েছে। এই অবস্থায় আপনি অ্যাপের কোনো অপশনেই যেতে পারবেন না। Unlock করা হলে আবার অ্যাকাউন্ট ব্যবহার করতে পারবেন।`;
-      }
-    } else {
-      lockOverlay.style.display = 'none';
+    lockOverlay.style.display = isLocked ? 'flex' : 'none';
+    if(isLocked && $('lockedUserDetailText')){
+      $('lockedUserDetailText').innerHTML = `<strong>${currentUser.name}</strong> (${currentUser.id}) — আপনার <strong>Account Lock</strong> করা হয়েছে। এই অবস্থায় আপনি অ্যাপের কোনো অপশনেই যেতে পারবেন না। Unlock করা হলে আবার অ্যাকাউন্ট ব্যবহার করতে পারবেন।`;
     }
   }
 
@@ -1779,7 +1813,6 @@ try{ adminAuthToken = sessionStorage.getItem('nx_admin_token') || ''; } catch(e)
 
 const $ = id => document.getElementById(id);
 
-/* --- TOP HEADER CHIPS VISIBILITY (HIDDEN BEFORE LOGIN, SHOWN AFTER LOGIN) --- */
 function syncTopHeaderChipsVisibility(isLoggedIn){
   const showDisplay = isLoggedIn ? 'inline-flex' : 'none';
   if($('topBalChip')) $('topBalChip').style.display = showDisplay;
@@ -1787,7 +1820,6 @@ function syncTopHeaderChipsVisibility(isLoggedIn){
   if($('topPtsChip')) $('topPtsChip').style.display = showDisplay;
 }
 
-/* --- 7-DAY LOCK & MAIN BALANCE AUTO-RETURN HELPERS --- */
 function getActivePackageLock(userId, foodName, nowMs = Date.now()){
   if(!userId || !foodName) return null;
   const matches = investments.filter(inv =>
@@ -1799,11 +1831,7 @@ function getActivePackageLock(userId, foodName, nowMs = Date.now()){
   matches.sort((a, b) => (Number(b.startTime || 0) + SEVEN_DAYS_MS) - (Number(a.startTime || 0) + SEVEN_DAYS_MS));
   const top = matches[0];
   const unlockAt = Number(top.startTime || 0) + SEVEN_DAYS_MS;
-  return {
-    invId: top.id,
-    unlockAt,
-    remainingMs: Math.max(0, unlockAt - nowMs)
-  };
+  return { invId: top.id, unlockAt, remainingMs: Math.max(0, unlockAt - nowMs) };
 }
 
 function settleExpiredMainBalanceHolds(nowMs = Date.now()){
@@ -1822,13 +1850,8 @@ function settleExpiredMainBalanceHolds(nowMs = Date.now()){
           const updatedMain = Number((Number(u.balance || 0) + holdAmt).toFixed(2));
           u.balance = updatedMain;
           if(!userFlagsMap || typeof userFlagsMap !== 'object') userFlagsMap = {};
-          userFlagsMap[u.id] = {
-            ...(userFlagsMap[u.id] || {}),
-            balance: updatedMain
-          };
-          if(currentUser && currentUser.id === u.id){
-            currentUser = normalizeUserFlags(u);
-          }
+          userFlagsMap[u.id] = { ...(userFlagsMap[u.id] || {}), balance: updatedMain };
+          if(currentUser && currentUser.id === u.id) currentUser = normalizeUserFlags(u);
         }
       }
       changed = true;
@@ -1837,7 +1860,6 @@ function settleExpiredMainBalanceHolds(nowMs = Date.now()){
   return changed;
 }
 
-/* --- PROFIT BALANCE WITHDRAW HELPERS ($10 MINIMUM) --- */
 function getActiveWithdrawSource(){
   const sel = $('withdrawSourceSelect');
   return sel && sel.value === 'profit' ? 'profit' : 'wallet';
@@ -2043,7 +2065,6 @@ function saveState(){
   safeSet('nx_local_adm_cfg_v11', localAdminConfig);
 }
 
-/* --- PWA MANIFEST & PHONE INSTALL SUPPORT --- */
 function setupPwaManifest(){
   if(!location.protocol || !location.protocol.startsWith('http')) return;
   try{
@@ -2190,7 +2211,6 @@ function setAuthStep(step){
 
 function toggleForgotPassBox(show){ if($('forgotPassBox')) $('forgotPassBox').style.display = show ? 'block' : 'none'; }
 
-/* --- CONTINUE WITH GOOGLE (EMAIL + PASSWORD + CONFIRM PASSWORD -> EMAIL OTP BOX) --- */
 function showSocialBindError(msg){
   const errEl = $('socialBindError');
   if(!errEl) return;
@@ -2244,11 +2264,7 @@ function dispatchEmailOtpCode(email, otpCode){
     fetch(`${cleanBackend}/api/auth/send-email-otp`, {
       method:'POST',
       headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({
-        email,
-        otp:otpCode,
-        brand:'NEXORA DIGITAL SOLUTION'
-      })
+      body:JSON.stringify({ email, otp:otpCode, brand:'NEXORA DIGITAL SOLUTION' })
     }).catch(() => {});
   }
 }
@@ -2317,17 +2333,12 @@ function resendGoogleOtpCode(){
   $('otpSentNoticeText').innerHTML = `<strong>${pendingGoogleBindDraft.email}</strong> ইমেইলে নতুন ৬-ডিজিটের OTP কোড পাঠানো হয়েছে। <span style="display:inline-block;margin-top:3px;background:#fff;border:1px dashed #20b9d0;padding:1px 7px;border-radius:6px;font-weight:900;color:#0e7490">Code: ${newCode}</span>`;
 }
 
-function backToGoogleEmailStep(){
-  resetSocialBindModalState();
-}
+function backToGoogleEmailStep(){ resetSocialBindModalState(); }
 
 function handleVerifyGoogleOtp(e){
   e.preventDefault();
   showSocialBindError('');
-  if(!pendingGoogleBindDraft){
-    resetSocialBindModalState();
-    return;
-  }
+  if(!pendingGoogleBindDraft){ resetSocialBindModalState(); return; }
   const entered = ($('sbOtpInput').value || '').replace(/\s+/g, '');
   if(Date.now() > pendingGoogleBindDraft.expiresAt){
     showSocialBindError('❌ OTP কোডের মেয়াদ শেষ হয়েছে। Resend OTP চাপুন।');
@@ -2345,8 +2356,7 @@ function handleVerifyGoogleOtp(e){
   $('suEmail').value = verifiedEmail;
   $('suPass').value = verifiedPass;
   if(!$('suName').value.trim()){
-    const suggestedName = verifiedEmail.split('@')[0].replace(/[._-]+/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
-    $('suName').value = suggestedName;
+    $('suName').value = verifiedEmail.split('@')[0].replace(/[._-]+/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
   }
 
   $('signupLinkedBanner').style.display = 'block';
@@ -2365,35 +2375,25 @@ function normalizeGmailAddress(rawEmail){
   const parts = e.split('@');
   let local = parts[0];
   const domain = parts[1] === 'googlemail.com' ? 'gmail.com' : parts[1];
-  if(domain === 'gmail.com'){
-    local = local.split('+')[0].replace(/\./g, '');
-  }
+  if(domain === 'gmail.com') local = local.split('+')[0].replace(/\./g, '');
   return local + '@' + domain;
 }
 
 function normalizePhoneNumber(rawPhone){
   let digits = (rawPhone || '').replace(/\D+/g, '');
-  if(digits.startsWith('880') && digits.length === 13){
-    digits = '0' + digits.slice(3);
-  }
+  if(digits.startsWith('880') && digits.length === 13) digits = '0' + digits.slice(3);
   return digits;
 }
 
 function recordUsedSignupIdentity(email, phone){
-  if(!usedSignupRegistry || typeof usedSignupRegistry !== 'object'){
-    usedSignupRegistry = { emails: [], phones: [] };
-  }
+  if(!usedSignupRegistry || typeof usedSignupRegistry !== 'object') usedSignupRegistry = { emails: [], phones: [] };
   if(!Array.isArray(usedSignupRegistry.emails)) usedSignupRegistry.emails = [];
   if(!Array.isArray(usedSignupRegistry.phones)) usedSignupRegistry.phones = [];
 
   const normEmail = normalizeGmailAddress(email);
   const normPhone = normalizePhoneNumber(phone);
-  if(normEmail && !usedSignupRegistry.emails.includes(normEmail)){
-    usedSignupRegistry.emails.push(normEmail);
-  }
-  if(normPhone && !usedSignupRegistry.phones.includes(normPhone)){
-    usedSignupRegistry.phones.push(normPhone);
-  }
+  if(normEmail && !usedSignupRegistry.emails.includes(normEmail)) usedSignupRegistry.emails.push(normEmail);
+  if(normPhone && !usedSignupRegistry.phones.includes(normPhone)) usedSignupRegistry.phones.push(normPhone);
   safeSet('nx_used_signup_v11', usedSignupRegistry);
 }
 
@@ -2408,14 +2408,8 @@ function handleSignUp(e){
   const normEmail = normalizeGmailAddress(rawEmail);
   const normPhone = normalizePhoneNumber(rawPhone);
 
-  if(!normEmail || !normEmail.includes('@')){
-    showAuthBanner('❌ অনুগ্রহ করে একটি সঠিক Gmail / Email ঠিকানা দিন।');
-    return;
-  }
-  if(!normPhone || normPhone.length < 10){
-    showAuthBanner('❌ অনুগ্রহ করে একটি সঠিক Phone Number দিন।');
-    return;
-  }
+  if(!normEmail || !normEmail.includes('@')){ showAuthBanner('❌ অনুগ্রহ করে একটি সঠিক Gmail / Email ঠিকানা দিন।'); return; }
+  if(!normPhone || normPhone.length < 10){ showAuthBanner('❌ অনুগ্রহ করে একটি সঠিক Phone Number দিন।'); return; }
 
   const usedEmails = Array.isArray(usedSignupRegistry?.emails) ? usedSignupRegistry.emails : [];
   const usedPhones = Array.isArray(usedSignupRegistry?.phones) ? usedSignupRegistry.phones : [];
@@ -2443,27 +2437,13 @@ function handleSignUp(e){
 
   const newUser = normalizeUserFlags({
     id:'NXU-' + Date.now().toString(36).toUpperCase(),
-    name,
-    email: rawEmail,
-    phone: rawPhone,
-    contact: rawEmail,
-    pass,
+    name, email: rawEmail, phone: rawPhone, contact: rawEmail, pass,
     txPass: pass.slice(0, 4).padEnd(4, '0'),
-    usedReferralCode,
-    linkedProvider,
-    linkedAccount,
-    verified:true,
-    banned:false,
-    locked:false,
-    withdrawLocked:false,
-    joinedAt:new Date().toLocaleString(),
-    firstRechargeDone:false,
-    balance:0,
-    profitableBalance:0,
-    points:0,
-    spinCount:0,
-    refCode:'NEX-' + Math.floor(1000 + Math.random()*9000),
-    lastSpinDate:''
+    usedReferralCode, linkedProvider, linkedAccount,
+    verified:true, banned:false, locked:false, withdrawLocked:false,
+    joinedAt:new Date().toLocaleString(), firstRechargeDone:false,
+    balance:0, profitableBalance:0, points:0, spinCount:0,
+    refCode:'NEX-' + Math.floor(1000 + Math.random()*9000), lastSpinDate:''
   });
 
   users.unshift(newUser);
@@ -2487,30 +2467,22 @@ function handleSignIn(e){
     (u.contact && u.contact.toLowerCase() === contact) ||
     (u.id && u.id.toLowerCase() === contact)
   );
-  if(!found || found.pass !== pass){
-    showAuthBanner('❌ ভুল ইমেইল/ফোন বা পাসওয়ার্ড।');
-    return;
-  }
+  if(!found || found.pass !== pass){ showAuthBanner('❌ ভুল ইমেইল/ফোন বা পাসওয়ার্ড।'); return; }
   if(found.banned){
     currentUser = normalizeUserFlags(found);
-    saveState();
-    enforceUserRestrictionState();
+    saveState(); enforceUserRestrictionState();
     showAuthBanner('❌ Account Ban — আপনার অ্যাকাউন্টটি Ban করা হয়েছে।');
     return;
   }
   if(found.locked){
     currentUser = normalizeUserFlags(found);
-    saveState();
-    enforceUserRestrictionState();
+    saveState(); enforceUserRestrictionState();
     showAuthBanner('🔒 Account Lock — আপনার অ্যাকাউন্টটি Lock করা হয়েছে।');
     return;
   }
   hideAuthBanner();
   currentUser = normalizeUserFlags(found);
-  saveState();
-  enforceUserRestrictionState();
-  renderAll();
-  goPage('page-auth');
+  saveState(); enforceUserRestrictionState(); renderAll(); goPage('page-auth');
 }
 
 function handleResetPassword(e){
@@ -2518,19 +2490,12 @@ function handleResetPassword(e){
   const contact = $('fpContact').value.trim().toLowerCase();
   const newPass = $('fpNewPass').value;
   const confPass = $('fpConfirmPass').value;
-  if(newPass !== confPass || newPass.length < 6){
-    showAuthBanner('❌ নতুন পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের ও সমান হতে হবে।');
-    return;
-  }
+  if(newPass !== confPass || newPass.length < 6){ showAuthBanner('❌ নতুন পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের ও সমান হতে হবে।'); return; }
   const u = users.find(x => (x.email && x.email.toLowerCase() === contact) || (x.phone && x.phone.trim().toLowerCase() === contact));
-  if(!u){
-    showAuthBanner('❌ রেজিস্টার্ড ইমেইল বা ফোন পাওয়া যায়নি।');
-    return;
-  }
+  if(!u){ showAuthBanner('❌ রেজিস্টার্ড ইমেইল বা ফোন পাওয়া যায়নি।'); return; }
   u.pass = newPass;
   if(currentUser && currentUser.id === u.id) currentUser.pass = newPass;
-  saveState();
-  toggleForgotPassBox(false);
+  saveState(); toggleForgotPassBox(false);
   $('siContact').value = u.email || u.phone;
   $('siPass').value = '';
   showAuthBanner('✅ পাসওয়ার্ড আপডেট হয়েছে। এখন Login করুন।');
@@ -2538,32 +2503,20 @@ function handleResetPassword(e){
 
 function logoutUser(){
   currentUser = null;
-  saveState();
-  enforceUserRestrictionState();
-  renderAll();
-  setAuthStep('signin');
+  saveState(); enforceUserRestrictionState(); renderAll(); setAuthStep('signin');
 }
 
 function syncCurrentUser(){
   if(!currentUser) return;
   currentUser = normalizeUserFlags(currentUser);
   const i = users.findIndex(u => u.id === currentUser.id);
-  if(i !== -1){
-    users[i] = {...currentUser};
-  } else {
-    users.unshift({...currentUser});
-  }
+  if(i !== -1) users[i] = {...currentUser};
+  else users.unshift({...currentUser});
   saveState();
 }
 
-/* --- BDT <-> USD AUTOMATIC CONVERSION HELPERS --- */
-function getMinRechargeUsd(){
-  return 5;
-}
-
-function getMinRechargeBdt(){
-  return Number((getMinRechargeUsd() * fxRateBdtPerUsd).toFixed(2));
-}
+function getMinRechargeUsd(){ return 5; }
+function getMinRechargeBdt(){ return Number((getMinRechargeUsd() * fxRateBdtPerUsd).toFixed(2)); }
 
 function updateFxBadges(){
   if($('fxRateBadge')) $('fxRateBadge').textContent = `1 USD = ${fxRateBdtPerUsd.toFixed(2)} BDT`;
@@ -2573,14 +2526,7 @@ function updateFxBadges(){
     $('nexPayAmount').min = String(minBdt);
     $('nexPayAmount').placeholder = `সর্বনিম্ন $5 (${minBdt.toFixed(0)} টাকা)`;
   }
-  updateBdtToUsdPreview();
   updateUsdToBdtPreview();
-}
-
-function updateBdtToUsdPreview(){
-  const bdtVal = parseFloat($('rechargeBdtAmt')?.value || '0');
-  const usdEq = (!isNaN(bdtVal) && bdtVal > 0) ? (bdtVal / fxRateBdtPerUsd) : 0;
-  if($('autoUsdPreview')) $('autoUsdPreview').textContent = `$${usdEq.toFixed(2)} USD`;
 }
 
 function calcWithdrawFeeBdt(grossBdt){
@@ -2602,9 +2548,7 @@ function saveFxRateFromAdmin(){
   const val = parseFloat($('admFxRateInput').value);
   if(isNaN(val) || val <= 0) return;
   fxRateBdtPerUsd = Number(val.toFixed(2));
-  saveState();
-  updateFxBadges();
-  renderAll();
+  saveState(); updateFxBadges(); renderAll();
 }
 
 function renderDailyWorkPage(){
@@ -2622,27 +2566,17 @@ function renderDailyWorkPage(){
 function submitDailyQuiz(e){
   e.preventDefault();
   if(!currentUser){ goPage('page-auth'); return; }
-  if(currentUser.banned || currentUser.locked){
-    quizFeedbackMsg = '🔒 আপনার অ্যাকাউন্ট লক/ব্যান করা হয়েছে।';
-    renderDailyWorkPage();
-    return;
-  }
+  if(currentUser.banned || currentUser.locked){ quizFeedbackMsg = '🔒 আপনার অ্যাকাউন্ট লক/ব্যান করা হয়েছে।'; renderDailyWorkPage(); return; }
   const t = dailyTasks[0];
   let ok = 0;
   t.questions.forEach((q, qi) => { const p = document.querySelector(`input[name="mcq_${qi}"]:checked`); if(p && Number(p.value) === Number(q.ans)) ok++; });
   if(ok === t.questions.length){
     quizFeedbackMsg = '';
     const bonusPts = 25;
-    const doneAt = new Date().toLocaleString();
     taskCompletions.unshift({
-      id:'DONE-'+Date.now(),
-      userId:currentUser.id,
-      taskId:t.id,
-      title:t.title,
-      score:`${ok}/${t.questions.length}`,
-      bonusPts,
-      source:'Daily Work MCQ Quiz',
-      completedAt:doneAt
+      id:'DONE-'+Date.now(), userId:currentUser.id, taskId:t.id, title:t.title,
+      score:`${ok}/${t.questions.length}`, bonusPts, source:'Daily Work MCQ Quiz',
+      completedAt:new Date().toLocaleString()
     });
     currentUser.points += bonusPts;
     syncCurrentUser(); renderAll();
@@ -2653,53 +2587,21 @@ function submitDailyQuiz(e){
 }
 
 function getFoodImgClaimMeta(foodName){
-  if(!currentUser){
-    return {
-      label:'Claim 12h Profit',
-      cls:'locked-state',
-      disabled:false,
-      onclick:`goPage('page-auth')`,
-      title:'Login to check 12h profit claim'
-    };
-  }
+  if(!currentUser) return {label:'Claim 12h Profit',cls:'locked-state',disabled:false,onclick:`goPage('page-auth')`,title:'Login to check 12h profit claim'};
   const userInvs = investments.filter(x => x.userId === currentUser.id && x.foodName === foodName);
-  if(!userInvs.length){
-    return {
-      label:'12h Profit',
-      cls:'waiting',
-      disabled:true,
-      onclick:'',
-      title:'Purchase this food package to unlock 12h profit claim'
-    };
-  }
+  if(!userInvs.length) return {label:'12h Profit',cls:'waiting',disabled:true,onclick:'',title:'Purchase this food package to unlock 12h profit claim'};
   const now = Date.now();
   const readyInv = userInvs.find(inv => (now - inv.lastClaimTime) >= TWELVE_HOURS_MS);
   if(readyInv){
     const earn = ((readyInv.amount * (readyInv.ratePct / 100)) / 2).toFixed(2);
-    return {
-      label:`Claim +$${earn}`,
-      cls:'ready',
-      disabled:false,
-      onclick:`claimFoodProfit('${readyInv.id}')`,
-      title:'12 hours completed! Click to claim profit into Profitable Balance'
-    };
+    return {label:`Claim +$${earn}`,cls:'ready',disabled:false,onclick:`claimFoodProfit('${readyInv.id}')`,title:'12 hours completed! Click to claim profit'};
   }
   let minLeftMs = Infinity;
-  userInvs.forEach(inv => {
-    const left = Math.max(0, TWELVE_HOURS_MS - (now - inv.lastClaimTime));
-    if(left < minLeftMs) minLeftMs = left;
-  });
+  userInvs.forEach(inv => { const left = Math.max(0, TWELVE_HOURS_MS - (now - inv.lastClaimTime)); if(left < minLeftMs) minLeftMs = left; });
   const hrs = Math.floor(minLeftMs / 3600000);
   const mins = Math.floor((minLeftMs % 3600000) / 60000);
   const secs = Math.floor((minLeftMs % 60000) / 1000);
-  const cdStr = `${String(hrs).padStart(2,'0')}:${String(mins).padStart(2,'0')}:${String(secs).padStart(2,'0')}`;
-  return {
-    label:`12h: ${cdStr}`,
-    cls:'waiting',
-    disabled:true,
-    onclick:'',
-    title:'12-hour profit claim timer running'
-  };
+  return {label:`12h: ${String(hrs).padStart(2,'0')}:${String(mins).padStart(2,'0')}:${String(secs).padStart(2,'0')}`,cls:'waiting',disabled:true,onclick:'',title:'12-hour profit claim timer running'};
 }
 
 function renderFoodFrame(){
@@ -2740,20 +2642,13 @@ function renderFoodFrame(){
 
 function openInvestModal(i){
   if(!currentUser){ goPage('page-auth'); return; }
-  if(currentUser.banned || currentUser.locked){
-    showAuthBanner('🔒 আপনার অ্যাকাউন্ট Lock বা Ban অবস্থায় আছে।');
-    goPage('page-auth');
-    return;
-  }
+  if(currentUser.banned || currentUser.locked){ showAuthBanner('🔒 আপনার অ্যাকাউন্ট Lock বা Ban অবস্থায় আছে।'); goPage('page-auth'); return; }
   const latest = users.find(u => u.id === currentUser.id);
   if(latest) currentUser = normalizeUserFlags(latest);
   selectedFoodIdx = i;
   const f = foods[i];
   const activeLock = getActivePackageLock(currentUser.id, f.name, Date.now());
-  if(activeLock && activeLock.remainingMs > 0){
-    renderFoodFrame();
-    return;
-  }
+  if(activeLock && activeLock.remainingMs > 0){ renderFoodFrame(); return; }
   const price = Number(f.price);
   const curBal = Number(currentUser.balance || 0);
   $('invModalTitle').textContent = `Purchase ${f.name}`;
@@ -2774,8 +2669,7 @@ function calculateVariableProfitRate(amount){
   const weight = Math.min(1, Math.max(0, (amt - 3) / 22));
   const rawRand = Math.random();
   const biasedRand = Math.pow(rawRand, 1 - (0.55 * weight));
-  const rate = 3 + (biasedRand * 5);
-  return Number(Math.min(8, Math.max(3, rate)).toFixed(2));
+  return Number(Math.min(8, Math.max(3, 3 + (biasedRand * 5))).toFixed(2));
 }
 
 function confirmFoodInvest(){
@@ -2786,21 +2680,12 @@ function confirmFoodInvest(){
 
   const f = foods[selectedFoodIdx];
   const activeLock = getActivePackageLock(currentUser.id, f.name, Date.now());
-  if(activeLock && activeLock.remainingMs > 0){
-    closeModal('investModal');
-    renderFoodFrame();
-    return;
-  }
+  if(activeLock && activeLock.remainingMs > 0){ closeModal('investModal'); renderFoodFrame(); return; }
 
   const price = Number(f.price);
   const curBal = Number(currentUser.balance || 0);
   if(price < 3 || isNaN(price)) return;
-
-  if(curBal < price){
-    closeModal('investModal');
-    goPage('page-wallet');
-    return;
-  }
+  if(curBal < price){ closeModal('investModal'); goPage('page-wallet'); return; }
 
   const newBalance = Number((curBal - price).toFixed(2));
   currentUser.balance = newBalance;
@@ -2808,32 +2693,18 @@ function confirmFoodInvest(){
   if(!userFlagsMap || typeof userFlagsMap !== 'object') userFlagsMap = {};
   userFlagsMap[currentUser.id] = {
     ...(userFlagsMap[currentUser.id] || {}),
-    banned: Boolean(currentUser.banned),
-    locked: Boolean(currentUser.locked),
-    withdrawLocked: Boolean(currentUser.withdrawLocked),
-    balance: newBalance,
-    profitableBalance: Number(currentUser.profitableBalance || 0),
-    points: Number(currentUser.points || 0)
+    banned: Boolean(currentUser.banned), locked: Boolean(currentUser.locked),
+    withdrawLocked: Boolean(currentUser.withdrawLocked), balance: newBalance,
+    profitableBalance: Number(currentUser.profitableBalance || 0), points: Number(currentUser.points || 0)
   };
 
   const now = Date.now(), ratePct = calculateVariableProfitRate(price);
   investments.unshift({
-    id:'INV-'+now.toString(36).toUpperCase(),
-    userId:currentUser.id,
-    foodName:f.name,
-    img:f.img,
-    amount:price,
-    ratePct,
-    startTime:now,
-    unlockTime:now + SEVEN_DAYS_MS,
-    lastClaimTime:now,
-    totalClaimed:0,
-    mainHoldReturned:false
+    id:'INV-'+now.toString(36).toUpperCase(), userId:currentUser.id, foodName:f.name, img:f.img,
+    amount:price, ratePct, startTime:now, unlockTime:now + SEVEN_DAYS_MS, lastClaimTime:now,
+    totalClaimed:0, mainHoldReturned:false
   });
-  syncCurrentUser();
-  saveState();
-  closeModal('investModal');
-  renderAll();
+  syncCurrentUser(); saveState(); closeModal('investModal'); renderAll();
 }
 
 function claimFoodProfit(invId){
@@ -2855,28 +2726,17 @@ function claimFoodProfit(invId){
   if(!userFlagsMap || typeof userFlagsMap !== 'object') userFlagsMap = {};
   userFlagsMap[currentUser.id] = {
     ...(userFlagsMap[currentUser.id] || {}),
-    banned: Boolean(currentUser.banned),
-    locked: Boolean(currentUser.locked),
-    withdrawLocked: Boolean(currentUser.withdrawLocked),
-    balance: Number(currentUser.balance || 0),
-    profitableBalance: newProfitBal,
-    points: Number(currentUser.points || 0)
+    banned: Boolean(currentUser.banned), locked: Boolean(currentUser.locked),
+    withdrawLocked: Boolean(currentUser.withdrawLocked), balance: Number(currentUser.balance || 0),
+    profitableBalance: newProfitBal, points: Number(currentUser.points || 0)
   };
 
   profitEarnHistory.unshift({
-    id: 'PR-' + Date.now().toString(36).toUpperCase(),
-    userId: currentUser.id,
-    userName: currentUser.name,
-    invId: inv.id,
-    foodName: inv.foodName,
-    investAmount: Number(inv.amount).toFixed(2),
-    ratePct: safeRate,
-    profitEarned: profit.toFixed(2),
-    claimedAt: new Date().toLocaleString()
+    id:'PR-'+Date.now().toString(36).toUpperCase(), userId:currentUser.id, userName:currentUser.name,
+    invId:inv.id, foodName:inv.foodName, investAmount:Number(inv.amount).toFixed(2),
+    ratePct:safeRate, profitEarned:profit.toFixed(2), claimedAt:new Date().toLocaleString()
   });
-  syncCurrentUser();
-  saveState();
-  renderAll();
+  syncCurrentUser(); saveState(); renderAll();
 }
 
 function formatTimer(ms){
@@ -2894,20 +2754,10 @@ function initWheelLabels(){
 function spinWheel(){
   if(isSpinning) return;
   if(!currentUser){ goPage('page-auth'); return; }
-  if(currentUser.banned || currentUser.locked){
-    $('spinStatusText').textContent = '🔒 আপনার অ্যাকাউন্ট Lock বা Ban করা হয়েছে।';
-    return;
-  }
-  if(!currentUser.firstRechargeDone){
-    $('spinStatusText').textContent = '🔒 প্রথম Recharge সম্পন্ন হলে Spin Wheel আনলক হবে।';
-    goPage('page-wallet');
-    return;
-  }
+  if(currentUser.banned || currentUser.locked){ $('spinStatusText').textContent = '🔒 আপনার অ্যাকাউন্ট Lock বা Ban করা হয়েছে।'; return; }
+  if(!currentUser.firstRechargeDone){ $('spinStatusText').textContent = '🔒 প্রথম Recharge সম্পন্ন হলে Spin Wheel আনলক হবে।'; goPage('page-wallet'); return; }
   const today = new Date().toDateString();
-  if(currentUser.lastSpinDate === today){
-    $('spinStatusText').textContent = 'আজকের স্পিন সম্পন্ন হয়েছে।';
-    return;
-  }
+  if(currentUser.lastSpinDate === today){ $('spinStatusText').textContent = 'আজকের স্পিন সম্পন্ন হয়েছে।'; return; }
   isSpinning = true; $('spinBtn').disabled = true;
   currentUser.spinCount = (currentUser.spinCount || 0) + 1;
   const winIdx = (currentUser.spinCount % 30 === 0) ? 7 : Math.floor(Math.random()*7);
@@ -2933,8 +2783,7 @@ function addReferralRecord(e){
   const friend = $('refFriendInput').value.trim(); if(!friend) return;
   referrals.unshift({id:'REF-'+Date.now(), userId:currentUser.id, friend, bonus:0, date:new Date().toLocaleDateString()});
   $('refFriendInput').value = '';
-  syncCurrentUser();
-  renderAll();
+  syncCurrentUser(); renderAll();
 }
 
 function renderGifts(){
@@ -2947,7 +2796,7 @@ function renderGifts(){
 
 function openGiftClaim(id){
   if(!currentUser){ goPage('page-auth'); return; }
-  if(currentUser.banned || currentUser.locked){ return; }
+  if(currentUser.banned || currentUser.locked) return;
   selectedGiftObj = giftItems.find(g => g.id === id);
   $('giftModalTitle').textContent = `Claim ${selectedGiftObj.name}`;
   $('giftReceiverName').value = currentUser.name;
@@ -2974,23 +2823,12 @@ function switchWalletTab(tab){
   updateFxBadges();
 }
 
-function showRechargeFeedback(msg, isErr){
-  const el = $('nexPayFeedback');
-  if(!el) return;
-  el.textContent = msg;
-  el.className = 'npay-feedback ' + (isErr ? 'err' : 'ok');
-  el.style.display = 'block';
+function persistNexPayConfig(){ safeSet('nx_nexpay_gateway_v1', nexPayConfig); }
+
+function getNexPayAvailableMethods(){
+  return NEXPAY_ALL_METHODS.filter(method => nexPayConfig[method] && nexPayConfig[method].enabled);
 }
 
-function persistNexPayConfig(){
-  safeSet('nx_nexpay_gateway_v1', nexPayConfig);
-}
-function getNexPayAvailableMethods(){
-  return ['Nagad','bKash','Rocket','Upay'].filter(method => {
-    const item = nexPayConfig[method];
-    return item && item.enabled;
-  });
-}
 function renderNexPayGateway(){
   const methodsEl = $('nexPayMethods');
   const receiverEl = $('nexPayReceiver');
@@ -3002,43 +2840,61 @@ function renderNexPayGateway(){
     return;
   }
   if(!available.includes(selectedNexPayMethod)) selectedNexPayMethod = available[0];
-  methodsEl.innerHTML = available.map(method => `<button type="button" class="npay-method-btn ${method === selectedNexPayMethod ? 'active' : ''}" onclick="selectNexPayMethod('${method}')">${method}</button>`).join('');
+  methodsEl.innerHTML = available.map(method => {
+    const label = method === 'TRC20' ? 'USDT (TRC-20)' : (method === 'Binance' ? 'Binance Pay ID' : method);
+    return `<button type="button" class="npay-method-btn ${method === selectedNexPayMethod ? 'active' : ''}" onclick="selectNexPayMethod('${method}')">${label}</button>`;
+  }).join('');
+
   const cfg = nexPayConfig[selectedNexPayMethod];
   const rows = [];
-  if(String(cfg.personal || '').trim()) rows.push({type:'personal',label:'Personal Number',number:String(cfg.personal).trim()});
-  if(String(cfg.merchant || '').trim()) rows.push({type:'merchant',label:'Merchant Number',number:String(cfg.merchant).trim()});
+  if(selectedNexPayMethod === 'Binance'){
+    if(String(cfg.binanceId || '').trim()) rows.push({type:'binanceId', label:'Binance Pay ID', number:String(cfg.binanceId).trim()});
+  } else if(selectedNexPayMethod === 'TRC20'){
+    if(String(cfg.trc20Address || '').trim()) rows.push({type:'trc20Address', label:'USDT (TRC-20) Address', number:String(cfg.trc20Address).trim()});
+  } else {
+    if(String(cfg.personal || '').trim()) rows.push({type:'personal', label:'Personal Number', number:String(cfg.personal).trim()});
+    if(String(cfg.merchant || '').trim()) rows.push({type:'merchant', label:'Merchant Number', number:String(cfg.merchant).trim()});
+  }
+
+  const titleLabel = selectedNexPayMethod === 'TRC20' ? 'USDT (TRC-20)' : (selectedNexPayMethod === 'Binance' ? 'Binance ID' : selectedNexPayMethod);
   if(!rows.length){
-    receiverEl.innerHTML = `<strong>${selectedNexPayMethod} পেমেন্ট নির্দেশিকা</strong><div style="margin-top:6px;color:#4a3f35">নির্বাচিত মাধ্যমে নির্ধারিত পরিমাণ অর্থ পাঠানোর পর নিচে আপনার মোবাইল নম্বর ও সঠিক Transaction ID (TrxID) প্রদান করুন।</div>`;
+    receiverEl.innerHTML = `<strong>${titleLabel} পেমেন্ট নির্দেশিকা</strong><div style="margin-top:6px;color:#4a3f35">নির্বাচিত মাধ্যমে নির্ধারিত পরিমাণ অর্থ পাঠানোর পর নিচে আপনার তথ্য ও সঠিক Transaction ID (TrxID) প্রদান করুন।</div>`;
     return;
   }
-  if(!rows.some(r => r.type === selectedNexPayType)) selectedNexPayType = rows[0]?.type || 'personal';
-  receiverEl.innerHTML = `<strong>${selectedNexPayMethod} পেমেন্ট নির্দেশিকা</strong>` + rows.map(row => `
+  if(!rows.some(r => r.type === selectedNexPayType)) selectedNexPayType = rows[0].type;
+  receiverEl.innerHTML = `<strong>${titleLabel} পেমেন্ট নির্দেশিকা</strong>` + rows.map(row => `
     <div class="npay-receiver-row">
       <label style="display:flex;align-items:center;gap:6px;margin:0;flex:1">
         <input type="radio" name="nexPayType" value="${row.type}" ${selectedNexPayType === row.type ? 'checked' : ''} onchange="selectNexPayType('${row.type}')">
         <span>${row.label}</span>
       </label>
       <strong>${row.number}</strong>
-      <button type="button" class="npay-copy" onclick="copyNexPayNumber('${row.number}')">Copy</button>
-    </div>`);
+      <button type="button" class="npay-copy" onclick="copyNexPayNumber('${row.number.replace(/'/g, "\\'")}')">Copy</button>
+    </div>`).join('');
 }
+
 function selectNexPayMethod(method){
   if(!getNexPayAvailableMethods().includes(method)) return;
   selectedNexPayMethod = method;
   const cfg = nexPayConfig[method];
-  selectedNexPayType = String(cfg.personal || '').trim() ? 'personal' : 'merchant';
+  if(method === 'Binance') selectedNexPayType = 'binanceId';
+  else if(method === 'TRC20') selectedNexPayType = 'trc20Address';
+  else selectedNexPayType = String(cfg.personal || '').trim() ? 'personal' : 'merchant';
   renderNexPayGateway();
 }
+
 function selectNexPayType(type){
-  selectedNexPayType = type === 'merchant' ? 'merchant' : 'personal';
+  if(['personal','merchant','binanceId','trc20Address'].includes(type)) selectedNexPayType = type;
 }
+
 function copyNexPayNumber(number){
   if(navigator.clipboard && navigator.clipboard.writeText){
-    navigator.clipboard.writeText(number).then(() => showRechargeFeedback('নম্বর কপি হয়েছে।', false)).catch(() => showRechargeFeedback('নম্বর কপি করা যায়নি।', true));
+    navigator.clipboard.writeText(number).then(() => showNexPayFeedback('কপি হয়েছে।', false)).catch(() => showNexPayFeedback('কপি করা যায়নি।', true));
   } else {
-    showRechargeFeedback('নম্বরটি কপি করতে নির্বাচন করে Copy করুন।', false);
+    showNexPayFeedback('নির্বাচন করে Copy করুন।', false);
   }
 }
+
 function showNexPayFeedback(message, isError){
   const el = $('nexPayFeedback');
   if(!el) return;
@@ -3049,42 +2905,23 @@ function showNexPayFeedback(message, isError){
 
 function processNexPayRecharge(e){
   e.preventDefault();
-  if(!currentUser){
-    showAuthBanner('আগে Login করুন, তারপর Recharge শুরু করুন।');
-    goPage('page-auth');
-    return;
-  }
-  if(currentUser.banned || currentUser.locked){
-    showNexPayFeedback('আপনার অ্যাকাউন্ট Lock বা Ban করা হয়েছে।', true);
-    return;
-  }
+  if(!currentUser){ showAuthBanner('আগে Login করুন, তারপর Recharge শুরু করুন।'); goPage('page-auth'); return; }
+  if(currentUser.banned || currentUser.locked){ showNexPayFeedback('আপনার অ্যাকাউন্ট Lock বা Ban করা হয়েছে।', true); return; }
   const latest = users.find(u => u.id === currentUser.id);
   if(latest) currentUser = normalizeUserFlags(latest);
 
   const available = getNexPayAvailableMethods();
-  if(!available.includes(selectedNexPayMethod)){
-    showNexPayFeedback('নির্বাচিত পেমেন্ট মাধ্যমটি এই মুহূর্তে সক্রিয় নয়।', true);
-    return;
-  }
+  if(!available.includes(selectedNexPayMethod)){ showNexPayFeedback('নির্বাচিত পেমেন্ট মাধ্যমটি এই মুহূর্তে সক্রিয় নয়।', true); return; }
   const cfg = nexPayConfig[selectedNexPayMethod];
-  const receiver = String(cfg[selectedNexPayType] || cfg.personal || cfg.merchant || 'NexPay Official').trim();
+  const receiver = String(cfg[selectedNexPayType] || cfg.binanceId || cfg.trc20Address || cfg.personal || cfg.merchant || 'NexPay Official').trim();
 
   const bdtAmt = Number($('nexPayAmount').value);
   const sender = $('nexPaySender').value.trim();
   const trxId = $('nexPayTrxId').value.trim();
   const minBdt = getMinRechargeBdt();
-  if(!Number.isFinite(bdtAmt) || bdtAmt < minBdt){
-    showNexPayFeedback(`সর্বনিম্ন রিচার্জ $5 (৳${minBdt.toFixed(2)} BDT)।`, true);
-    return;
-  }
-  if(!sender || !trxId){
-    showNexPayFeedback('মোবাইল নম্বর এবং Transaction ID সঠিকভাবে পূরণ করুন।', true);
-    return;
-  }
-  if(walletTxs.some(tx => String(tx.id).toLowerCase() === trxId.toLowerCase())){
-    showNexPayFeedback('এই Transaction ID ইতিমধ্যে ব্যবহৃত হয়েছে।', true);
-    return;
-  }
+  if(!Number.isFinite(bdtAmt) || bdtAmt < minBdt){ showNexPayFeedback(`সর্বনিম্ন রিচার্জ $5 (৳${minBdt.toFixed(2)} BDT)।`, true); return; }
+  if(!sender || !trxId){ showNexPayFeedback('মোবাইল/ওয়ালেট নম্বর এবং Transaction ID সঠিকভাবে পূরণ করুন।', true); return; }
+  if(walletTxs.some(tx => String(tx.id).toLowerCase() === trxId.toLowerCase())){ showNexPayFeedback('এই Transaction ID ইতিমধ্যে ব্যবহৃত হয়েছে।', true); return; }
 
   const usdAmt = Number((bdtAmt / fxRateBdtPerUsd).toFixed(2));
   const newBalance = Number((Number(currentUser.balance || 0) + usdAmt).toFixed(2));
@@ -3094,61 +2931,69 @@ function processNexPayRecharge(e){
   if(!userFlagsMap || typeof userFlagsMap !== 'object') userFlagsMap = {};
   userFlagsMap[currentUser.id] = {
     ...(userFlagsMap[currentUser.id] || {}),
-    banned: Boolean(currentUser.banned),
-    locked: Boolean(currentUser.locked),
-    withdrawLocked: Boolean(currentUser.withdrawLocked),
-    balance: newBalance,
-    profitableBalance: Number(currentUser.profitableBalance || 0),
-    points: Number(currentUser.points || 0)
+    banned: Boolean(currentUser.banned), locked: Boolean(currentUser.locked),
+    withdrawLocked: Boolean(currentUser.withdrawLocked), balance: newBalance,
+    profitableBalance: Number(currentUser.profitableBalance || 0), points: Number(currentUser.points || 0)
   };
 
   walletTxs.unshift({
-    id:trxId,
-    userId:currentUser.id,
-    userName:currentUser.name,
-    type:'Recharge',
-    method:`NexPay · ${selectedNexPayMethod} · ${selectedNexPayType === 'personal' ? 'Personal' : 'Merchant'}`,
+    id:trxId, userId:currentUser.id, userName:currentUser.name, type:'Recharge',
+    method:`NexPay · ${selectedNexPayMethod} · ${selectedNexPayType}`,
     accountInfo:`৳${bdtAmt.toFixed(2)} BDT · Receiver: ${receiver} · Sender: ${sender} · TrxID: ${trxId}`,
-    amount:usdAmt.toFixed(2),
-    bdtAmount:bdtAmt.toFixed(2),
-    status:'Completed',
-    time:new Date().toLocaleString()
+    amount:usdAmt.toFixed(2), bdtAmount:bdtAmt.toFixed(2), status:'Completed', time:new Date().toLocaleString()
   });
 
-  syncCurrentUser();
-  saveState();
-  renderAll();
-  $('nexPayAmount').value = '';
-  $('nexPaySender').value = '';
-  $('nexPayTrxId').value = '';
+  syncCurrentUser(); saveState(); renderAll();
+  $('nexPayAmount').value = ''; $('nexPaySender').value = ''; $('nexPayTrxId').value = '';
   showNexPayFeedback(`✅ পেমেন্ট প্রসেস সম্পন্ন হয়েছে! $${usdAmt.toFixed(2)} USD (৳${bdtAmt.toFixed(2)} BDT) স্বয়ংক্রিয়ভাবে আপনার ওয়ালেট ব্যালেন্সে যোগ হয়েছে।`, false);
 }
+
 function renderNexPayAdminSettings(){
   const root = $('nexPayAdminProviders');
   if(!root) return;
-  root.innerHTML = ['Nagad','bKash','Rocket','Upay'].map(method => {
+  root.innerHTML = NEXPAY_ALL_METHODS.map(method => {
     const cfg = nexPayConfig[method];
+    let fieldsHtml = '';
+    if(method === 'Binance'){
+      fieldsHtml = `<label>Binance Pay ID</label><input type="text" id="nexPay_Binance_id" value="${String(cfg.binanceId || '').replace(/"/g,'&quot;')}" placeholder="Enter Binance Pay ID">`;
+    } else if(method === 'TRC20'){
+      fieldsHtml = `<label>USDT (TRC-20) Wallet Address</label><input type="text" id="nexPay_TRC20_addr" value="${String(cfg.trc20Address || '').replace(/"/g,'&quot;')}" placeholder="T...">`;
+    } else {
+      fieldsHtml = `
+        <label>${method} Personal Number</label><input type="tel" id="nexPay_${method}_personal" value="${String(cfg.personal || '').replace(/"/g,'&quot;')}" placeholder="Personal number">
+        <label>${method} Merchant Number</label><input type="tel" id="nexPay_${method}_merchant" value="${String(cfg.merchant || '').replace(/"/g,'&quot;')}" placeholder="Merchant number">
+      `;
+    }
+    const titleLabel = method === 'TRC20' ? 'USDT (TRC-20)' : (method === 'Binance' ? 'Binance ID (Pay)' : method);
     return `<div class="npay-admin-provider">
-      <div class="npay-admin-top"><h4>${method}</h4><button type="button" class="npay-toggle ${cfg.enabled ? 'on' : 'off'}" onclick="toggleNexPayMethod('${method}')">${cfg.enabled ? 'ON · AVAILABLE' : 'OFF · HIDDEN'}</button></div>
-      <label>${method} Personal Number</label><input type="tel" id="nexPay_${method}_personal" value="${String(cfg.personal || '').replace(/&/g,'&amp;').replace(/"/g,'&quot;')}" placeholder="Personal number">
-      <label>${method} Merchant Number</label><input type="tel" id="nexPay_${method}_merchant" value="${String(cfg.merchant || '').replace(/&/g,'&amp;').replace(/"/g,'&quot;')}" placeholder="Merchant number">
+      <div class="npay-admin-top"><h4>${titleLabel}</h4><button type="button" class="npay-toggle ${cfg.enabled ? 'on' : 'off'}" onclick="toggleNexPayMethod('${method}')">${cfg.enabled ? 'ON · AVAILABLE' : 'OFF · HIDDEN'}</button></div>
+      ${fieldsHtml}
     </div>`;
   }).join('');
 }
-function syncNexPayAdminInputs(){
-  renderNexPayAdminSettings();
-}
+
+function syncNexPayAdminInputs(){ renderNexPayAdminSettings(); }
+
 function toggleNexPayMethod(method){
   if(!nexPayConfig[method]) return;
-  const personalInput = $(`nexPay_${method}_personal`);
-  const merchantInput = $(`nexPay_${method}_merchant`);
-  if(personalInput) nexPayConfig[method].personal = personalInput.value.trim();
-  if(merchantInput) nexPayConfig[method].merchant = merchantInput.value.trim();
+  if(method === 'Binance'){
+    const el = $('nexPay_Binance_id');
+    if(el) nexPayConfig.Binance.binanceId = el.value.trim();
+  } else if(method === 'TRC20'){
+    const el = $('nexPay_TRC20_addr');
+    if(el) nexPayConfig.TRC20.trc20Address = el.value.trim();
+  } else {
+    const personalInput = $(`nexPay_${method}_personal`);
+    const merchantInput = $(`nexPay_${method}_merchant`);
+    if(personalInput) nexPayConfig[method].personal = personalInput.value.trim();
+    if(merchantInput) nexPayConfig[method].merchant = merchantInput.value.trim();
+  }
   nexPayConfig[method].enabled = !nexPayConfig[method].enabled;
   persistNexPayConfig();
   renderNexPayAdminSettings();
   renderNexPayGateway();
 }
+
 function saveNexPayAdminSettings(){
   ['Nagad','bKash','Rocket','Upay'].forEach(method => {
     const personal = $(`nexPay_${method}_personal`);
@@ -3156,25 +3001,27 @@ function saveNexPayAdminSettings(){
     if(personal) nexPayConfig[method].personal = personal.value.trim();
     if(merchant) nexPayConfig[method].merchant = merchant.value.trim();
   });
+  if($('nexPay_Binance_id')) nexPayConfig.Binance.binanceId = $('nexPay_Binance_id').value.trim();
+  if($('nexPay_TRC20_addr')) nexPayConfig.TRC20.trc20Address = $('nexPay_TRC20_addr').value.trim();
   persistNexPayConfig();
   renderNexPayAdminSettings();
   renderNexPayGateway();
   const feedback = $('nexPayAdminFeedback');
   if(feedback){
-    feedback.textContent = '✅ NexPay-এর নম্বর ও ON/OFF সেটিংস সেভ হয়েছে।';
+    feedback.textContent = '✅ NexPay (Nagad, bKash, Rocket, Upay, Binance ID & TRC-20) সেটিংস সেভ হয়েছে।';
     feedback.style.display = 'block';
   }
 }
 
 function selectWithdrawMethod(method){
   selectedWithdrawMethod = method;
+  const isEmailWd = (method === 'PayPal' || method === 'Payoneer');
   document.querySelectorAll('.m-opt').forEach(el => el.classList.toggle('active', el.dataset.wm === method));
-  $('mfsFieldsWrap').style.display = method === 'Bank' ? 'none' : 'block';
+  $('mfsFieldsWrap').style.display = (method === 'Bank' || isEmailWd) ? 'none' : 'block';
   $('bankFieldsWrap').style.display = method === 'Bank' ? 'block' : 'none';
-  if($('mfsLabel')) $('mfsLabel').textContent = `${method} Account Number`;
-  if(method !== 'Bank' && $('mfsNumberInput') && currentUser && !getUserSavedWithdrawNumber(currentUser.id, method)){
-    $('mfsNumberInput').value = '';
-  }
+  if($('emailWdFieldsWrap')) $('emailWdFieldsWrap').style.display = isEmailWd ? 'block' : 'none';
+  if(isEmailWd && $('emailWdLabel')) $('emailWdLabel').textContent = `${method} Email Address`;
+  if(!isEmailWd && method !== 'Bank' && $('mfsLabel')) $('mfsLabel').textContent = `${method} Account Number`;
   syncUserWithdrawNumberField();
 }
 
@@ -3190,11 +3037,7 @@ function showWithdrawFeedback(msg, isErr){
 
 async function processWithdraw(e){
   e.preventDefault();
-  if(!currentUser){
-    showAuthBanner('আগে Login করুন, তারপর Withdraw করুন।');
-    goPage('page-auth');
-    return;
-  }
+  if(!currentUser){ showAuthBanner('আগে Login করুন, তারপর Withdraw করুন।'); goPage('page-auth'); return; }
   const latestUser = users.find(u => u.id === currentUser.id);
   if(latestUser) currentUser = normalizeUserFlags(latestUser);
 
@@ -3209,10 +3052,7 @@ async function processWithdraw(e){
   const usdAmt = parseFloat($('wdAmountInput').value);
   const txp = ($('wdTxPassword').value || '').trim();
   const validPass = (txp === currentUser.pass) || (currentUser.txPass && txp === currentUser.txPass);
-  if(!txp || !validPass){
-    showWithdrawFeedback('❌ ভুল পাসওয়ার্ড! আপনার অ্যাকাউন্টের পাসওয়ার্ড দিন।', true);
-    return;
-  }
+  if(!txp || !validPass){ showWithdrawFeedback('❌ ভুল পাসওয়ার্ড! আপনার অ্যাকাউন্টের পাসওয়ার্ড দিন।', true); return; }
   if(isNaN(usdAmt) || usdAmt < minRequiredUsd){
     showWithdrawFeedback(`❌ সর্বনিম্ন Withdraw পরিমাণ $${minRequiredUsd.toFixed(2)} USD (${wdSource === 'profit' ? 'Profit Balance' : 'Main Wallet'})।`, true);
     return;
@@ -3221,7 +3061,6 @@ async function processWithdraw(e){
   const currentBal = Number(currentUser.balance || 0);
   const currentProfitBal = Number(currentUser.profitableBalance || 0);
   const sourceAvail = wdSource === 'profit' ? currentProfitBal : currentBal;
-
   if(sourceAvail < usdAmt){
     showWithdrawFeedback(`❌ পর্যাপ্ত ${wdSource === 'profit' ? 'Profitable Balance' : 'ব্যালেন্স'} নেই! আপনার ব্যালেন্স $${sourceAvail.toFixed(2)} USD।`, true);
     return;
@@ -3235,25 +3074,25 @@ async function processWithdraw(e){
     const alreadyLockedBank = getUserSavedWithdrawNumber(currentUser.id, 'Bank');
     const typedBankAcc = ($('bankAccNumber').value || '').trim();
     const bAcc = alreadyLockedBank || typedBankAcc;
-    if(!bHolder || !bName || !bAcc){
-      showWithdrawFeedback('❌ ব্যাংকের নাম, অ্যাকাউন্ট হোল্ডার ও অ্যাকাউন্ট নম্বর পূরণ করুন।', true);
+    if(!bHolder || !bName || !bAcc){ showWithdrawFeedback('❌ ব্যাংকের নাম, অ্যাকাউন্ট হোল্ডার ও অ্যাকাউন্ট নম্বর পূরণ করুন।', true); return; }
+    if(!alreadyLockedBank) setUserSavedWithdrawNumber(currentUser.id, 'Bank', bAcc, false);
+    info = `${bName}${bBranch ? ` (${bBranch})` : ''} | ${bHolder} | A/C: ${bAcc}`;
+  } else if(selectedWithdrawMethod === 'PayPal' || selectedWithdrawMethod === 'Payoneer'){
+    const alreadyLockedEmail = getUserSavedWithdrawNumber(currentUser.id, selectedWithdrawMethod);
+    const typedEmail = ($('emailWdInput').value || '').trim();
+    const wdEmail = alreadyLockedEmail || typedEmail;
+    if(!wdEmail || !wdEmail.includes('@')){
+      showWithdrawFeedback(`❌ আপনার সঠিক ${selectedWithdrawMethod} ইমেইল অ্যাড্রেস লিখুন।`, true);
       return;
     }
-    if(!alreadyLockedBank){
-      setUserSavedWithdrawNumber(currentUser.id, 'Bank', bAcc, false);
-    }
-    info = `${bName}${bBranch ? ` (${bBranch})` : ''} | ${bHolder} | A/C: ${bAcc}`;
+    if(!alreadyLockedEmail) setUserSavedWithdrawNumber(currentUser.id, selectedWithdrawMethod, wdEmail, false);
+    info = `${selectedWithdrawMethod} Email: ${wdEmail}`;
   } else {
     const alreadyLockedNum = getUserSavedWithdrawNumber(currentUser.id, selectedWithdrawMethod);
     const typedNum = ($('mfsNumberInput').value || '').trim();
     const mfsNum = alreadyLockedNum || typedNum;
-    if(!mfsNum){
-      showWithdrawFeedback(`❌ আপনার ${selectedWithdrawMethod} নম্বরটি লিখুন।`, true);
-      return;
-    }
-    if(!alreadyLockedNum){
-      setUserSavedWithdrawNumber(currentUser.id, selectedWithdrawMethod, mfsNum, false);
-    }
+    if(!mfsNum){ showWithdrawFeedback(`❌ আপনার ${selectedWithdrawMethod} নম্বরটি লিখুন।`, true); return; }
+    if(!alreadyLockedNum) setUserSavedWithdrawNumber(currentUser.id, selectedWithdrawMethod, mfsNum, false);
     info = `${selectedWithdrawMethod}: ${mfsNum}`;
   }
 
@@ -3265,20 +3104,11 @@ async function processWithdraw(e){
   const updatedProfitBal = wdSource === 'profit' ? Number((currentProfitBal - usdAmt).toFixed(2)) : currentProfitBal;
 
   const wdTx = {
-    id:'WD-' + Date.now(),
-    userId:currentUser.id,
-    userName:currentUser.name,
-    type:'Withdraw',
-    source:wdSource,
-    method:selectedWithdrawMethod,
+    id:'WD-' + Date.now(), userId:currentUser.id, userName:currentUser.name, type:'Withdraw',
+    source:wdSource, method:selectedWithdrawMethod,
     accountInfo:`[${wdSource === 'profit' ? 'Profit Balance' : 'Main Wallet'}] ${info} · Gross: ৳${grossBdt.toFixed(2)} · Fee: ৳${feeBdt.toFixed(2)} · Net: ৳${netBdt.toFixed(2)} BDT`,
-    amount:usdAmt.toFixed(2),
-    grossBdtAmount:grossBdt.toFixed(2),
-    feeBdtAmount:feeBdt.toFixed(2),
-    bdtAmount:netBdt.toFixed(2),
-    refunded:false,
-    status:'Pending',
-    time:new Date().toLocaleString()
+    amount:usdAmt.toFixed(2), grossBdtAmount:grossBdt.toFixed(2), feeBdtAmount:feeBdt.toFixed(2),
+    bdtAmount:netBdt.toFixed(2), refunded:false, status:'Pending', time:new Date().toLocaleString()
   };
 
   currentUser.balance = updatedMainBal;
@@ -3286,27 +3116,19 @@ async function processWithdraw(e){
   if(!userFlagsMap || typeof userFlagsMap !== 'object') userFlagsMap = {};
   userFlagsMap[currentUser.id] = {
     ...(userFlagsMap[currentUser.id] || {}),
-    banned: Boolean(currentUser.banned),
-    locked: Boolean(currentUser.locked),
-    withdrawLocked: Boolean(currentUser.withdrawLocked),
-    balance: updatedMainBal,
-    profitableBalance: updatedProfitBal,
-    points: Number(currentUser.points || 0)
+    banned: Boolean(currentUser.banned), locked: Boolean(currentUser.locked),
+    withdrawLocked: Boolean(currentUser.withdrawLocked), balance: updatedMainBal,
+    profitableBalance: updatedProfitBal, points: Number(currentUser.points || 0)
   };
 
   walletTxs.unshift(wdTx);
-  syncCurrentUser();
-  saveState();
-  enforceUserRestrictionState();
-  renderAll();
+  syncCurrentUser(); saveState(); enforceUserRestrictionState(); renderAll();
   if(adminAuthToken) renderAdminTables();
 
   const cleanBackend = (NEXORA_BACKEND_URL || '').trim().replace(/\/+$/, '');
   if(cleanBackend){
     fetch(`${cleanBackend}/api/wallet/withdraw`, {
-      method:'POST',
-      headers:{'Content-Type':'application/json'},
-      body:JSON.stringify(wdTx)
+      method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(wdTx)
     }).catch(() => {});
   }
 
@@ -3317,7 +3139,7 @@ async function processWithdraw(e){
   showWithdrawFeedback(`✅ $${usdAmt.toFixed(2)} USD Withdraw রিকোয়েস্ট Admin Approval-এর জন্য পাঠানো হয়েছে! Net পাবেন: ৳${netBdt.toFixed(2)} BDT।`, false);
 }
 
-/* --- PRIVATE GOOGLE AUTHENTICATOR GATE & USER CONTROL --- */
+/* --- ADMIN GATE & USER CONTROL --- */
 function syncBoardInputsInAdmin(){
   if($('admBoardTitleInput')) $('admBoardTitleInput').value = localAdminConfig.boardTitle || '';
   if($('admBoardMsgInput')) $('admBoardMsgInput').value = localAdminConfig.boardMessage || '';
@@ -3331,10 +3153,8 @@ function findMatchingUsersForAdmin(query){
   const exactId = users.filter(u => u.id && u.id.toLowerCase() === q);
   if(exactId.length) return exactId;
   return users.filter(u =>
-    (u.id && u.id.toLowerCase().includes(q)) ||
-    (u.name && u.name.toLowerCase().includes(q)) ||
-    (u.phone && u.phone.toLowerCase().includes(q)) ||
-    (u.email && u.email.toLowerCase().includes(q))
+    (u.id && u.id.toLowerCase().includes(q)) || (u.name && u.name.toLowerCase().includes(q)) ||
+    (u.phone && u.phone.toLowerCase().includes(q)) || (u.email && u.email.toLowerCase().includes(q))
   );
 }
 
@@ -3342,21 +3162,12 @@ function updateTrackedUserPreview(){
   const box = $('trackedUserPreviewBox');
   if(!box) return;
   const raw = ($('targetUserId')?.value || '').trim();
-  if(!raw){
-    box.innerHTML = `<span style="color:#94a3b8">নির্দিষ্ট ইউজার ট্র্যাক করতে উপরে ID/নাম লিখুন বা Pick User থেকে সিলেক্ট করুন।</span>`;
-    return;
-  }
-  if(raw.toUpperCase() === 'ALL'){
-    box.innerHTML = `<strong style="color:#fbbf24">🌐 ALL USERS SELECTED (${users.length} Customers)</strong><div style="color:#cbd5e1;margin-top:2px">যেকোনো বাটন চাপলে সব ইউজারের অ্যাকাউন্টে একসাথে কার্যকর হবে।</div>`;
-    return;
-  }
+  if(!raw){ box.innerHTML = `<span style="color:#94a3b8">নির্দিষ্ট ইউজার ট্র্যাক করতে উপরে ID/নাম লিখুন বা Pick User থেকে সিলেক্ট করুন।</span>`; return; }
+  if(raw.toUpperCase() === 'ALL'){ box.innerHTML = `<strong style="color:#fbbf24">🌐 ALL USERS SELECTED (${users.length} Customers)</strong>`; return; }
   const matches = findMatchingUsersForAdmin(raw);
-  if(!matches.length){
-    box.innerHTML = `<span style="color:#fca5a5">❌ "${raw}" নামে বা আইডিতে কোনো ইউজার পাওয়া যায়নি।</span>`;
-    return;
-  }
+  if(!matches.length){ box.innerHTML = `<span style="color:#fca5a5">❌ "${raw}" নামে বা আইডিতে কোনো ইউজার পাওয়া যায়নি।</span>`; return; }
   if(matches.length > 1){
-    box.innerHTML = `<strong style="color:#fbbf24">🔍 ${matches.length}টি ইউজার মিলেছে (নিচে ক্লিক করে নির্দিষ্ট ইউজার সিলেক্ট করুন):</strong>` +
+    box.innerHTML = `<strong style="color:#fbbf24">🔍 ${matches.length}টি ইউজার মিলেছে:</strong>` +
       matches.slice(0, 5).map(u => `<div onclick="selectSpecificTrackedUser('${u.id}')" style="margin-top:5px;padding:5px 7px;background:#1e293b;border:1px solid #334155;border-radius:7px;cursor:pointer;display:flex;justify-content:space-between"><span><b>${u.name}</b> (${u.id})</span><span style="color:#38bdf8">$${Number(u.balance||0).toFixed(2)}</span></div>`).join('');
     return;
   }
@@ -3368,13 +3179,8 @@ function updateTrackedUserPreview(){
     </div>
     <div style="color:#cbd5e1;margin-top:4px">Phone: <b>${u.phone || '-'}</b> · Email: <b>${u.email || '-'}</b></div>
     <div style="color:#cbd5e1;margin-top:3px">Wallet: <b style="color:#4ade80">$${u.balance.toFixed(2)}</b> · Profitable: <b style="color:#38bdf8">$${u.profitableBalance.toFixed(2)}</b> · Points: <b>${u.points} Pts</b></div>
-    <div style="margin-top:5px;display:flex;gap:5px;flex-wrap:wrap">
-      <span style="padding:2px 7px;border-radius:5px;font-weight:800;background:${u.banned ? '#991b1b' : '#14532d'};color:#fff">${u.banned ? 'BANNED' : 'Not Banned'}</span>
-      <span style="padding:2px 7px;border-radius:5px;font-weight:800;background:${u.locked ? '#b45309' : '#1e3a8a'};color:#fff">${u.locked ? 'LOCKED' : 'Unlocked'}</span>
-      <span style="padding:2px 7px;border-radius:5px;font-weight:800;background:${u.withdrawLocked ? '#9a3412' : '#134e4a'};color:#fff">${u.withdrawLocked ? 'WD LOCKED' : 'WD Open'}</span>
-    </div>
     <div style="color:#cbd5e1;margin-top:6px;font-size:11px">
-      Saved WD Numbers: <b>${['Nagad','bKash','Rocket','Upay','Bank'].map(m => `${m}: ${getUserSavedWithdrawNumber(u.id, m) || 'None'}`).join(' | ')}</b>
+      Saved WD Info: <b>${['Nagad','bKash','Rocket','Upay','PayPal','Payoneer','Bank'].map(m => `${m}: ${getUserSavedWithdrawNumber(u.id, m) || 'None'}`).join(' | ')}</b>
     </div>`;
 }
 
@@ -3386,9 +3192,7 @@ function selectSpecificTrackedUser(uid){
 
 function populateUserIdSuggestions(){
   const dl = $('userIdSuggestions');
-  if(dl){
-    dl.innerHTML = users.map(u => `<option value="${u.id}">${u.name} (${u.phone || u.email || ''})</option>`).join('');
-  }
+  if(dl) dl.innerHTML = users.map(u => `<option value="${u.id}">${u.name} (${u.phone || u.email || ''})</option>`).join('');
   const dd = $('quickUserDropdown');
   if(dd){
     const curVal = $('targetUserId')?.value || '';
@@ -3407,10 +3211,7 @@ function setAdminFeedback(elId, msg, isErr){
 }
 
 let pendingAdminTabId = '';
-function openAdminShortcut(tabId){
-  pendingAdminTabId = tabId || '';
-  openAdminModal();
-}
+function openAdminShortcut(tabId){ pendingAdminTabId = tabId || ''; openAdminModal(); }
 
 function openAdminModal(){
   $('adminModal').classList.add('open');
@@ -3422,18 +3223,11 @@ function openAdminModal(){
       const tabIds = ['adm-ctrl','adm-yt','adm-pts','adm-tx','adm-users','adm-foods','adm-nexpay'];
       const tabIdx = tabIds.indexOf(pendingAdminTabId);
       const tabBtns = document.querySelectorAll('#adminBody .seg-tabs button');
-      if(tabIdx >= 0 && tabBtns[tabIdx]){
-        switchAdmView(pendingAdminTabId, tabBtns[tabIdx]);
-      }
+      if(tabIdx >= 0 && tabBtns[tabIdx]) switchAdmView(pendingAdminTabId, tabBtns[tabIdx]);
       pendingAdminTabId = '';
     }
-    syncBoardInputsInAdmin();
-    syncExecTvInputsInAdmin();
-    renderCh2AdminPlaylist();
-    syncNexPayAdminInputs();
-    refreshAdminState();
-    renderAdminTables();
-    syncAdminServerData();
+    syncBoardInputsInAdmin(); syncExecTvInputsInAdmin(); renderCh2AdminPlaylist();
+    syncNexPayAdminInputs(); refreshAdminState(); renderAdminTables(); syncAdminServerData();
   } else {
     $('adminGate').style.display = 'block';
     $('adminBody').style.display = 'none';
@@ -3457,13 +3251,8 @@ function submitPermanentAdminLogin(e){
   if($('adminGateFeedback')) $('adminGateFeedback').style.display = 'none';
   $('adminGate').style.display = 'none';
   $('adminBody').style.display = 'block';
-  populateUserIdSuggestions();
-  syncBoardInputsInAdmin();
-  syncExecTvInputsInAdmin();
-  renderCh2AdminPlaylist();
-  syncNexPayAdminInputs();
-  refreshAdminState();
-  renderAdminTables();
+  populateUserIdSuggestions(); syncBoardInputsInAdmin(); syncExecTvInputsInAdmin();
+  renderCh2AdminPlaylist(); syncNexPayAdminInputs(); refreshAdminState(); renderAdminTables();
 }
 
 function logoutAdmin(){
@@ -3474,49 +3263,22 @@ function logoutAdmin(){
 }
 
 function sendUserAction(action){
-  if(!adminAuthToken){
-    adminAuthToken = 'totp-session-' + Date.now();
-  }
+  if(!adminAuthToken) adminAuthToken = 'totp-session-' + Date.now();
   const targetInputEl = document.getElementById('targetUserId');
   const rawId = (targetInputEl && targetInputEl.value ? targetInputEl.value : '').trim();
-  if(!rawId){
-    setAdminFeedback('userActionFeedback', '❌ আগে নির্দিষ্ট ইউজারের ID/নাম লিখুন বা Pick User থেকে সিলেক্ট করুন।', true);
-    if(targetInputEl) targetInputEl.focus();
-    return;
-  }
+  if(!rawId){ setAdminFeedback('userActionFeedback', '❌ আগে নির্দিষ্ট ইউজারের ID/নাম লিখুন।', true); return; }
 
   const deltaEl = document.getElementById('balanceDeltaInput');
   const balanceDelta = action === 'BALANCE' ? parseFloat(deltaEl ? deltaEl.value : '') : undefined;
-  if(action === 'BALANCE' && isNaN(balanceDelta)){
-    setAdminFeedback('userActionFeedback', '❌ সঠিক ব্যালেন্স পরিমাণ (+ বা -) লিখুন।', true);
-    return;
-  }
+  if(action === 'BALANCE' && isNaN(balanceDelta)){ setAdminFeedback('userActionFeedback', '❌ সঠিক ব্যালেন্স পরিমাণ (+ বা -) লিখুন।', true); return; }
 
   const isAll = rawId.toUpperCase() === 'ALL';
   const targets = findMatchingUsersForAdmin(rawId);
-
-  if(!targets.length){
-    setAdminFeedback('userActionFeedback', '❌ "' + rawId + '" আইডি বা নামে কোনো ইউজার পাওয়া যায়নি।', true);
-    return;
-  }
-  if(!isAll && targets.length > 1){
-    setAdminFeedback('userActionFeedback', '⚠️ একাধিক ইউজার মিলেছে (' + targets.length + 'জন)। উপরের বক্স থেকে নির্দিষ্ট ইউজার ক্লিক করে সিলেক্ট করুন।', true);
-    updateTrackedUserPreview();
-    return;
-  }
-
-  const actionLabels = {
-    BAN:'Account Ban',
-    UNBAN:'Account Unban',
-    LOCK:'Account Lock',
-    UNLOCK:'Account Unlock',
-    WITHDRAW_LOCK:'Withdraw Lock',
-    WITHDRAW_UNLOCK:'Withdraw Unlock',
-    BALANCE:'Balance (' + (balanceDelta >= 0 ? '+' : '') + (isNaN(balanceDelta) ? '0.00' : balanceDelta.toFixed(2)) + ')'
-  };
+  if(!targets.length){ setAdminFeedback('userActionFeedback', '❌ কোনো ইউজার পাওয়া যায়নি।', true); return; }
+  if(!isAll && targets.length > 1){ setAdminFeedback('userActionFeedback', '⚠️ একাধিক ইউজার মিলেছে। নির্দিষ্ট ইউজার সিলেক্ট করুন।', true); updateTrackedUserPreview(); return; }
 
   if(!userFlagsMap || typeof userFlagsMap !== 'object') userFlagsMap = {};
-  targets.forEach(function(u){
+  targets.forEach(u => {
     const base = normalizeUserFlags(u);
     if(action === 'BAN') base.banned = true;
     if(action === 'UNBAN') base.banned = false;
@@ -3524,161 +3286,65 @@ function sendUserAction(action){
     if(action === 'UNLOCK') base.locked = false;
     if(action === 'WITHDRAW_LOCK') base.withdrawLocked = true;
     if(action === 'WITHDRAW_UNLOCK') base.withdrawLocked = false;
-    if(action === 'BALANCE'){
-      base.balance = Number(Math.max(0, base.balance + balanceDelta).toFixed(2));
-    }
+    if(action === 'BALANCE') base.balance = Number(Math.max(0, base.balance + balanceDelta).toFixed(2));
     userFlagsMap[base.id] = {
-      banned: Boolean(base.banned),
-      locked: Boolean(base.locked),
-      withdrawLocked: Boolean(base.withdrawLocked),
-      balance: Number(base.balance || 0),
-      profitableBalance: Number(base.profitableBalance || 0),
-      points: Number(base.points || 0)
+      banned: Boolean(base.banned), locked: Boolean(base.locked), withdrawLocked: Boolean(base.withdrawLocked),
+      balance: Number(base.balance || 0), profitableBalance: Number(base.profitableBalance || 0), points: Number(base.points || 0)
     };
     Object.assign(u, base);
-
-    if(currentUser && currentUser.id === base.id){
-      currentUser = Object.assign({}, base);
-    }
+    if(currentUser && currentUser.id === base.id) currentUser = Object.assign({}, base);
   });
 
-  if(!isAll && targets.length === 1 && targetInputEl){
-    targetInputEl.value = targets[0].id;
-  }
-  if(action === 'BALANCE' && deltaEl){
-    deltaEl.value = '';
-  }
-
-  saveState();
-  enforceUserRestrictionState();
-  renderAll();
-  renderAdminTables();
-  refreshAdminState();
-  updateTrackedUserPreview();
-
-  const targetSummary = isAll ? ('ALL (' + targets.length + ' Users)') : (targets[0].name + ' [' + targets[0].id + ']');
-  setAdminFeedback('userActionFeedback', '✅ ' + targetSummary + ' — "' + actionLabels[action] + '" সফলভাবে কার্যকর হয়েছে।', false);
+  if(!isAll && targets.length === 1 && targetInputEl) targetInputEl.value = targets[0].id;
+  if(action === 'BALANCE' && deltaEl) deltaEl.value = '';
+  saveState(); enforceUserRestrictionState(); renderAll(); renderAdminTables(); refreshAdminState(); updateTrackedUserPreview();
+  setAdminFeedback('userActionFeedback', `✅ "${action}" সফলভাবে কার্যকর হয়েছে।`, false);
 }
 
 function adminMoveUserProfitToMain(){
-  if(!adminAuthToken){
-    adminAuthToken = 'totp-session-' + Date.now();
-  }
+  if(!adminAuthToken) adminAuthToken = 'totp-session-' + Date.now();
   const targetInputEl = document.getElementById('targetUserId');
   const rawId = (targetInputEl && targetInputEl.value ? targetInputEl.value : '').trim();
-  if(!rawId){
-    setAdminFeedback('userActionFeedback', '❌ আগে নির্দিষ্ট ইউজারের ID/নাম লিখুন বা Pick User থেকে সিলেক্ট করুন।', true);
-    if(targetInputEl) targetInputEl.focus();
-    return;
-  }
-
+  if(!rawId){ setAdminFeedback('userActionFeedback', '❌ আগে নির্দিষ্ট ইউজারের ID/নাম লিখুন।', true); return; }
   const isAll = rawId.toUpperCase() === 'ALL';
   const targets = findMatchingUsersForAdmin(rawId);
-
-  if(!targets.length){
-    setAdminFeedback('userActionFeedback', '❌ "' + rawId + '" আইডি বা নামে কোনো ইউজার পাওয়া যায়নি।', true);
-    return;
-  }
-  if(!isAll && targets.length > 1){
-    setAdminFeedback('userActionFeedback', '⚠️ একাধিক ইউজার মিলেছে (' + targets.length + 'জন)। উপরের বক্স থেকে নির্দিষ্ট ইউজার ক্লিক করে সিলেক্ট করুন।', true);
-    updateTrackedUserPreview();
-    return;
-  }
+  if(!targets.length){ setAdminFeedback('userActionFeedback', '❌ কোনো ইউজার পাওয়া যায়নি।', true); return; }
+  if(!isAll && targets.length > 1){ setAdminFeedback('userActionFeedback', '⚠️ একাধিক ইউজার মিলেছে।', true); return; }
 
   if(!userFlagsMap || typeof userFlagsMap !== 'object') userFlagsMap = {};
-  let movedTotalUsd = 0;
-  let movedUsersCount = 0;
-
-  targets.forEach(function(u){
+  let movedTotalUsd = 0, movedUsersCount = 0;
+  targets.forEach(u => {
     const base = normalizeUserFlags(u);
     const pBal = Number((Number(base.profitableBalance) || 0).toFixed(2));
     if(pBal <= 0) return;
-
     const newMain = Number((Number(base.balance || 0) + pBal).toFixed(2));
-    base.balance = newMain;
-    base.profitableBalance = 0;
-
-    userFlagsMap[base.id] = {
-      banned: Boolean(base.banned),
-      locked: Boolean(base.locked),
-      withdrawLocked: Boolean(base.withdrawLocked),
-      balance: newMain,
-      profitableBalance: 0,
-      points: Number(base.points || 0)
-    };
+    base.balance = newMain; base.profitableBalance = 0;
+    userFlagsMap[base.id] = { banned: Boolean(base.banned), locked: Boolean(base.locked), withdrawLocked: Boolean(base.withdrawLocked), balance: newMain, profitableBalance: 0, points: Number(base.points || 0) };
     Object.assign(u, base);
-
-    if(currentUser && currentUser.id === base.id){
-      currentUser = Object.assign({}, base);
-    }
-
-    walletTxs.unshift({
-      id: 'TRF-' + Date.now().toString(36).toUpperCase() + '-' + Math.floor(Math.random() * 90 + 10),
-      userId: base.id,
-      userName: base.name,
-      type: 'Transfer',
-      method: 'Admin · Profit → Main Wallet',
-      accountInfo: `Admin moved $${pBal.toFixed(2)} USD from Profitable Balance to Main Balance`,
-      amount: pBal.toFixed(2),
-      status: 'Completed',
-      time: new Date().toLocaleString()
-    });
-
+    if(currentUser && currentUser.id === base.id) currentUser = Object.assign({}, base);
+    walletTxs.unshift({ id:'TRF-'+Date.now().toString(36).toUpperCase(), userId:base.id, userName:base.name, type:'Transfer', method:'Admin · Profit → Main Wallet', accountInfo:`Admin moved $${pBal.toFixed(2)} USD`, amount:pBal.toFixed(2), status:'Completed', time:new Date().toLocaleString() });
     movedTotalUsd = Number((movedTotalUsd + pBal).toFixed(2));
     movedUsersCount++;
   });
 
-  if(movedUsersCount === 0){
-    setAdminFeedback('userActionFeedback', '⚠️ সিলেক্ট করা ইউজারের Profitable Balance শূন্য ($0.00) রয়েছে।', true);
-    return;
-  }
-
-  saveState();
-  enforceUserRestrictionState();
-  renderAll();
-  renderAdminTables();
-  refreshAdminState();
-  updateTrackedUserPreview();
-
-  const label = (!isAll && targets.length === 1)
-    ? `${targets[0].name} [${targets[0].id}]`
-    : `${movedUsersCount} Users`;
-  setAdminFeedback('userActionFeedback', `✅ ${label} এর $${movedTotalUsd.toFixed(2)} USD Profitable Balance সফলভাবে Main Balance-এ পাঠানো হয়েছে।`, false);
+  if(!movedUsersCount){ setAdminFeedback('userActionFeedback', '⚠️ Profitable Balance শূন্য ($0.00)।', true); return; }
+  saveState(); enforceUserRestrictionState(); renderAll(); renderAdminTables(); refreshAdminState(); updateTrackedUserPreview();
+  setAdminFeedback('userActionFeedback', `✅ $${movedTotalUsd.toFixed(2)} USD Profitable Balance Main Balance-এ পাঠানো হয়েছে।`, false);
 }
 
 function adminChangeUserWithdrawNumber(){
   const targetInputEl = document.getElementById('targetUserId');
   const rawId = (targetInputEl && targetInputEl.value ? targetInputEl.value : '').trim();
-  if(!rawId){
-    setAdminFeedback('userActionFeedback', '❌ আগে নির্দিষ্ট ইউজারের ID/নাম লিখুন বা Pick User থেকে সিলেক্ট করুন।', true);
-    return;
-  }
+  if(!rawId){ setAdminFeedback('userActionFeedback', '❌ আগে নির্দিষ্ট ইউজারের ID/নাম লিখুন।', true); return; }
   const method = ($('admWdMethodSelect')?.value || 'Nagad').trim();
   const newNum = ($('admWdNewNumberInput')?.value || '').trim();
-  if(!newNum){
-    setAdminFeedback('userActionFeedback', `❌ নতুন ${method} নম্বরটি লিখুন।`, true);
-    return;
-  }
+  if(!newNum){ setAdminFeedback('userActionFeedback', `❌ নতুন ${method} নম্বর/ইমেইল লিখুন।`, true); return; }
   const matches = findMatchingUsersForAdmin(rawId);
-  if(!matches.length){
-    setAdminFeedback('userActionFeedback', `❌ "${rawId}" নামে বা আইডিতে কোনো ইউজার পাওয়া যায়নি।`, true);
-    return;
-  }
-  if(matches.length > 1 && rawId.toUpperCase() !== 'ALL'){
-    setAdminFeedback('userActionFeedback', '⚠️ একাধিক ইউজার মিলেছে। নির্দিষ্ট ইউজার সিলেক্ট করুন।', true);
-    updateTrackedUserPreview();
-    return;
-  }
-  matches.forEach(u => {
-    setUserSavedWithdrawNumber(u.id, method, newNum, true);
-  });
+  if(!matches.length){ setAdminFeedback('userActionFeedback', '❌ কোনো ইউজার পাওয়া যায়নি।', true); return; }
+  matches.forEach(u => setUserSavedWithdrawNumber(u.id, method, newNum, true));
   if($('admWdNewNumberInput')) $('admWdNewNumberInput').value = '';
-  saveState();
-  syncUserWithdrawNumberField();
-  updateTrackedUserPreview();
-  renderAdminTables();
-  const labelTarget = matches.length === 1 ? `${matches[0].name} [${matches[0].id}]` : `${matches.length} Users`;
-  setAdminFeedback('userActionFeedback', `✅ ${labelTarget} এর ${method} Withdraw নম্বর পার্মানেন্টভাবে "${newNum}" এ আপডেট করা হয়েছে।`, false);
+  saveState(); syncUserWithdrawNumberField(); updateTrackedUserPreview(); renderAdminTables();
+  setAdminFeedback('userActionFeedback', `✅ ${method} তথ্য "${newNum}" এ আপডেট হয়েছে।`, false);
 }
 
 async function syncAdminServerData(){
@@ -3689,16 +3355,13 @@ async function syncAdminServerData(){
       const data = await res.json();
       if(Array.isArray(data?.walletTxs) && data.walletTxs.length){
         data.walletTxs.forEach(srvTx => {
-          if(!walletTxs.some(localTx => localTx.id === srvTx.id)){
-            walletTxs.unshift(srvTx);
-          }
+          if(!walletTxs.some(localTx => localTx.id === srvTx.id)) walletTxs.unshift(srvTx);
         });
         saveState();
       }
     } catch(e){}
   }
-  renderAdminTables();
-  refreshAdminState();
+  renderAdminTables(); refreshAdminState();
 }
 
 function refreshAdminState(){
@@ -3744,13 +3407,10 @@ function admApproveTx(i, st){
   if(st === 'Approved' && tx.type === 'Recharge' && tx.status !== 'Approved' && tx.status !== 'Completed'){
     if(u){
       const restored = Number((Number(u.balance || 0) + amtUsd).toFixed(2));
-      u.balance = restored;
-      u.firstRechargeDone = true;
+      u.balance = restored; u.firstRechargeDone = true;
       if(!userFlagsMap[u.id]) userFlagsMap[u.id] = {};
       userFlagsMap[u.id].balance = restored;
-      if(currentUser && currentUser.id === u.id){
-        currentUser = normalizeUserFlags(u);
-      }
+      if(currentUser && currentUser.id === u.id) currentUser = normalizeUserFlags(u);
     }
   } else if(st === 'Rejected' && tx.type === 'Withdraw' && tx.status !== 'Rejected' && !tx.refunded){
     if(u){
@@ -3764,16 +3424,12 @@ function admApproveTx(i, st){
         u.balance = restoredBal;
         userFlagsMap[u.id].balance = restoredBal;
       }
-      if(currentUser && currentUser.id === u.id){
-        currentUser = normalizeUserFlags(u);
-      }
+      if(currentUser && currentUser.id === u.id) currentUser = normalizeUserFlags(u);
     }
     tx.refunded = true;
   }
   tx.status = st;
-  saveState();
-  renderAdminTables();
-  renderAll();
+  saveState(); renderAdminTables(); renderAll();
 }
 
 function admDeliverGift(i){ giftOrders[i].status = 'Delivered'; saveState(); renderAdminTables(); renderAll(); }
@@ -3783,9 +3439,8 @@ function handleAdminFoodFileUpload(i, fileInput){
   if(!file) return;
   const reader = new FileReader();
   reader.onload = ev => {
-    const dataUrl = ev.target.result;
-    if($('admFImg-' + i)) $('admFImg-' + i).value = dataUrl;
-    if($('admFThumb-' + i)) $('admFThumb-' + i).src = dataUrl;
+    if($('admFImg-' + i)) $('admFImg-' + i).value = ev.target.result;
+    if($('admFThumb-' + i)) $('admFThumb-' + i).src = ev.target.result;
   };
   reader.readAsDataURL(file);
 }
@@ -3798,9 +3453,7 @@ function admSaveFoodItem(i){
   if(nameVal) foods[i].name = nameVal;
   foods[i].price = priceVal;
   if(imgVal) foods[i].img = imgVal;
-  saveState();
-  renderFoodFrame();
-  renderAdminTables();
+  saveState(); renderFoodFrame(); renderAdminTables();
 }
 
 function renderAdminTables(){
@@ -3814,7 +3467,7 @@ function renderAdminTables(){
       return `<tr>
         <td><strong>${t.userName || 'User'}</strong><div style="font-size:10px;color:#94a3b8">${t.userId || ''}</div></td>
         <td><span style="font-weight:800;color:${t.type === 'Withdraw' ? '#fb923c' : '#38bdf8'}">${t.type}</span><div style="font-size:10.5px;color:#cbd5e1">${t.accountInfo || t.method || ''}</div><div style="font-size:9.5px;color:#94a3b8">${t.time || ''}</div></td>
-        <td><strong>$${t.amount}</strong>${t.bdtAmount ? `<div style="font-size:10.5px;color:#fbbf24">Net: ৳${t.bdtAmount}</div>` : ''}${t.feeBdtAmount ? `<div style="font-size:9.5px;color:#cbd5e1">Fee: ৳${t.feeBdtAmount}</div>` : ''}</td>
+        <td><strong>$${t.amount}</strong>${t.bdtAmount ? `<div style="font-size:10.5px;color:#fbbf24">Net: ৳${t.bdtAmount}</div>` : ''}</td>
         <td><span style="font-weight:900;color:${stColor}">${t.status}${t.refunded ? ' (Refunded)' : ''}</span></td>
         <td><div class="admin-action-pair"><button type="button" class="admin-btn-approve" onclick="admApproveTx(${i},'Approved')">Approved</button><button type="button" class="admin-btn-reject" onclick="admApproveTx(${i},'Rejected')">Reject</button></div></td>
       </tr>`;
@@ -3826,14 +3479,9 @@ function renderAdminTables(){
   if($('admUsersTbl')){
     $('admUsersTbl').innerHTML = `<tr><th>ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Wallet</th><th>Profitable</th><th>Pts</th><th>Ban</th><th>Lock</th><th>WD Lock</th></tr>` + (users.length ? users.map(u => {
       const nu = normalizeUserFlags(u);
-      return `<tr onclick="selectSpecificTrackedUser('${nu.id}');switchAdmView('adm-ctrl',document.querySelector('#adminBody .seg-tabs button'))" style="cursor:pointer" title="Click to select ID">
-        <td><strong>${nu.id}</strong></td>
-        <td>${nu.name}</td>
-        <td>${nu.email || '-'}</td>
-        <td>${nu.phone || '-'}</td>
-        <td>$${nu.balance.toFixed(2)}</td>
-        <td style="color:#4ade80;font-weight:800">$${nu.profitableBalance.toFixed(2)}</td>
-        <td>${nu.points} Pts</td>
+      return `<tr onclick="selectSpecificTrackedUser('${nu.id}');switchAdmView('adm-ctrl',document.querySelector('#adminBody .seg-tabs button'))" style="cursor:pointer">
+        <td><strong>${nu.id}</strong></td><td>${nu.name}</td><td>${nu.email || '-'}</td><td>${nu.phone || '-'}</td>
+        <td>$${nu.balance.toFixed(2)}</td><td style="color:#4ade80;font-weight:800">$${nu.profitableBalance.toFixed(2)}</td><td>${nu.points} Pts</td>
         <td>${nu.banned ? '<span style="color:#f87171;font-weight:800">BANNED</span>' : 'No'}</td>
         <td>${nu.locked ? '<span style="color:#fbbf24;font-weight:800">LOCKED</span>' : 'No'}</td>
         <td>${nu.withdrawLocked ? '<span style="color:#fb923c;font-weight:800">WD LOCK</span>' : 'No'}</td>
@@ -3846,8 +3494,7 @@ function renderAdminTables(){
       ? taskCompletions.filter(c => {
           const uObj = users.find(u => u.id === c.userId);
           const uName = (uObj ? uObj.name : (c.userName || '')).toLowerCase();
-          const uid = String(c.userId || '').toLowerCase();
-          return uid.includes(qFilter) || uName.includes(qFilter);
+          return String(c.userId || '').toLowerCase().includes(qFilter) || uName.includes(qFilter);
         })
       : taskCompletions;
     $('admQuizPtsTbl').innerHTML = `<tr><th>User &amp; ID</th><th>Task &amp; Source</th><th>Score</th><th>Bonus</th><th>Current Pts</th><th>Time</th></tr>` + (filteredCompletions.length ? filteredCompletions.map(c => {
@@ -3870,21 +3517,12 @@ function renderAdminTables(){
       <div class="food-admin-card">
         <div class="food-admin-top">
           <img id="admFThumb-${i}" src="${f.img}" alt="${f.name}" class="food-admin-thumb">
-          <div style="flex:1">
-            <label style="margin:0 0 2px">Food Name #${i + 1}</label>
-            <input id="admFName-${i}" type="text" value="${f.name}" style="margin:0;padding:7px 9px;font-size:12px">
-          </div>
-          <div style="width:86px">
-            <label style="margin:0 0 2px">Price ($)</label>
-            <input id="admFPrice-${i}" type="number" min="3" step="0.01" value="${f.price}" style="margin:0;padding:7px 8px;font-size:12px">
-          </div>
+          <div style="flex:1"><label style="margin:0 0 2px">Food Name #${i + 1}</label><input id="admFName-${i}" type="text" value="${f.name}" style="margin:0;padding:7px 9px;font-size:12px"></div>
+          <div style="width:86px"><label style="margin:0 0 2px">Price ($)</label><input id="admFPrice-${i}" type="number" min="3" step="0.01" value="${f.price}" style="margin:0;padding:7px 8px;font-size:12px"></div>
         </div>
         <div style="display:flex;gap:6px;align-items:center">
           <input id="admFImg-${i}" type="text" value="${f.img}" placeholder="Image URL or uploaded pic" style="margin:0;padding:7px 9px;font-size:11.5px;flex:1">
-          <label style="margin:0;background:#334155;color:#fff;padding:7px 9px;border-radius:9px;font-size:11px;white-space:nowrap;cursor:pointer">
-            Upload Pic
-            <input type="file" accept="image/*" style="display:none" onchange="handleAdminFoodFileUpload(${i}, this)">
-          </label>
+          <label style="margin:0;background:#334155;color:#fff;padding:7px 9px;border-radius:9px;font-size:11px;white-space:nowrap;cursor:pointer">Upload Pic<input type="file" accept="image/*" style="display:none" onchange="handleAdminFoodFileUpload(${i}, this)"></label>
           <button type="button" class="admin-btn-gold" style="padding:7px 12px;border-radius:9px;border:0;font-size:11.5px;white-space:nowrap" onclick="admSaveFoodItem(${i})">Save</button>
         </div>
       </div>`).join('');
@@ -3893,13 +3531,7 @@ function renderAdminTables(){
 
 function updateLiveTimersOnly(){
   const now = Date.now();
-  const didAutoReturnMain = settleExpiredMainBalanceHolds(now);
-  if(didAutoReturnMain){
-    saveState();
-    renderAll();
-    return;
-  }
-
+  if(settleExpiredMainBalanceHolds(now)){ saveState(); renderAll(); return; }
   enforceUserRestrictionState();
   updateDigitalClock();
   if(!currentUser) return;
@@ -3919,25 +3551,13 @@ function updateLiveTimersOnly(){
     if(!fname || !buyBtn) return;
     const activeLock = getActivePackageLock(currentUser.id, fname, now);
     if(activeLock && activeLock.remainingMs > 0){
-      buyBtn.textContent = 'LOCKED';
-      buyBtn.classList.add('pkg-locked-red');
-      buyBtn.disabled = true;
-      buyBtn.removeAttribute('onclick');
-      if(timerEl){
-        timerEl.className = 'lock-left-label';
-        timerEl.textContent = formatTimer(activeLock.remainingMs);
-      }
+      buyBtn.textContent = 'LOCKED'; buyBtn.classList.add('pkg-locked-red'); buyBtn.disabled = true; buyBtn.removeAttribute('onclick');
+      if(timerEl){ timerEl.className = 'lock-left-label'; timerEl.textContent = formatTimer(activeLock.remainingMs); }
     } else {
       if(buyBtn.classList.contains('pkg-locked-red')){
-        buyBtn.textContent = 'PURCHASE';
-        buyBtn.classList.remove('pkg-locked-red');
-        buyBtn.disabled = false;
-        buyBtn.setAttribute('onclick', `openInvestModal(${idx})`);
+        buyBtn.textContent = 'PURCHASE'; buyBtn.classList.remove('pkg-locked-red'); buyBtn.disabled = false; buyBtn.setAttribute('onclick', `openInvestModal(${idx})`);
       }
-      if(timerEl){
-        timerEl.className = 'smallprint';
-        timerEl.textContent = '7d Unlock';
-      }
+      if(timerEl){ timerEl.className = 'smallprint'; timerEl.textContent = '7d Unlock'; }
     }
   });
 
@@ -3947,153 +3567,42 @@ function updateLiveTimersOnly(){
     if(!btn || !fname) return;
     const meta = getFoodImgClaimMeta(fname);
     btn.className = `img-profit-claim-btn ${meta.cls}`;
-    btn.textContent = meta.label;
-    btn.disabled = Boolean(meta.disabled);
-    btn.title = meta.title || '';
-    if(meta.onclick){
-      btn.setAttribute('onclick', meta.onclick);
-    } else {
-      btn.removeAttribute('onclick');
-    }
+    btn.textContent = meta.label; btn.disabled = Boolean(meta.disabled); btn.title = meta.title || '';
+    if(meta.onclick) btn.setAttribute('onclick', meta.onclick); else btn.removeAttribute('onclick');
   });
 }
-
 
 let appLangMode = safeGet('nx_lang_mode_v11', 'en');
 if(appLangMode !== 'bn' && appLangMode !== 'en') appLangMode = 'en';
 
 const I18N_MAP = {
   bn: {
-    badge: '🇧🇩 বাংলা',
-    authTitle: 'NEXORA-এ যুক্ত হোন',
-    authSub: 'মাত্র কয়েক সেকেন্ডেই আপনার নতুন অ্যাকাউন্ট তৈরি করুন।',
-    loginTitle: 'স্বাগতম! লগইন করুন',
-    loginSub: 'আপনার ড্যাশবোর্ড, ডেইলি টাস্ক ও ওয়ালেট অ্যাক্সেস করতে লগইন করুন।',
-    stepSignup: 'রেজিস্টার',
-    stepSignin: 'লগইন',
-    wdLockedMsg: '🔒 আপনার অ্যাকাউন্টে Withdraw Lock (WD Lock) চালু আছে।',
-    pAuth: '১. অ্যাকাউন্ট',
-    pWork: '২. ডেইলি ওয়ার্ক',
-    pFood: '৩. ফুড ফ্রেম',
-    pRewards: '৪. স্পিন ও গিফট',
-    pWallet: '৫. ওয়ালেট',
-    pMore: '৬. পার্টনার ও অ্যাডমিন',
-    navAuth: 'অ্যাকাউন্ট',
-    navWork: 'ওয়ার্ক',
-    navFood: 'ফুড',
-    navGifts: 'গিফট',
-    navWallet: 'ওয়ালেট',
-    navMore: 'আরও',
-    wRecharge: 'রিচার্জ (BDT → USD)',
-    wWithdraw: 'উইথড্র (USD → BDT)',
-    spinBtn: 'পয়েন্টের জন্য স্পিন করুন',
-    adminOpen: 'অ্যাডমিন কন্ট্রোল প্যানেল খুলুন',
-    installTitle: 'NEXORA অ্যাপ ইনস্টল করুন',
-    installHint: 'দ্রুত ব্যবহারের জন্য ফোনের হোম স্ক্রিনে অ্যাপটি যুক্ত করুন।',
-    installBtn: 'ইনস্টল করুন',
-    suBtn: 'রেজিস্টার ও এগিয়ে যান',
-    siBtn: 'ড্যাশবোর্ডে লগইন করুন',
-    forgotBtn: 'পাসওয়ার্ড ভুলে গেছেন?',
-    wdSubmitBtn: 'উইথড্র রিকোয়েস্ট সাবমিট করুন',
-    npaySubmitBtn: 'পেমেন্ট সম্পন্ন করুন',
-    npayHelp: 'আপনার পছন্দের পেমেন্ট মাধ্যম নির্বাচন করে নির্ধারিত নম্বরে অর্থ পাঠান এবং সঠিক তথ্য দিয়ে দ্রুত ও নিরাপদে রিচার্জ সম্পন্ন করুন।',
-    npayFootnote: 'পেমেন্ট প্রসেস সম্পন্ন হওয়ার সাথে সাথে সমপরিমাণ USD ব্যালেন্স স্বয়ংক্রিয়ভাবে আপনার ওয়ালেটে যুক্ত হয়ে যাবে।'
+    badge:'🇧🇩 বাংলা', authTitle:'NEXORA-এ যুক্ত হোন', authSub:'মাত্র কয়েক সেকেন্ডেই আপনার নতুন অ্যাকাউন্ট তৈরি করুন।',
+    loginTitle:'স্বাগতম! লগইন করুন', loginSub:'আপনার ড্যাশবোর্ড, ডেইলি টাস্ক ও ওয়ালেট অ্যাক্সেস করতে লগইন করুন।',
+    stepSignup:'রেজিস্টার', stepSignin:'লগইন', wdLockedMsg:'🔒 আপনার অ্যাকাউন্টে Withdraw Lock (WD Lock) চালু আছে।',
+    pAuth:'১. অ্যাকাউন্ট', pWork:'২. ডেইলি ওয়ার্ক', pFood:'৩. ফুড ফ্রেম', pRewards:'৪. স্পিন ও গিফট', pWallet:'৫. ওয়ালেট', pMore:'৬. পার্টনার ও অ্যাডমিন',
+    navAuth:'অ্যাকাউন্ট', navWork:'ওয়ার্ক', navFood:'ফুড', navGifts:'গিফট', navWallet:'ওয়ালেট', navMore:'আরও',
+    wRecharge:'রিচার্জ (BDT → USD)', wWithdraw:'উইথড্র (USD → BDT)', spinBtn:'পয়েন্টের জন্য স্পিন করুন',
+    adminOpen:'অ্যাডমিন কন্ট্রোল প্যানেল খুলুন', installTitle:'NEXORA অ্যাপ ইনস্টল করুন', installHint:'দ্রুত ব্যবহারের জন্য ফোনের হোম স্ক্রিনে অ্যাপটি যুক্ত করুন।',
+    installBtn:'ইনস্টল করুন', suBtn:'রেজিস্টার ও এগিয়ে যান', siBtn:'ড্যাশবোর্ডে লগইন করুন', forgotBtn:'পাসওয়ার্ড ভুলে গেছেন?',
+    wdSubmitBtn:'উইথড্র রিকোয়েস্ট সাবমিট করুন', npaySubmitBtn:'পেমেন্ট সম্পন্ন করুন',
+    npayHelp:'আপনার পছন্দের পেমেন্ট মাধ্যম নির্বাচন করে নির্ধারিত নম্বরে বা অ্যাড্রেসে অর্থ পাঠান এবং সঠিক তথ্য দিয়ে দ্রুত ও নিরাপদে রিচার্জ সম্পন্ন করুন।',
+    npayFootnote:'পেমেন্ট প্রসেস সম্পন্ন হওয়ার সাথে সাথে সমপরিমাণ USD ব্যালেন্স স্বয়ংক্রিয়ভাবে আপনার ওয়ালেটে যুক্ত হয়ে যাবে।'
   },
   en: {
-    badge: '🇬🇧 English',
-    authTitle: 'Join NEXORA',
-    authSub: 'Start your journey with NEXORA in just a few seconds.',
-    loginTitle: 'Welcome Back',
-    loginSub: 'Log in to access your dashboard, daily tasks, and wallet.',
-    stepSignup: 'Register',
-    stepSignin: 'Login',
-    wdLockedMsg: '🔒 Withdraw Lock (WD Lock) is active on your account.',
-    pAuth: '1. Account',
-    pWork: '2. Daily Work',
-    pFood: '3. Food Frame',
-    pRewards: '4. Spin & Gifts',
-    pWallet: '5. Wallet',
-    pMore: '6. Partners & Admin',
-    navAuth: 'Account',
-    navWork: 'Work',
-    navFood: 'Food',
-    navGifts: 'Gifts',
-    navWallet: 'Wallet',
-    navMore: 'More',
-    wRecharge: 'Recharge (BDT → USD)',
-    wWithdraw: 'Withdraw (USD → BDT)',
-    spinBtn: 'Spin Now for Daily Points',
-    adminOpen: 'Open Admin Control Panel',
-    installTitle: 'Install NEXORA App',
-    installHint: 'Add to your phone home screen for fast app access.',
-    installBtn: 'Install App',
-    suBtn: 'Register & Continue',
-    siBtn: 'Login to Dashboard',
-    forgotBtn: 'Forgot Password?',
-    wdSubmitBtn: 'Submit Withdrawal Request',
-    npaySubmitBtn: 'Complete Payment',
-    npayHelp: 'Select your preferred payment method, send money to the designated number, and submit accurate details for fast & secure recharge.',
-    npayFootnote: 'As soon as the payment is processed, the equivalent USD balance will be automatically added to your wallet.'
+    badge:'🇬🇧 English', authTitle:'Join NEXORA', authSub:'Start your journey with NEXORA in just a few seconds.',
+    loginTitle:'Welcome Back', loginSub:'Log in to access your dashboard, daily tasks, and wallet.',
+    stepSignup:'Register', stepSignin:'Login', wdLockedMsg:'🔒 Withdraw Lock (WD Lock) is active on your account.',
+    pAuth:'1. Account', pWork:'2. Daily Work', pFood:'3. Food Frame', pRewards:'4. Spin & Gifts', pWallet:'5. Wallet', pMore:'6. Partners & Admin',
+    navAuth:'Account', navWork:'Work', navFood:'Food', navGifts:'Gifts', navWallet:'Wallet', navMore:'More',
+    wRecharge:'Recharge (BDT → USD)', wWithdraw:'Withdraw (USD → BDT)', spinBtn:'Spin Now for Daily Points',
+    adminOpen:'Open Admin Control Panel', installTitle:'Install NEXORA App', installHint:'Add to your phone home screen for fast app access.',
+    installBtn:'Install App', suBtn:'Register & Continue', siBtn:'Login to Dashboard', forgotBtn:'Forgot Password?',
+    wdSubmitBtn:'Submit Withdrawal Request', npaySubmitBtn:'Complete Payment',
+    npayHelp:'Select your preferred payment method, send money to the designated number or address, and submit accurate details for fast & secure recharge.',
+    npayFootnote:'As soon as the payment is processed, the equivalent USD balance will be automatically added to your wallet.'
   }
 };
-
-const TEXT_DICTIONARY_EN_TO_BN = [
-  ['Full Name', 'পূর্ণ নাম'],
-  ['Email', 'ইমেইল'],
-  ['Phone Number', 'ফোন নম্বর'],
-  ['Password (Min 6 chars)', 'পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)'],
-  ['Referral Code (Optional)', 'রেফারেল কোড (ঐচ্ছিক)'],
-  ['Email or Phone Number', 'ইমেইল বা ফোন নম্বর'],
-  ['Password', 'পাসওয়ার্ড'],
-  ['Continue with Google', 'গুগল দিয়ে চালিয়ে যান'],
-  ['Continue with Facebook', 'ফেসবুক দিয়ে চালিয়ে যান'],
-  ['Daily Educational Video & Quiz', 'দৈনিক শিক্ষামূলক ভিডিও ও কুইজ'],
-  ['Active Package Timers', 'সক্রিয় প্যাকেজ টাইমার'],
-  ['Daily Task Completion History', 'ডেইলি টাস্ক সম্পন্ন হওয়ার ইতিহাস'],
-  ['Official Live Support & Channel', 'অফিসিয়াল লাইভ সাপোর্ট ও চ্যানেল'],
-  ['Food Investment Frame', 'ফুড ইনভেস্টমেন্ট ফ্রেম'],
-  ['My Food Investments', 'আমার ফুড ইনভেস্টমেন্ট'],
-  ['Profit Earn History', 'প্রফিট আয়ের ইতিহাস'],
-  ['Personal Referral Link & Code', 'পার্সোনাল রেফারেল লিংক ও কোড'],
-  ['Spin & Earn Gift Points', 'স্পিন করুন ও গিফট পয়েন্ট জিতুন'],
-  ['Exclusive Gift Collection', 'এক্সক্লুসিভ গিফট কালেকশন'],
-  ['Gift Home Delivery Orders', 'গিফট হোম ডেলিভারি অর্ডার'],
-  ['Recharge & Withdrawal History', 'রিচার্জ ও উইথড্র ইতিহাস'],
-  ['NEXORA Executive Overview', 'নেক্সোরা এক্সিকিউটিভ ওভারভিউ'],
-  ['Core Management Modules', 'কোর ম্যানেজমেন্ট মডিউলসমূহ'],
-  ['How NEXORA Works', 'নেক্সোরা যেভাবে কাজ করে'],
-  ['Admin Management Panel', 'অ্যাডমিন ম্যানেজমেন্ট প্যানেল'],
-  ['Registered Users', 'নিবন্ধিত ইউজার'],
-  ['Active Packages', 'সক্রিয় প্যাকেজ'],
-  ['Pending Requests', 'পেন্ডিং রিকোয়েস্ট'],
-  ['Live FX Rate', 'লাইভ এক্সচেঞ্জ রেট'],
-  ['Select Withdrawal Method', 'উইথড্র মাধ্যম নির্বাচন করুন'],
-  ['Login / Transaction Password', 'লগইন / ট্রানজেকশন পাসওয়ার্ড'],
-  ['Payment Amount (BDT)', 'পেমেন্টের পরিমাণ (BDT)'],
-  ['Transaction ID (TrxID)', 'ট্রানজেকশন আইডি (TrxID)'],
-  ['Sign Out', 'সাইন আউট']
-];
-
-function translateTextNodesByLang(mode){
-  const root = document.querySelector('.app-shell');
-  if(!root) return;
-  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
-  let node;
-  while((node = walker.nextNode())){
-    const raw = node.nodeValue;
-    const trimmed = raw.trim();
-    if(!trimmed) continue;
-    for(const [enTxt, bnTxt] of TEXT_DICTIONARY_EN_TO_BN){
-      if(mode === 'bn' && trimmed === enTxt){
-        node.nodeValue = raw.replace(enTxt, bnTxt);
-        break;
-      } else if(mode === 'en' && trimmed === bnTxt){
-        node.nodeValue = raw.replace(bnTxt, enTxt);
-        break;
-      }
-    }
-  }
-}
 
 function toggleAppLanguage(){
   appLangMode = (appLangMode === 'en') ? 'bn' : 'en';
@@ -4110,7 +3619,6 @@ function applyAppLanguage(){
   const isSignInActive = $('btnStepSignin')?.classList.contains('active');
   if($('authHeaderTitle')) $('authHeaderTitle').textContent = isSignInActive ? pack.loginTitle : pack.authTitle;
   if($('authHeaderSub')) $('authHeaderSub').textContent = isSignInActive ? pack.loginSub : pack.authSub;
-
   if($('btnStepSignup')) $('btnStepSignup').textContent = pack.stepSignup;
   if($('btnStepSignin')) $('btnStepSignin').textContent = pack.stepSignin;
   if($('wdLockWarning')) $('wdLockWarning').textContent = pack.wdLockedMsg;
@@ -4140,52 +3648,27 @@ function applyAppLanguage(){
   const wdSubBtn = document.querySelector('#wallet-withdraw button[type="submit"]');
   if(wdSubBtn) wdSubBtn.textContent = pack.wdSubmitBtn;
 
-  const senderLabel = Array.from(document.querySelectorAll('#wallet-recharge label')).find(l => l.textContent.includes('মোবাইল নম্বর') || l.textContent.includes('Mobile Number'));
-  if(senderLabel) senderLabel.textContent = appLangMode === 'bn' ? 'যে মোবাইল নম্বর থেকে পেমেন্ট করেছেন' : 'Mobile Number You Paid From';
-
   const adminOpenBtn = document.querySelector('button[onclick="openAdminModal()"]');
   if(adminOpenBtn) adminOpenBtn.textContent = pack.adminOpen;
 
-  const chipMap = {
-    'page-auth': pack.pAuth,
-    'page-work': pack.pWork,
-    'page-food': pack.pFood,
-    'page-rewards': pack.pRewards,
-    'page-wallet': pack.pWallet,
-    'page-more': pack.pMore
-  };
-  document.querySelectorAll('.p-chip').forEach(btn => {
-    const pg = btn.dataset.page;
-    if(chipMap[pg]) btn.textContent = chipMap[pg];
-  });
+  const chipMap = {'page-auth':pack.pAuth,'page-work':pack.pWork,'page-food':pack.pFood,'page-rewards':pack.pRewards,'page-wallet':pack.pWallet,'page-more':pack.pMore};
+  document.querySelectorAll('.p-chip').forEach(btn => { if(chipMap[btn.dataset.page]) btn.textContent = chipMap[btn.dataset.page]; });
 
-  const navMap = {
-    'page-auth': pack.navAuth,
-    'page-work': pack.navWork,
-    'page-food': pack.navFood,
-    'page-rewards': pack.navGifts,
-    'page-wallet': pack.navWallet,
-    'page-more': pack.navMore
-  };
+  const navMap = {'page-auth':pack.navAuth,'page-work':pack.navWork,'page-food':pack.navFood,'page-rewards':pack.navGifts,'page-wallet':pack.navWallet,'page-more':pack.navMore};
   document.querySelectorAll('.bottom-nav button').forEach(btn => {
-    const pg = btn.dataset.page;
-    if(navMap[pg]){
+    const label = navMap[btn.dataset.page];
+    if(label){
       const svg = btn.querySelector('svg');
       btn.textContent = '';
       if(svg) btn.appendChild(svg);
-      btn.appendChild(document.createTextNode('\n    ' + navMap[pg] + '\n  '));
+      btn.appendChild(document.createTextNode('\n    ' + label + '\n  '));
     }
   });
-
-  translateTextNodesByLang(appLangMode);
 }
 
-/* --- EXECUTIVE LIVE BROADCAST & CH 2 MULTI-VIDEO PLAYLIST (MAX 5 PHONE VIDEOS) --- */
+/* --- EXECUTIVE LIVE BROADCAST & CH 2 PLAYLIST --- */
 const CH2_PLAYLIST_STORAGE_KEY = 'nx_exec_ch2_playlist_v1';
-let execLiveChannels = safeGet('nx_exec_live_channels_v1', {
-  ch1: 'https://www.youtube.com/embed/aqz-KE-bpKQ?rel=0',
-  ch2: 'https://www.youtube.com/embed/jfKfPfyJRdk?rel=0'
-});
+let execLiveChannels = safeGet('nx_exec_live_channels_v1', { ch1:'https://www.youtube.com/embed/aqz-KE-bpKQ?rel=0', ch2:'https://www.youtube.com/embed/jfKfPfyJRdk?rel=0' });
 let execLiveEnabled = Boolean(safeGet('nx_exec_live_power_v1', true));
 let execActiveChannel = Number(safeGet('nx_exec_active_ch_v1', 1)) === 2 ? 2 : 1;
 let execCh2Playlist = safeGet(CH2_PLAYLIST_STORAGE_KEY, []);
@@ -4195,21 +3678,12 @@ let execCh2CurrentIndex = 0;
 function normalizeLiveStreamUrl(rawUrl){
   const u = (rawUrl || '').trim();
   if(!u) return '';
-  if(u.includes('youtube.com/watch') || u.includes('youtu.be/')){
-    return toYouTubeEmbed(u);
-  }
+  if(u.includes('youtube.com/watch') || u.includes('youtu.be/')) return toYouTubeEmbed(u);
   return u;
 }
 
-function getCh2VideoLabel(item, idx){
-  if(item && item.title) return item.title;
-  return `Video #${idx + 1}`;
-}
-
-function syncExecTvInputsInAdmin(){
-  if($('admCh1UrlInput')) $('admCh1UrlInput').value = execLiveChannels.ch1 || '';
-  renderCh2AdminPlaylist();
-}
+function getCh2VideoLabel(item, idx){ return (item && item.title) ? item.title : `Video #${idx + 1}`; }
+function syncExecTvInputsInAdmin(){ if($('admCh1UrlInput')) $('admCh1UrlInput').value = execLiveChannels.ch1 || ''; renderCh2AdminPlaylist(); }
 
 function renderCh2AdminPlaylist(){
   const badge = $('ch2CountBadge');
@@ -4217,523 +3691,298 @@ function renderCh2AdminPlaylist(){
   if(badge) badge.textContent = `${execCh2Playlist.length} / 5 Videos`;
   if(!listEl) return;
   if(!execCh2Playlist.length){
-    listEl.innerHTML = `<div class="smallprint" style="padding:7px 9px;border:1px dashed #475569;border-radius:8px;color:#94a3b8">এখনও CH 2-এর জন্য কোনো ভিডিও যুক্ত করা হয়নি। উপর থেকে সর্বোচ্চ ৫টি ভিডিও সিলেক্ট করুন।</div>`;
+    listEl.innerHTML = `<div class="smallprint" style="padding:7px 9px;border:1px dashed #475569;border-radius:8px;color:#94a3b8">এখনও CH 2-এর জন্য কোনো ভিডিও যুক্ত করা হয়নি।</div>`;
     return;
   }
   listEl.innerHTML = execCh2Playlist.map((vid, idx) => `
     <div class="ch2-vid-item">
-      <div style="display:flex;align-items:center;gap:7px;min-width:0;flex:1">
-        <span class="ch2-vid-badge">#${idx + 1}</span>
-        <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:750">${getCh2VideoLabel(vid, idx)}</span>
-      </div>
+      <div style="display:flex;align-items:center;gap:7px;min-width:0;flex:1"><span class="ch2-vid-badge">#${idx + 1}</span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:750">${getCh2VideoLabel(vid, idx)}</span></div>
       <div style="display:flex;gap:4px;flex-shrink:0">
-        ${idx > 0 ? `<button type="button" onclick="moveCh2Video(${idx}, -1)" style="background:#334155;color:#fff;border:0;border-radius:6px;padding:4px 7px;font-size:10px;font-weight:800" title="Move Up">↑</button>` : ''}
-        ${idx < execCh2Playlist.length - 1 ? `<button type="button" onclick="moveCh2Video(${idx}, 1)" style="background:#334155;color:#fff;border:0;border-radius:6px;padding:4px 7px;font-size:10px;font-weight:800" title="Move Down">↓</button>` : ''}
+        ${idx > 0 ? `<button type="button" onclick="moveCh2Video(${idx}, -1)" style="background:#334155;color:#fff;border:0;border-radius:6px;padding:4px 7px;font-size:10px;font-weight:800">↑</button>` : ''}
+        ${idx < execCh2Playlist.length - 1 ? `<button type="button" onclick="moveCh2Video(${idx}, 1)" style="background:#334155;color:#fff;border:0;border-radius:6px;padding:4px 7px;font-size:10px;font-weight:800">↓</button>` : ''}
         <button type="button" class="admin-btn-reject" style="padding:4px 8px;font-size:10px" onclick="removeCh2VideoItem(${idx})">Remove</button>
       </div>
-    </div>
-  `).join('');
+    </div>`).join('');
 }
 
 function handleAdminCh2VideoFilesSelect(inputEl){
   const files = Array.from(inputEl.files || []);
   if(!files.length) return;
   const remainingSlots = 5 - execCh2Playlist.length;
-  if(remainingSlots <= 0){
-    setAdminFeedback('execTvSaveFeedback', '⚠️ সর্বোচ্চ ৫টি ভিডিও যুক্ত করা যাবে! নতুন ভিডিও দিতে আগে পুরনো ভিডিও Remove করুন।', true);
-    inputEl.value = '';
-    return;
-  }
+  if(remainingSlots <= 0){ setAdminFeedback('execTvSaveFeedback', '⚠️ সর্বোচ্চ ৫টি ভিডিও যুক্ত করা যাবে!', true); inputEl.value = ''; return; }
   const filesToLoad = files.slice(0, remainingSlots);
   let loadedCount = 0;
-
   filesToLoad.forEach(file => {
     const reader = new FileReader();
     reader.onload = ev => {
-      execCh2Playlist.push({
-        id: 'CH2V-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
-        title: file.name,
-        src: ev.target.result,
-        addedAt: new Date().toLocaleTimeString()
-      });
+      execCh2Playlist.push({ id:'CH2V-'+Date.now()+'-'+Math.floor(Math.random()*1000), title:file.name, src:ev.target.result, addedAt:new Date().toLocaleTimeString() });
       loadedCount++;
-      if(loadedCount === filesToLoad.length){
-        renderCh2AdminPlaylist();
-        const extraNote = files.length > remainingSlots ? ` (সর্বোচ্চ ৫টির সীমার কারণে প্রথম ${remainingSlots}টি নেওয়া হয়েছে)` : '';
-        setAdminFeedback('execTvSaveFeedback', `✅ ${loadedCount}টি ভিডিও লোড হয়েছে${extraNote}। এখন "Save & Play on CH 2" চাপুন।`, false);
-      }
+      if(loadedCount === filesToLoad.length){ renderCh2AdminPlaylist(); setAdminFeedback('execTvSaveFeedback', `✅ ${loadedCount}টি ভিডিও লোড হয়েছে।`, false); }
     };
     reader.readAsDataURL(file);
   });
   inputEl.value = '';
 }
 
-function moveCh2Video(idx, dir){
-  const target = idx + dir;
-  if(target < 0 || target >= execCh2Playlist.length) return;
-  const temp = execCh2Playlist[idx];
-  execCh2Playlist[idx] = execCh2Playlist[target];
-  execCh2Playlist[target] = temp;
-  renderCh2AdminPlaylist();
-}
-
-function removeCh2VideoItem(idx){
-  execCh2Playlist.splice(idx, 1);
-  if(execCh2CurrentIndex >= execCh2Playlist.length) execCh2CurrentIndex = 0;
-  safeSet(CH2_PLAYLIST_STORAGE_KEY, execCh2Playlist);
-  renderCh2AdminPlaylist();
-  if(execActiveChannel === 2) applyExecLiveTvState();
-  setAdminFeedback('execTvSaveFeedback', '🗑️ ভিডিওটি রিমুভ করা হয়েছে।', false);
-}
-
-function clearAllCh2Videos(){
-  execCh2Playlist = [];
-  execCh2CurrentIndex = 0;
-  safeSet(CH2_PLAYLIST_STORAGE_KEY, execCh2Playlist);
-  renderCh2AdminPlaylist();
-  if(execActiveChannel === 2) applyExecLiveTvState();
-  setAdminFeedback('execTvSaveFeedback', '🗑️ CH 2-এর সব ভিডিও মুছে ফেলা হয়েছে।', false);
-}
+function moveCh2Video(idx, dir){ const t = idx + dir; if(t < 0 || t >= execCh2Playlist.length) return; [execCh2Playlist[idx], execCh2Playlist[t]] = [execCh2Playlist[t], execCh2Playlist[idx]]; renderCh2AdminPlaylist(); }
+function removeCh2VideoItem(idx){ execCh2Playlist.splice(idx, 1); if(execCh2CurrentIndex >= execCh2Playlist.length) execCh2CurrentIndex = 0; safeSet(CH2_PLAYLIST_STORAGE_KEY, execCh2Playlist); renderCh2AdminPlaylist(); if(execActiveChannel === 2) applyExecLiveTvPlayer(); }
+function clearAllCh2Videos(){ execCh2Playlist = []; execCh2CurrentIndex = 0; safeSet(CH2_PLAYLIST_STORAGE_KEY, execCh2Playlist); renderCh2AdminPlaylist(); if(execActiveChannel === 2) applyExecLiveTvPlayer(); setAdminFeedback('execTvSaveFeedback', '🗑️ CH 2 প্লেলিস্টের সব ভিডিও মুছে ফেলা হয়েছে।', false); }
 
 function saveCh2VideoPlaylist(){
   safeSet(CH2_PLAYLIST_STORAGE_KEY, execCh2Playlist);
-  execCh2CurrentIndex = 0;
-  execActiveChannel = 2;
-  execLiveEnabled = true;
-  safeSet('nx_exec_active_ch_v1', 2);
-  safeSet('nx_exec_live_power_v1', true);
-  renderCh2AdminPlaylist();
-  applyExecLiveTvState();
-  setAdminFeedback('execTvSaveFeedback', `✅ CH 2 প্লেলিস্ট (${execCh2Playlist.length}টি ভিডিও) সেভ হয়েছে এবং ১-এর পর ১ চালু হয়েছে!`, false);
+  execCh2CurrentIndex = 0; execLiveEnabled = true; execActiveChannel = 2;
+  safeSet('nx_exec_live_power_v1', true); safeSet('nx_exec_active_ch_v1', 2);
+  applyExecLiveTvPlayer(); renderCh2AdminPlaylist();
+  setAdminFeedback('execTvSaveFeedback', `✅ CH 2 প্লেলিস্ট (${execCh2Playlist.length}টি ভিডিও) সেভ ও চালু হয়েছে!`, false);
 }
 
 function saveExecLiveChannelsFromAdmin(){
-  const raw1 = $('admCh1UrlInput')?.value || '';
-  const norm1 = normalizeLiveStreamUrl(raw1);
-  if(norm1) execLiveChannels.ch1 = norm1;
+  const c1 = normalizeLiveStreamUrl($('admCh1UrlInput')?.value || '');
+  if(c1) execLiveChannels.ch1 = c1;
   safeSet('nx_exec_live_channels_v1', execLiveChannels);
-  applyExecLiveTvState();
-  setAdminFeedback('execTvSaveFeedback', '✅ CH 1 Live Stream লিংক সেভ হয়েছে।', false);
+  applyExecLiveTvPlayer();
+  setAdminFeedback('execTvSaveFeedback', '✅ CH 1 Live Stream লিংক সেভ হয়েছে!', false);
 }
 
-function toggleExecLivePower(){
-  execLiveEnabled = !execLiveEnabled;
-  safeSet('nx_exec_live_power_v1', execLiveEnabled);
-  applyExecLiveTvState();
-}
+function toggleExecLivePower(){ execLiveEnabled = !execLiveEnabled; safeSet('nx_exec_live_power_v1', execLiveEnabled); applyExecLiveTvPlayer(); }
+function switchExecLiveTv(ch){ execActiveChannel = (ch === 2) ? 2 : 1; execLiveEnabled = true; safeSet('nx_exec_active_ch_v1', execActiveChannel); safeSet('nx_exec_live_power_v1', true); applyExecLiveTvPlayer(); }
 
 function playNextCh2Video(){
   if(!execCh2Playlist.length) return;
   execCh2CurrentIndex = (execCh2CurrentIndex + 1) % execCh2Playlist.length;
-  renderCh2PlayerInsideExecutiveBox();
+  applyExecLiveTvPlayer();
 }
 
-function selectSpecificCh2Index(idx){
-  if(idx < 0 || idx >= execCh2Playlist.length) return;
-  execCh2CurrentIndex = idx;
-  renderCh2PlayerInsideExecutiveBox();
-}
-
-function renderCh2PlayerInsideExecutiveBox(){
-  const mediaBody = $('execLiveMediaBody');
-  const label = $('execLiveTvLabel');
-  if(!mediaBody) return;
-
-  if(!execCh2Playlist.length){
-    if(label) label.textContent = 'LIVE BROADCAST · CH 2 (No Videos Uploaded)';
-    mediaBody.innerHTML = `
-      <div class="yt-frame-wrap" style="margin:0;border-color:#334155;background:#020617;display:grid;place-items:center;text-align:center;padding:16px">
-        <div>
-          <div style="font-size:24px;margin-bottom:4px">🎬</div>
-          <div style="font-size:12.5px;font-weight:850;color:#e2e8f0">CH 2 Playlist Empty</div>
-          <div style="font-size:11px;color:#94a3b8;margin-top:3px">Admin Panel → Notice &amp; User থেকে ফোন থেকে সর্বোচ্চ ৫টি ভিডিও আপলোড করুন।</div>
-        </div>
-      </div>`;
+function applyExecLiveTvPlayer(){
+  const labelEl = $('execLiveTvLabel'), dotEl = $('execBroadcastDot'), powerBtn = $('livePowerToggleBtn'), mediaBody = $('execLiveMediaBody');
+  const btn1 = $('tvBtnCh1'), btn2 = $('tvBtnCh2');
+  if(btn1 && btn2){
+    btn1.style.background = execActiveChannel === 1 ? '#0284c7' : '#1e293b';
+    btn1.style.borderColor = execActiveChannel === 1 ? '#38bdf8' : '#475569';
+    btn2.style.background = execActiveChannel === 2 ? '#0284c7' : '#1e293b';
+    btn2.style.borderColor = execActiveChannel === 2 ? '#38bdf8' : '#475569';
+  }
+  if(!execLiveEnabled){
+    if(dotEl){ dotEl.style.background = '#64748b'; dotEl.style.boxShadow = 'none'; }
+    if(powerBtn){ powerBtn.textContent = 'LIVE: OFF'; powerBtn.style.background = '#475569'; powerBtn.style.borderColor = '#94a3b8'; }
+    if(labelEl) labelEl.textContent = 'BROADCAST OFFLINE · Standby';
+    if(mediaBody) mediaBody.innerHTML = `<div style="height:175px;border-radius:12px;background:#0f172a;border:1px solid #334155;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#94a3b8;text-align:center;padding:14px"><div style="font-size:22px;margin-bottom:6px">📡</div><div style="font-size:13px;font-weight:850;color:#e2e8f0">Live Broadcast is Currently OFF</div><div style="font-size:11px;margin-top:3px">Tap LIVE: ON to resume streaming.</div></div>`;
     return;
   }
+  if(dotEl){ dotEl.style.background = '#ef4444'; dotEl.style.boxShadow = '0 0 8px #ef4444'; }
+  if(powerBtn){ powerBtn.textContent = 'LIVE: ON'; powerBtn.style.background = '#16a34a'; powerBtn.style.borderColor = '#4ade80'; }
 
-  if(execCh2CurrentIndex >= execCh2Playlist.length) execCh2CurrentIndex = 0;
-  const currentVid = execCh2Playlist[execCh2CurrentIndex];
-  const totalCount = execCh2Playlist.length;
-  if(label) label.textContent = `CH 2 PLAYLIST · Video ${execCh2CurrentIndex + 1} of ${totalCount}`;
-
-  mediaBody.innerHTML = `
-    <div class="yt-frame-wrap" style="margin:0;border-color:#334155;background:#020617">
-      <video id="execCh2HtmlVideo" src="${currentVid.src}" controls autoplay playsinline onended="playNextCh2Video()"></video>
-    </div>
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-top:8px">
-      <div style="font-size:11px;color:#cbd5e1;font-weight:750;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:220px">
-        ▶ ${execCh2CurrentIndex + 1}/${totalCount}: ${getCh2VideoLabel(currentVid, execCh2CurrentIndex)}
-      </div>
-      <div style="display:flex;gap:4px;align-items:center">
-        ${execCh2Playlist.map((v, idx) => `
-          <button type="button" onclick="selectSpecificCh2Index(${idx})" style="padding:3px 8px;border-radius:6px;border:1px solid ${idx === execCh2CurrentIndex ? '#38bdf8' : '#475569'};background:${idx === execCh2CurrentIndex ? '#0284c7' : '#1e293b'};color:#fff;font-size:10px;font-weight:850">${idx + 1}</button>
-        `).join('')}
-        ${totalCount > 1 ? `<button type="button" onclick="playNextCh2Video()" style="padding:3px 8px;border-radius:6px;border:1px solid #fbbf24;background:#b45309;color:#fff;font-size:10px;font-weight:850">Next ⏭</button>` : ''}
-      </div>
-    </div>
-  `;
-}
-
-function applyExecLiveTvState(){
-  const mediaBody = $('execLiveMediaBody');
-  const label = $('execLiveTvLabel');
-  const powerBtn = $('livePowerToggleBtn');
-  const dot = $('execBroadcastDot');
-  const b1 = $('tvBtnCh1');
-  const b2 = $('tvBtnCh2');
-
-  if(powerBtn){
-    powerBtn.textContent = execLiveEnabled ? 'LIVE: ON' : 'LIVE: OFF';
-    powerBtn.style.background = execLiveEnabled ? '#16a34a' : '#475569';
-    powerBtn.style.borderColor = execLiveEnabled ? '#4ade80' : '#64748b';
-  }
-  if(dot){
-    dot.style.background = execLiveEnabled ? '#ef4444' : '#64748b';
-    dot.style.boxShadow = execLiveEnabled ? '0 0 8px #ef4444' : 'none';
-  }
-
-  if(b1){
-    b1.style.background = (execLiveEnabled && execActiveChannel === 1) ? '#0284c7' : '#1e293b';
-    b1.style.borderColor = (execLiveEnabled && execActiveChannel === 1) ? '#38bdf8' : '#475569';
-  }
-  if(b2){
-    b2.style.background = (execLiveEnabled && execActiveChannel === 2) ? '#0284c7' : '#1e293b';
-    b2.style.borderColor = (execLiveEnabled && execActiveChannel === 2) ? '#38bdf8' : '#475569';
-  }
-
-  if(!execLiveEnabled){
-    if(label) label.textContent = 'LIVE BROADCAST · OFF';
+  if(execActiveChannel === 2 && execCh2Playlist.length > 0){
+    if(execCh2CurrentIndex >= execCh2Playlist.length) execCh2CurrentIndex = 0;
+    const curVid = execCh2Playlist[execCh2CurrentIndex];
+    if(labelEl) labelEl.textContent = `CH 2 · ${getCh2VideoLabel(curVid, execCh2CurrentIndex)} (${execCh2CurrentIndex + 1}/${execCh2Playlist.length})`;
     if(mediaBody){
       mediaBody.innerHTML = `
-        <div class="yt-frame-wrap" style="margin:0;border-color:#334155;background:#020617;display:grid;place-items:center;text-align:center;padding:16px">
-          <div>
-            <div style="font-size:22px;margin-bottom:4px">📴</div>
-            <div style="font-size:12px;font-weight:850;color:#94a3b8">Live Broadcast is currently turned OFF</div>
-          </div>
+        <div class="yt-frame-wrap" style="margin:0;border-color:#334155;background:#020617"><video id="execCh2VideoPlayer" src="${curVid.src}" controls autoplay playsinline onended="playNextCh2Video()"></video></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:7px;font-size:11px;color:#cbd5e1">
+          <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">▶ Playing <b>#${execCh2CurrentIndex + 1}</b>: ${getCh2VideoLabel(curVid, execCh2CurrentIndex)}</span>
+          <button type="button" onclick="playNextCh2Video()" style="background:#334155;color:#fff;border:0;border-radius:6px;padding:4px 9px;font-size:10.5px;font-weight:800;flex-shrink:0">Next ⏭</button>
         </div>`;
     }
     return;
   }
-
-  if(execActiveChannel === 2){
-    renderCh2PlayerInsideExecutiveBox();
-    return;
-  }
-
-  const targetSrc = execLiveChannels.ch1 || 'https://www.youtube.com/embed/aqz-KE-bpKQ?rel=0';
-  if(label) label.textContent = 'LIVE BROADCAST · YouTube Live (CH 1)';
-  if(mediaBody){
-    mediaBody.innerHTML = `
-      <div class="yt-frame-wrap" style="margin:0;border-color:#334155;background:#020617">
-        <iframe id="execLiveTvFrame" src="${targetSrc}" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-      </div>`;
-  }
-}
-
-function switchExecLiveTv(ch, btn){
-  execActiveChannel = ch === 2 ? 2 : 1;
-  execLiveEnabled = true;
-  safeSet('nx_exec_active_ch_v1', execActiveChannel);
-  safeSet('nx_exec_live_power_v1', true);
-  applyExecLiveTvState();
+  const url = execActiveChannel === 2 ? (execLiveChannels.ch2 || execLiveChannels.ch1) : (execLiveChannels.ch1 || 'https://www.youtube.com/embed/aqz-KE-bpKQ?rel=0');
+  if(labelEl) labelEl.textContent = `LIVE BROADCAST · CH ${execActiveChannel}`;
+  if(mediaBody) mediaBody.innerHTML = `<div class="yt-frame-wrap" style="margin:0;border-color:#334155;background:#020617"><iframe id="execLiveTvFrame" src="${url}" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`;
 }
 
 function renderAll(){
   settleExpiredMainBalanceHolds(Date.now());
-  if(currentUser){
-    const latestFromUsers = users.find(u => u.id === currentUser.id);
-    if(latestFromUsers){
-      currentUser = normalizeUserFlags(latestFromUsers);
-    } else {
-      currentUser = normalizeUserFlags(currentUser);
-    }
-  }
   enforceUserRestrictionState();
-  updateFxBadges();
-  applyExecLiveTvState();
-  renderSpecialNoticeBoard();
+  updateFxBadges(); renderSpecialNoticeBoard(); applyExecLiveTvPlayer();
 
-  const balUsd = Number(currentUser?.balance || 0);
-  const profitUsd = Number(currentUser?.profitableBalance || 0);
-  const pts = Number(currentUser?.points || 0);
-  const balBdt = balUsd * fxRateBdtPerUsd;
-
-  syncTopHeaderChipsVisibility(Boolean(currentUser));
-
-  $('topBalChip').textContent = `$${balUsd.toFixed(2)}`;
-  if($('topProfitChip')) $('topProfitChip').textContent = `Profit: $${profitUsd.toFixed(2)}`;
-  if($('foodProfitBalPill')) $('foodProfitBalPill').textContent = `Profitable: $${profitUsd.toFixed(2)}`;
-  if($('walletProfitBalBadge')) $('walletProfitBalBadge').textContent = `Profitable Balance: $${profitUsd.toFixed(2)}`;
-  $('topPtsChip').textContent = `${pts} Pts`;
-  $('walletBalBig').textContent = `$${balUsd.toFixed(2)}`;
-  $('walletBalBdtSub').textContent = `≈ ৳${balBdt.toFixed(2)} BDT`;
-  updateWithdrawSourceHint();
-  if($('wheelPtsDisplay')) $('wheelPtsDisplay').textContent = `${pts} Pts`;
-  if($('refCodeBox')) $('refCodeBox').value = currentUser ? currentUser.refCode : 'Sign in to get Referral Code';
-
-  if($('moreStatUsers')) $('moreStatUsers').textContent = users.length;
-  if($('moreStatInvs')) $('moreStatInvs').textContent = investments.length;
-  if($('moreStatPending')) $('moreStatPending').textContent = walletTxs.filter(t => t.status === 'Pending').length + giftOrders.filter(g => g.status === 'Processing').length;
-  if($('moreStatFx')) $('moreStatFx').textContent = `৳${fxRateBdtPerUsd.toFixed(2)}`;
+  const isLoggedIn = Boolean(currentUser);
+  syncTopHeaderChipsVisibility(isLoggedIn);
 
   if(currentUser){
+    const balUsd = Number(currentUser.balance || 0);
+    const profitUsd = Number(currentUser.profitableBalance || 0);
+    $('topBalChip').textContent = `$${balUsd.toFixed(2)}`;
+    $('topProfitChip').textContent = `Profit: $${profitUsd.toFixed(2)}`;
+    $('topPtsChip').textContent = `${currentUser.points} Pts`;
     $('authCardBox').style.display = 'none';
     $('loggedProfileCard').style.display = 'block';
-    const statusText = getUserStatusSummary(currentUser);
-    if($('profileStatusBadge')){
-      $('profileStatusBadge').textContent = (currentUser.banned || currentUser.locked || currentUser.withdrawLocked) ? statusText.toUpperCase() : 'VERIFIED · SIGNED IN';
-      $('profileStatusBadge').className = (currentUser.banned || currentUser.locked || currentUser.withdrawLocked) ? 'pill danger' : 'pill green';
+    if($('profileStatusBadge')) $('profileStatusBadge').textContent = `VERIFIED · ${getUserStatusSummary(currentUser).toUpperCase()}`;
+    if($('profileUserIdBadge')) $('profileUserIdBadge').textContent = `User ID: ${currentUser.id}`;
+    $('loggedProfileDetails').innerHTML = `<div style="font-size:18px;font-weight:900">${currentUser.name}</div><div class="smallprint">${currentUser.email || ''} · ${currentUser.phone || ''}</div><div class="stat-grid-3"><div class="stat-box"><small>Wallet Balance</small><strong>$${balUsd.toFixed(2)}</strong></div><div class="stat-box green-box"><small>Profitable Bal.</small><strong>$${profitUsd.toFixed(2)}</strong></div><div class="stat-box cyan-box"><small>Gift Points</small><strong>${currentUser.points} Pts</strong></div></div>`;
+    if($('userVerificationDetailsBox')){
+      $('userVerificationDetailsBox').innerHTML = `
+        <div style="font-size:11px;font-weight:900;color:var(--orange);letter-spacing:.7px;text-transform:uppercase;margin-bottom:4px">User Verification Details</div>
+        <div class="verify-row"><span>User ID</span><strong>${currentUser.id}</strong></div>
+        <div class="verify-row"><span>Full Name</span><strong>${currentUser.name}</strong></div>
+        <div class="verify-row"><span>Email</span><strong>${currentUser.email || '-'}</strong></div>
+        <div class="verify-row"><span>Phone Number</span><strong>${currentUser.phone || '-'}</strong></div>
+        <div class="verify-row"><span>Social Bind</span><strong>${currentUser.linkedProvider ? `${currentUser.linkedProvider} (${currentUser.linkedAccount || 'Linked'})` : 'Standard'}</strong></div>
+        <div class="verify-row"><span>Referral Used</span><strong>${currentUser.usedReferralCode || 'None'}</strong></div>
+        <div class="verify-row"><span>Status</span><strong>${getUserStatusSummary(currentUser)}</strong></div>
+        <div class="verify-row"><span>Joined At</span><strong>${currentUser.joinedAt || '-'}</strong></div>`;
     }
-    $('profileUserIdBadge').textContent = `User ID: ${currentUser.id}`;
-
-    $('loggedProfileDetails').innerHTML = `
-      <div style="font-size:18px;font-weight:900">${currentUser.name}</div>
-      <div class="stat-grid-3">
-        <div class="stat-box"><small>Wallet (USD)</small><strong>$${balUsd.toFixed(2)}</strong></div>
-        <div class="stat-box green-box" onclick="openProfitBalanceWithdraw()" style="cursor:pointer" title="Click to Withdraw Profit Balance (Min $10)"><small>Profitable ↗</small><strong>$${profitUsd.toFixed(2)}</strong></div>
-        <div class="stat-box cyan-box"><small>Gift Points</small><strong>${pts} Pts</strong></div>
-      </div>`;
-
-    $('userVerificationDetailsBox').innerHTML = `
-      <div style="font-size:11px;font-weight:900;color:var(--orange);letter-spacing:.8px;margin-bottom:4px">USER VERIFICATION DETAILS</div>
-      <div class="verify-row"><span>User ID</span><strong>${currentUser.id}</strong></div>
-      <div class="verify-row"><span>Full Name</span><strong>${currentUser.name}</strong></div>
-      <div class="verify-row"><span>Email</span><strong>${currentUser.email || '-'}</strong></div>
-      <div class="verify-row"><span>Phone Number</span><strong>${currentUser.phone || '-'}</strong></div>
-      <div class="verify-row"><span>Account Status</span><strong>${statusText}</strong></div>
-      <div class="verify-row"><span>Linked Account</span><strong>${currentUser.linkedProvider ? `${currentUser.linkedProvider} (${currentUser.linkedAccount})` : 'Direct Registration'}</strong></div>
-      <div class="verify-row"><span>Personal Referral Code</span><strong>${currentUser.refCode}</strong></div>
-      <div class="verify-row"><span>Registered Date</span><strong>${currentUser.joinedAt || '-'}</strong></div>
-    `;
+    $('refCodeBox').value = currentUser.refCode;
+    $('walletBalBig').textContent = `$${balUsd.toFixed(2)}`;
+    $('walletBalBdtSub').textContent = `≈ ৳${(balUsd * fxRateBdtPerUsd).toFixed(2)} BDT`;
+    if($('walletProfitBalBadge')) $('walletProfitBalBadge').textContent = `Profitable Balance: $${profitUsd.toFixed(2)}`;
+    if($('foodProfitBalPill')) $('foodProfitBalPill').textContent = `Profitable: $${profitUsd.toFixed(2)}`;
+    updateWithdrawSourceHint();
+    $('wheelPtsDisplay').textContent = `${currentUser.points} Pts`;
+    $('refEarnedLabel').textContent = currentUser.firstRechargeDone ? 'Referral Bonus: Active' : 'Referral Bonus: OFF';
   } else {
     $('authCardBox').style.display = 'block';
     $('loggedProfileCard').style.display = 'none';
+    $('walletBalBig').textContent = '$0.00';
+    $('walletBalBdtSub').textContent = '≈ ৳0.00 BDT';
+    if($('walletProfitBalBadge')) $('walletProfitBalBadge').textContent = 'Profitable Balance: $0.00';
+    if($('foodProfitBalPill')) $('foodProfitBalPill').textContent = 'Profitable: $0.00';
+    updateWithdrawSourceHint();
+    $('wheelPtsDisplay').textContent = '0 Pts';
   }
 
-  renderDailyWorkPage(); renderFoodFrame(); renderGifts(); renderNexPayGateway(); syncUserWithdrawNumberField();
+  syncUserWithdrawNumberField();
+  renderDailyWorkPage(); renderFoodFrame(); renderGifts(); renderNexPayGateway();
+  applyWithdrawOptionVisibility(); updateUsdToBdtPreview();
 
   const myInvs = currentUser ? investments.filter(x => x.userId === currentUser.id) : [];
   $('activeInvCountBadge').textContent = `${myInvs.length} Active`;
   $('activeTimersMiniCount').textContent = `${myInvs.length} Active Timers`;
+  const now = Date.now();
 
   $('myInvestmentsList').innerHTML = myInvs.length ? myInvs.map(inv => {
-    const now = Date.now(), uLeft = Math.max(0, SEVEN_DAYS_MS - (now - inv.startTime)), cLeft = Math.max(0, TWELVE_HOURS_MS - (now - inv.lastClaimTime)), canClaim = cLeft === 0;
-    const rateDisplay = Math.min(8, Math.max(3, Number(inv.ratePct) || 3)).toFixed(2);
-    const claimAmt = ((inv.amount * (Number(rateDisplay)/100)) / 2).toFixed(2);
-    return `<div class="inv-card"><div class="inv-row"><div class="inv-thumb"><img src="${inv.img}"></div><div style="flex:1"><strong>${inv.foodName}</strong><div class="smallprint">Invested: $${inv.amount} (Held 7d) · Return: ${rateDisplay}%/24h</div></div><span class="pill green">+$${Number(inv.totalClaimed || 0).toFixed(2)}</span></div><div class="timer-box"><div style="display:flex;justify-content:space-between"><span>7d Capital Return:</span><span class="timer-val" id="lock-tm-${inv.id}">${uLeft > 0 ? formatTimer(uLeft) : 'Unlocked (Returned to Main)'}</span></div><div style="display:flex;justify-content:space-between"><span>12h Profit Claim:</span><span class="timer-val cyan" id="claim-tm-${inv.id}">${cLeft > 0 ? formatTimer(cLeft) : 'Ready to Claim'}</span></div></div><button type="button" class="${canClaim ? 'primary' : 'secondary'}" onclick="claimFoodProfit('${inv.id}')" ${canClaim ? '' : 'disabled'}>${canClaim ? `Claim +$${claimAmt} to Profitable` : '12h Timer Running'}</button></div>`;
-  }).join('') : '<div class="smallprint">No food investments yet.</div>';
+    const uLeft = Math.max(0, SEVEN_DAYS_MS - (now - inv.startTime));
+    const cLeft = Math.max(0, TWELVE_HOURS_MS - (now - inv.lastClaimTime));
+    const earn = ((inv.amount * (inv.ratePct/100)) / 2).toFixed(2);
+    const holdLabel = inv.mainHoldReturned ? '<span class="pill green">Returned to Main</span>' : '<span class="pill">Held (7d)</span>';
+    return `<div class="inv-card"><div class="inv-row"><div class="inv-thumb"><img src="${inv.img}" alt="${inv.foodName}"></div><div style="flex:1"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap"><strong>${inv.foodName}</strong>${holdLabel}</div><div class="smallprint">Capital: $${Number(inv.amount).toFixed(2)} · Rate: ${inv.ratePct}%/24h · Claimed: $${Number(inv.totalClaimed||0).toFixed(2)}</div></div></div><div class="timer-box"><div>7-Day Lock Remaining: <span class="timer-val" id="lock-tm-${inv.id}">${uLeft > 0 ? formatTimer(uLeft) : 'Unlocked'}</span></div><div>Next 12h Profit Claim: <span class="timer-val cyan" id="claim-tm-${inv.id}">${cLeft > 0 ? formatTimer(cLeft) : 'Ready to Claim'}</span></div></div><button type="button" class="${cLeft === 0 ? 'primary' : 'secondary'}" onclick="claimFoodProfit('${inv.id}')" ${cLeft === 0 ? '' : 'disabled'}>${cLeft === 0 ? `Claim 12h Profit (+$${earn})` : '12h Profit Cooldown Active'}</button></div>`;
+  }).join('') : `<div class="card-box smallprint">No food investments yet.</div>`;
 
-  const myProfitLogs = currentUser ? profitEarnHistory.filter(p => p.userId === currentUser.id) : [];
-  if($('earnHistoryCountBadge')) $('earnHistoryCountBadge').textContent = `${myProfitLogs.length} Claims`;
+  const myProfitHistory = currentUser ? profitEarnHistory.filter(h => h.userId === currentUser.id) : [];
+  if($('earnHistoryCountBadge')) $('earnHistoryCountBadge').textContent = `${myProfitHistory.length} Claims`;
   if($('profitEarnHistoryList')){
-    $('profitEarnHistoryList').innerHTML = myProfitLogs.length ? myProfitLogs.map(p => `
-      <div class="rowitem">
-        <div>
-          <strong>${p.foodName} <span style="color:#126e4b">(+$${p.profitEarned})</span></strong>
-          <div class="smallprint">Package: $${p.investAmount} · Rate: ${p.ratePct}%/24h · ${p.claimedAt}</div>
-        </div>
-        <span class="pill green">+$${p.profitEarned}</span>
-      </div>`).join('') : '<div class="smallprint">No profit claimed yet. Every 12h claim will be recorded here.</div>';
+    $('profitEarnHistoryList').innerHTML = myProfitHistory.length ? myProfitHistory.slice(0, 15).map(h => `<div class="rowitem"><div><strong>${h.foodName}</strong><div class="smallprint">Capital $${h.investAmount} · ${h.ratePct}%/24h · ${h.claimedAt}</div></div><span class="pill green">+$${h.profitEarned}</span></div>`).join('') : `<div class="smallprint">No 12h profit claims yet.</div>`;
   }
 
-  $('workPageTimersList').innerHTML = myInvs.length ? myInvs.map(inv => `<div class="rowitem"><div><strong>${inv.foodName} ($${inv.amount})</strong><div class="smallprint">7d Unlock Remaining</div></div><span class="timer-val" id="work-tm-${inv.id}">${formatTimer(Math.max(0, SEVEN_DAYS_MS - (Date.now()-inv.startTime)))}</span></div>`).join('') : '<div class="smallprint">No active timers.</div>';
+  $('workPageTimersList').innerHTML = myInvs.length ? myInvs.map(inv => {
+    const uLeft = Math.max(0, SEVEN_DAYS_MS - (now - inv.startTime));
+    return `<div class="rowitem"><div><strong>${inv.foodName}</strong><div class="smallprint">$${inv.amount} · ${inv.ratePct}%/24h</div></div><span class="timer-val" id="work-tm-${inv.id}">${uLeft > 0 ? formatTimer(uLeft) : 'Unlocked'}</span></div>`;
+  }).join('') : `<div class="smallprint">No active package timers.</div>`;
 
   const myDone = currentUser ? taskCompletions.filter(c => c.userId === currentUser.id) : [];
-  $('dailyTaskHistoryList').innerHTML = myDone.length ? myDone.map(c => `<div class="rowitem"><div><strong>${c.title}</strong><div class="smallprint">Score ${c.score} · ${c.completedAt}</div></div><span class="pill green">+${Number(c.bonusPts ?? 25)} Pts</span></div>`).join('') : '<div class="smallprint">No tasks completed yet.</div>';
+  $('dailyTaskHistoryList').innerHTML = myDone.length ? myDone.map(c => `<div class="rowitem"><div><strong>${c.title}</strong><div class="smallprint">${c.completedAt} · Score ${c.score}</div></div><span class="pill green">+${c.bonusPts} Pts</span></div>`).join('') : `<div class="smallprint">No completed daily tasks yet.</div>`;
 
   const myRefs = currentUser ? referrals.filter(r => r.userId === currentUser.id) : [];
-  $('refHistoryMini').innerHTML = myRefs.length ? myRefs.map(r => `<div class="rowitem"><span>${r.friend}</span><span class="pill">Referred</span></div>`).join('') : '<div class="smallprint">No referrals recorded yet.</div>';
+  $('refHistoryMini').innerHTML = myRefs.length ? myRefs.map(r => `<div class="rowitem"><span>${r.friend}</span><span class="smallprint">${r.date}</span></div>`).join('') : `<div class="smallprint">No referrals added yet.</div>`;
 
   const myGifts = currentUser ? giftOrders.filter(g => g.userId === currentUser.id) : [];
-  $('giftOrdersList').innerHTML = myGifts.length ? myGifts.map(g => `<div class="rowitem"><div><strong>${g.giftName}</strong><div class="smallprint">${g.address}</div></div><span class="pill">${g.status}</span></div>`).join('') : '<div class="smallprint">No gift delivery orders yet.</div>';
+  $('giftOrdersList').innerHTML = myGifts.length ? myGifts.map(g => `<div class="rowitem"><div><strong>${g.giftName}</strong><div class="smallprint">${g.receiver} · ${g.address}</div></div><span class="pill cyan">${g.status}</span></div>`).join('') : `<div class="smallprint">No gift orders yet.</div>`;
 
   const myTxs = currentUser ? walletTxs.filter(t => t.userId === currentUser.id) : [];
-  $('walletHistoryList').innerHTML = myTxs.length ? myTxs.map(t => `<div class="rowitem"><div><strong>${t.type} · $${t.amount}</strong><div class="smallprint">${t.accountInfo || t.method} · ${t.time}</div></div><span class="pill ${t.status==='Approved' || t.status==='Completed' ? 'green' : (t.status==='Rejected' ? 'danger' : '')}">${t.status}</span></div>`).join('') : '<div class="smallprint">No wallet history yet.</div>';
+  $('walletHistoryList').innerHTML = myTxs.length ? myTxs.map(t => `<div class="rowitem"><div><strong>${t.type} · $${t.amount}</strong><div class="smallprint">${t.accountInfo || t.method} · ${t.time}</div></div><span class="pill ${t.status === 'Approved' || t.status === 'Completed' ? 'green' : (t.status === 'Rejected' ? 'danger' : '')}">${t.status}</span></div>`).join('') : `<div class="smallprint">No transactions yet.</div>`;
 
-  applyAppLanguage();
+  if($('moreStatUsers')) $('moreStatUsers').textContent = String(users.length);
+  if($('moreStatInvs')) $('moreStatInvs').textContent = String(investments.length);
+  if($('moreStatPending')) $('moreStatPending').textContent = String(walletTxs.filter(t => t.status === 'Pending').length + giftOrders.filter(g => g.status !== 'Delivered').length);
+  if($('moreStatFx')) $('moreStatFx').textContent = `৳${fxRateBdtPerUsd.toFixed(2)}`;
+
+  if(adminAuthToken) refreshAdminState();
+  saveState();
+}
+
+const NEXORA_DB_NAME = 'NexoraPermanentDB';
+const NEXORA_DB_STORE = 'kv_store';
+const NEXORA_IDB_KEYS = [
+  'nx_users_v11','nx_cur_user_v11','nx_user_flags_v11','nx_user_wd_numbers_v11',
+  'nx_used_signup_v11','nx_wallet_v11','nx_invests_v11','nx_profit_earn_history_v11',
+  'nx_yt_tasks_v11','nx_yt_done_v11','nx_refs_v11','nx_gifts_v11','nx_foods_v11',
+  'nx_fx_rate_v11','nx_local_adm_cfg_v11','nx_nexpay_gateway_v1','nx_lang_mode_v11',
+  'nx_exec_live_channels_v1','nx_exec_live_power_v1','nx_exec_active_ch_v1',
+  CH2_PLAYLIST_STORAGE_KEY
+];
+
+let nexoraIdbPromise = null;
+function openNexoraIdb(){
+  if(nexoraIdbPromise) return nexoraIdbPromise;
+  nexoraIdbPromise = new Promise(resolve => {
+    try{
+      if(!window.indexedDB){ resolve(null); return; }
+      const req = indexedDB.open(NEXORA_DB_NAME, 1);
+      req.onupgradeneeded = () => {
+        const db = req.result;
+        if(!db.objectStoreNames.contains(NEXORA_DB_STORE)) db.createObjectStore(NEXORA_DB_STORE);
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => resolve(null);
+    } catch(e){ resolve(null); }
+  });
+  return nexoraIdbPromise;
+}
+
+async function idbWriteKeyValue(key, rawValue){
+  const db = await openNexoraIdb();
+  if(!db) return;
+  return new Promise(resolve => {
+    try{
+      const tx = db.transaction(NEXORA_DB_STORE, 'readwrite');
+      tx.objectStore(NEXORA_DB_STORE).put(rawValue, key);
+      tx.oncomplete = () => resolve(true);
+      tx.onerror = () => resolve(false);
+    } catch(e){ resolve(false); }
+  });
+}
+
+async function idbReadAllKeys(){
+  const db = await openNexoraIdb();
+  if(!db) return {};
+  return new Promise(resolve => {
+    try{
+      const tx = db.transaction(NEXORA_DB_STORE, 'readonly');
+      const store = tx.objectStore(NEXORA_DB_STORE);
+      const out = {};
+      let pending = NEXORA_IDB_KEYS.length;
+      if(!pending){ resolve(out); return; }
+      NEXORA_IDB_KEYS.forEach(k => {
+        const r = store.get(k);
+        r.onsuccess = () => { if(r.result !== undefined && r.result !== null) out[k] = r.result; if(--pending === 0) resolve(out); };
+        r.onerror = () => { if(--pending === 0) resolve(out); };
+      });
+    } catch(e){ resolve({}); }
+  });
+}
+
+(function hookPermanentStorageMirror(){
+  const origSetItem = Storage.prototype.setItem;
+  Storage.prototype.setItem = function(key, value){
+    origSetItem.apply(this, arguments);
+    if(this === localStorage && NEXORA_IDB_KEYS.includes(key)) idbWriteKeyValue(key, value);
+  };
+})();
+
+async function hydratePermanentStateOnBoot(){
+  const idbData = await idbReadAllKeys();
+  let restoredAny = false;
+  NEXORA_IDB_KEYS.forEach(k => {
+    const lsVal = localStorage.getItem(k);
+    const dbVal = idbData[k];
+    if((lsVal === null || lsVal === '' || lsVal === '[]' || lsVal === '{}') && typeof dbVal === 'string' && dbVal.length > 2){
+      try{ localStorage.setItem(k, dbVal); restoredAny = true; } catch(e){}
+    } else if(typeof lsVal === 'string' && lsVal.length > 2 && dbVal === undefined){
+      idbWriteKeyValue(k, lsVal);
+    }
+  });
+  if(restoredAny && !sessionStorage.getItem('nx_hydrated_once')){
+    sessionStorage.setItem('nx_hydrated_once', '1');
+    location.reload();
+  }
 }
 
 setupPwaManifest();
 initWheelLabels();
-updateDigitalClock();
-setInterval(updateLiveTimersOnly, 1000);
+applyAppLanguage();
 renderAll();
-</script>
-
-<!-- PERMANENT STORAGE & AUTO-SYNC PATCH (WITHOUT CHANGING ANY SITE UI OR LOGIC) -->
-<script>
-(function(){
-  const DB_NAME = 'NEXORA_PERMANENT_DB_V1';
-  const STORE_NAME = 'state_store';
-  const SYNC_KEYS = [
-    'nx_user_flags_v11',
-    'nx_user_wd_numbers_v11',
-    'nx_fx_rate_v11',
-    'nx_foods_v11',
-    'nx_yt_tasks_v11',
-    'nx_yt_done_v11',
-    'nx_users_v11',
-    'nx_cur_user_v11',
-    'nx_invests_v11',
-    'nx_refs_v11',
-    'nx_wallet_v11',
-    'nx_gifts_v11',
-    'nx_profit_earn_history_v11',
-    'nx_local_adm_cfg_v11',
-    'nx_used_signup_v11',
-    'nx_nexpay_gateway_v1'
-  ];
-
-  function openPermDb(){
-    return new Promise((resolve, reject) => {
-      if(!('indexedDB' in window)) return reject(new Error('No IndexedDB'));
-      const req = indexedDB.open(DB_NAME, 1);
-      req.onupgradeneeded = () => {
-        const db = req.result;
-        if(!db.objectStoreNames.contains(STORE_NAME)){
-          db.createObjectStore(STORE_NAME, { keyPath: 'k' });
-        }
-      };
-      req.onsuccess = () => resolve(req.result);
-      req.onerror = () => reject(req.error);
-    });
-  }
-
-  async function idbPut(key, val){
-    try{
-      const db = await openPermDb();
-      const tx = db.transaction(STORE_NAME, 'readwrite');
-      tx.objectStore(STORE_NAME).put({ k: key, v: val, updatedAt: Date.now() });
-    } catch(e){}
-  }
-
-  async function idbGetAll(){
-    try{
-      const db = await openPermDb();
-      return await new Promise(resolve => {
-        const tx = db.transaction(STORE_NAME, 'readonly');
-        const req = tx.objectStore(STORE_NAME).getAll();
-        req.onsuccess = () => {
-          const map = {};
-          (req.result || []).forEach(row => { map[row.k] = row.v; });
-          resolve(map);
-        };
-        req.onerror = () => resolve({});
-      });
-    } catch(e){
-      return {};
-    }
-  }
-
-  function collectAllAppState(){
-    const payload = {};
-    SYNC_KEYS.forEach(k => {
-      try{
-        const raw = localStorage.getItem(k);
-        if(raw !== null) payload[k] = JSON.parse(raw);
-      } catch(e){}
-    });
-    return payload;
-  }
-
-  async function pushStateToBackend(){
-    const baseUrl = (typeof NEXORA_BACKEND_URL === 'string' ? NEXORA_BACKEND_URL : '').trim().replace(/\/+$/, '');
-    if(!baseUrl) return;
-    try{
-      await fetch(`${baseUrl}/api/nexora/perm-state`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ state: collectAllAppState(), sentAt: Date.now() }),
-        keepalive: true
-      });
-    } catch(e){}
-  }
-
-  let pushTimer = null;
-  function scheduleBackendPush(){
-    clearTimeout(pushTimer);
-    pushTimer = setTimeout(pushStateToBackend, 400);
-  }
-
-  if(typeof window.safeSet === 'function'){
-    const origSafeSet = window.safeSet;
-    window.safeSet = function(key, value){
-      origSafeSet(key, value);
-      if(SYNC_KEYS.includes(key)){
-        idbPut(key, value);
-        scheduleBackendPush();
-      }
-    };
-  }
-
-  // Backup existing local data immediately into IndexedDB on load
-  SYNC_KEYS.forEach(k => {
-    try{
-      const raw = localStorage.getItem(k);
-      if(raw !== null) idbPut(k, JSON.parse(raw));
-    } catch(e){}
-  });
-
-  async function hydratePermanentStateOnBoot(){
-    const idbMap = await idbGetAll();
-    let restoredAny = false;
-
-    SYNC_KEYS.forEach(k => {
-      const hasLocal = localStorage.getItem(k) !== null;
-      if(!hasLocal && Object.prototype.hasOwnProperty.call(idbMap, k) && idbMap[k] !== undefined){
-        try{
-          localStorage.setItem(k, JSON.stringify(idbMap[k]));
-          restoredAny = true;
-        } catch(e){}
-      }
-    });
-
-    const baseUrl = (typeof NEXORA_BACKEND_URL === 'string' ? NEXORA_BACKEND_URL : '').trim().replace(/\/+$/, '');
-    if(baseUrl){
-      try{
-        const res = await fetch(`${baseUrl}/api/nexora/perm-state`);
-        if(res.ok){
-          const data = await res.json();
-          const srvState = data && data.state;
-          if(srvState && typeof srvState === 'object'){
-            const srvUsers = Array.isArray(srvState.nx_users_v11) ? srvState.nx_users_v11 : [];
-            let localUsers = [];
-            try{ localUsers = JSON.parse(localStorage.getItem('nx_users_v11') || '[]'); } catch(e){}
-
-            if(srvUsers.length > localUsers.length || (srvUsers.length > 0 && localUsers.length === 0)){
-              SYNC_KEYS.forEach(k => {
-                if(Object.prototype.hasOwnProperty.call(srvState, k) && srvState[k] !== undefined){
-                  try{
-                    localStorage.setItem(k, JSON.stringify(srvState[k]));
-                    idbPut(k, srvState[k]);
-                    restoredAny = true;
-                  } catch(e){}
-                }
-              });
-            } else if(localUsers.length > srvUsers.length){
-              scheduleBackendPush();
-            }
-          }
-        }
-      } catch(e){}
-    }
-
-    if(restoredAny){
-      location.reload();
-    }
-  }
-
-  window.addEventListener('beforeunload', () => {
-    pushStateToBackend();
-  });
-
-  if(document.readyState === 'complete'){
-    hydratePermanentStateOnBoot();
-  } else {
-    window.addEventListener('load', hydratePermanentStateOnBoot);
-  }
-})();
+setInterval(updateLiveTimersOnly, 1000);
+hydratePermanentStateOnBoot();
 </script>
 </body>
-</html>
+          </html>
